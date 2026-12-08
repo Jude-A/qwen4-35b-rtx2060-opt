@@ -1,0 +1,22 @@
+{
+  "variante": [
+    "P=%PROD",
+    "C16=%PROD ENV:GGML_CUDA_GRAPH_CHUNK_SIZE=16",
+    "C32=%PROD ENV:GGML_CUDA_GRAPH_CHUNK_SIZE=32",
+    "C64=%PROD ENV:GGML_CUDA_GRAPH_CHUNK_SIZE=64"
+  ],
+  "ordre": [
+    "P",
+    "C16",
+    "C32",
+    "C64",
+    "C64",
+    "C32",
+    "C16",
+    "P"
+  ],
+  "modele": "gsq3xxs",
+  "jetons": 512,
+  "long": [],
+  "nom": "chunk-graphes"
+}

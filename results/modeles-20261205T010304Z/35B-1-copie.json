@@ -1,0 +1,44 @@
+{
+  "case": "copie",
+  "prompt": "On transfère 18 Go décimaux. Source 80 Mo/s, destination 150 Mo/s. Après chaque tranche complète de 3 Go, sauf la dernière, pause de 4 secondes. Donne la durée totale en secondes.",
+  "expected": 245,
+  "correct": false,
+  "seconds": 14.14100000000326,
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```json\n{\"résultat\": 245}\n```\n\n**Détail du calcul :**\n- Débit effectif = min(80 ; 150) = 80 Mo/s\n- Volume = 18 Go décimaux = 18 000 Mo\n- Nombre de tranches de 3 Go (3 000 Mo) = 18 000 / 3 000 = 6 tranches\n- Pauses = 6 − 1 = 5 × 4 s = 20 s\n- Temps de transfert = 18 000 / 80 = 225 s\n- **Total = 225 + 20 = 245 s**",
+          "reasoning_content": "We need to transfer 18 GB decimal = 18,000 MB (18 * 1000 MB). Source 80 MB/s, destination 150 MB/s. Transfer rate = min = 80 MB/s.\n\nChunks of 3 GB = 3000 MB each. 18000 / 3000 = 6 chunks exactly. After each complete chunk of 3 GB, except the last, pause 4 seconds. So 5 pauses = 20 seconds.\n\nTransfer time = 18000 / 80 = 225 s.\n\nTotal = 245 s.\n\nHmm, but should we consider that transfer time per chunk plus pause? Total = 225 + 20 = 245 s.\n\nAnswer JSON with key \"résultat\"."
+        }
+      }
+    ],
+    "created": 1796432617,
+    "model": "models/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 357,
+      "prompt_tokens": 88,
+      "total_tokens": 445,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-H3kl10pT5ioXsgFPyrRJcCEzdHn4zQaF",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 88,
+      "prompt_ms": 1239.126,
+      "prompt_per_token_ms": 14.080977272727273,
+      "prompt_per_second": 71.01779802861049,
+      "predicted_n": 357,
+      "predicted_ms": 12904.497,
+      "predicted_per_token_ms": 36.24858707865168,
+      "predicted_per_second": 27.587282169928827
+    }
+  }
+}

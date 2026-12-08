@@ -1,0 +1,100 @@
+{
+  "label": "3-L",
+  "model": "gsq3xxs",
+  "flags": [
+    "-c",
+    "73728",
+    "-ctk",
+    "q4_0",
+    "-ctv",
+    "q4_0",
+    "-ub",
+    "1024",
+    "--lazy-mode",
+    "on",
+    "--cache-ram",
+    "0",
+    "--reasoning-budget",
+    "2048",
+    "-t",
+    "12",
+    "-np",
+    "1",
+    "-fa",
+    "on",
+    "--fit",
+    "off",
+    "-ngl",
+    "99",
+    "--moe-cache-mib",
+    "1024",
+    "--moe-cache-cpu-share",
+    "0.95",
+    "-ot",
+    "blk\\.(0|[2-9]|[12][0-9]|3[0-6])\\.ffn_(gate|up|down)_exps=CPU"
+  ],
+  "env": {},
+  "binaire": "C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\downloads\\phase3b",
+  "vram_apres_chargement": {
+    "free_mib": 517,
+    "temperature_c": 71
+  },
+  "court": {
+    "jetons_s": 22.075985109575576,
+    "samples": {
+      "analyse": {
+        "usage": {
+          "completion_tokens": 512,
+          "prompt_tokens": 176,
+          "total_tokens": 688,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 176,
+          "prompt_ms": 2518.449,
+          "prompt_per_token_ms": 14.309369318181819,
+          "prompt_per_second": 69.88428195290038,
+          "predicted_n": 512,
+          "predicted_ms": 23016.634,
+          "predicted_per_token_ms": 45.04233659491194,
+          "predicted_per_second": 22.2013349128287
+        },
+        "finish": "length"
+      },
+      "code": {
+        "usage": {
+          "completion_tokens": 512,
+          "prompt_tokens": 111,
+          "total_tokens": 623,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 111,
+          "prompt_ms": 1937.64,
+          "prompt_per_token_ms": 17.456216216216216,
+          "prompt_per_second": 57.28618319192419,
+          "predicted_n": 512,
+          "predicted_ms": 23368.612,
+          "predicted_per_token_ms": 45.73113894324853,
+          "predicted_per_second": 21.866938438620142
+        },
+        "finish": "length"
+      }
+    },
+    "memoire": {
+      "ram_dispo_min_mo": 3067.0,
+      "pages_lues_total": 147,
+      "pages_lues_max_s": 31
+    },
+    "vram": {
+      "free_mib": 363,
+      "temperature_c": 74
+    }
+  }
+}

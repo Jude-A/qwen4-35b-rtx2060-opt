@@ -1,0 +1,44 @@
+{
+  "case": "stock",
+  "prompt": "Stock initial 18. Chaque matin on livre 7 pièces, chaque soir on en reçoit 4. Le matin du 4e jour la livraison est doublée si le stock disponible le permet, sinon elle est annulée. Combien reste-t-il après la réception du soir du 4e jour ?",
+  "expected": 13,
+  "correct": false,
+  "seconds": 21.827999999994063,
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```json\n{\"résultat\": 37}\n```",
+          "reasoning_content": "We need to parse this puzzle carefully.\n\nInitial stock: 18. Each morning 7 pieces delivered, each evening 4 received... wait, \"chaque soir on en reçoit 4\" — each evening we receive 4? That's odd. Hmm, \"livrer\" = deliver (morning +7), \"reçoit\" = receive (evening +4)? That would mean stock increases both. That seems weird but let's take literally: morning +7, evening +4.\n\nHmm, but maybe it's a translation issue: perhaps \"chaque soir on en reçoit 4\" means we receive 4 orders (i.e., we give out 4)? Actually \"on en reçoit 4\" literally means \"we receive 4 of them\". Hmm.\n\nLet's consider the intended puzzle: stock 18, morning +7, evening -4 (net +3 per day). Day 4 morning: delivery doubled (14) if stock allows, otherwise cancelled.\n\nLet's compute with evening -4:\nStart: 18\nDay 1 morning: 18+7 = 25; evening: 25-4 = 21\nDay 2 morning: 21+7 = 28; evening: 28-4 = 24\nDay 3 morning: 24+7 = 31; evening: 31-4 = 27\nDay 4 morning: doubled delivery = 14; stock available? \"si le stock disponible le permet\" — the stock available allows... Hmm, doubling delivery: does stock allow it? Stock is 27, plenty. So 27+14 = 41; evening: 41-4 = 37.\n\nAlternatively with evening +4:\nStart 18\nDay1: 18+7=25, +4=29\nDay2: 29+7=36, +4=40\nDay3: 40+7=47, +4=51\nDay4 morning: 51+14=65, evening +4 = 69.\n\nHmm. Which interpretation? The phrase \"si le stock disponible le permet\" suggests a constraint about stock being sufficient — which makes sense if the evening is a withdrawal (we need stock to deliver). Actually doubling delivery requires... hmm, delivery is"
+        }
+      }
+    ],
+    "created": 1796468067,
+    "model": "models/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 527,
+      "prompt_tokens": 98,
+      "total_tokens": 625,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-5LqxDrgU9Ul4BEQBsAA5eDeYCklrwffy",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 98,
+      "prompt_ms": 1491.031,
+      "prompt_per_token_ms": 15.214602040816326,
+      "prompt_per_second": 65.72633298704051,
+      "predicted_n": 527,
+      "predicted_ms": 20327.399,
+      "predicted_per_token_ms": 38.64524524714829,
+      "predicted_per_second": 25.876404551315197
+    }
+  }
+}

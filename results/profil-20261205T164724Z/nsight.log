@@ -1,0 +1,10 @@
+('start', '--session=Qwen20261205T164724Z', '--sample=none', '--cpuctxsw=none', '--output=C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\results\\profil-20261205T164724Z\\decode')
+
+('stop', '--session=Qwen20261205T164724Z')
+Generating 'C:\Users\andre\AppData\Local\Temp\nsys-andre\nsys-report-5ea5.qdstrm'
+[1/1] [0%                          ] decode.nsys-rep[1/1] [0%                          ] decode.nsys-rep[1/1] [1%                          ] decode.nsys-rep[1/1] [2%                          ] decode.nsys-rep[1/1] [5%                          ] decode.nsys-rep[1/1] [6%                          ] decode.nsys-rep[1/1] [7%                          ] decode.nsys-rep[1/1] [8%                          ] decode.nsys-rep[1/1] [9%                          ] decode.nsys-rep[1/1] [10%                         ] decode.nsys-rep[1/1] [11%                         ] decode.nsys-rep[1/1] [12%                         ] decode.nsys-rep[1/1] [13%                         ] decode.nsys-rep[1/1] [14%                         ] decode.nsys-rep[1/1] [=15%                        ] decode.nsys-rep[1/1] [=16%                        ] decode.nsys-rep[1/1] [=17%                        ] decode.nsys-rep[1/1] [==18%                       ] decode.nsys-rep[1/1] [==19%                       ] decode.nsys-rep[1/1] [==20%                       ] decode.nsys-rep[1/1] [====================85%     ] decode.nsys-rep[1/1] [=======================96%  ] decode.nsys-rep[1/1] [========================98% ] decode.nsys-rep[1/1] [========================100%] decode.nsys-rep[1/1] [========================100%] decode.nsys-rep
+Generated:
+	C:\Users\andre\Documents\ChatGPT\Qwen 35B\results\profil-20261205T164724Z\decode.nsys-rep
+
+('shutdown', '--session=Qwen20261205T164724Z', '--kill=true')
+

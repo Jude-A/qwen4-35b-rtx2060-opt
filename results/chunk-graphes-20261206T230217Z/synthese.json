@@ -1,0 +1,18 @@
+{
+  "P": {
+    "surcharges": "%PROD",
+    "court_mediane": 24.15443441907243
+  },
+  "C16": {
+    "surcharges": "%PROD ENV:GGML_CUDA_GRAPH_CHUNK_SIZE=16",
+    "court_mediane": 24.4100091275215
+  },
+  "C32": {
+    "surcharges": "%PROD ENV:GGML_CUDA_GRAPH_CHUNK_SIZE=32",
+    "court_mediane": 24.258747093568715
+  },
+  "C64": {
+    "surcharges": "%PROD ENV:GGML_CUDA_GRAPH_CHUNK_SIZE=64",
+    "court_mediane": 24.32273288229471
+  }
+}

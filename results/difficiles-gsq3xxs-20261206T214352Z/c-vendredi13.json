@@ -1,0 +1,47 @@
+{
+  "tache": "c-vendredi13",
+  "correct": true,
+  "detail": "[]",
+  "secondes": 33.8,
+  "jetons": 708,
+  "fin": "stop",
+  "prompt": "Écris `vendredis13(debut, fin)` qui compte les vendredis 13 entre deux dates incluses, données en chaînes ISO 'AAAA-MM-JJ'.",
+  "attendu": "('code', 'vendredis13', [(\"'2026-01-01', '2026-12-31'\", 3), (\"'2000-01-01', '2030-12-31'\", 53), (\"'2026-02-13', '2026-02-13'\", 1), (\"'2026-02-14', '2026-03-12'\", 0), (\"'1999-08-13', '1999-08-13'\", 1)])",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\nfrom datetime import date\n\n\ndef vendredis13(debut, fin):\n    \"\"\"Compte les vendredis 13 compris entre deux dates (bornes incluses).\n\n    Les dates sont données sous forme de chaînes ISO 'AAAA-MM-JJ'.\n    L'ordre des arguments importe peu : elles sont triées si besoin.\n\n    >>> vendredis13('2024-01-01', '2024-12-31')\n    3\n    \"\"\"\n    d0 = date.fromisoformat(debut)\n    d1 = date.fromisoformat(fin)\n    if d0 > d1:\n        d0, d1 = d1, d0\n\n    annee, mois = d0.year, d0.month\n    fin_annee, fin_mois = d1.year, d1.month\n    total = 0\n\n    while (annee, mois) <= (fin_annee, fin_mois):\n        jour13 = date(annee, mois, 13)  # toujours valide : tout mois a >= 28 jours\n        if jour13.weekday() == 4 and d0 <= jour13 <= d1:  # 4 = vendredi\n            total += 1\n        mois += 1\n        if mois == 13:\n            mois, annee = 1, annee + 1\n\n    return total\n```",
+          "reasoning_content": "The user wants a Python function `vendredis13(debut, fin)` that counts Friday the 13ths between two dates inclusive, given as ISO strings 'YYYY-MM-DD'. Only standard library. Give only the function in a python block.\n\nLet me write it efficiently — iterate month by month rather than day by day, using calendar module or datetime.\n\nApproach: parse dates, iterate from the month of debut to the month of fin, check if the 13th is a Friday and within range.\n\nUse datetime.date.fromisoformat.\n\n```python\nfrom datetime import date\n\ndef vendredis13(debut, fin):\n    d0 = date.fromisoformat(debut)\n    d1 = date.fromisoformat(fin)\n    if d0 > d1:\n        d0, d1 = d1, d0\n    y, m = d0.year, d0.month\n    count = 0\n    while (y, m) <= (d1.year, d1.month):\n        if date(y, m, 13).weekday() == 4 and d0 <= date(y, m, 13) <= d1:\n            count += 1\n        m += 1\n        if m == 13:\n            m = 1\n            y += 1\n    return count\n```\n\nNote: date(y, m, 13) is always valid since every month has at least 28 days.\n\nShould I handle the import? \"uniquement la fonction Python complète\" — include the import inside the block. Maybe put import inside function to be self-contained? Better to include `from datetime import date` at top of block. That's fine.\n\nMaybe also handle validation. Keep it simple but robust. I'll add a docstring in French.\n\nLet me write it."
+        }
+      }
+    ],
+    "created": 1796595187,
+    "model": "C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\models\\GSQ-RCO\\Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 708,
+      "prompt_tokens": 81,
+      "total_tokens": 789,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-SJDZmlp6mnwikXd2WPKo9PS2psb0jIOG",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 81,
+      "prompt_ms": 1697.214,
+      "prompt_per_token_ms": 20.95325925925926,
+      "prompt_per_second": 47.725272122431235,
+      "predicted_n": 708,
+      "predicted_ms": 31915.351,
+      "predicted_per_token_ms": 45.141939179632246,
+      "predicted_per_second": 22.152349193966252
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "tache": "m-oi",
+  "correct": true,
+  "detail": "65/64",
+  "secondes": 45.5,
+  "jetons": 1311,
+  "fin": "stop",
+  "prompt": "Un triangle a pour côtés 13, 14 et 15. Soit I le centre de son cercle inscrit et O le centre de son cercle circonscrit. Que vaut OI² ? Donne la valeur exacte sous forme de fraction ou en décimal.",
+  "attendu": "('num', 1.015625)",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "## Mise en place\n\n**Aire et rayons**\n\nDemi‑périmètre : $s=\\dfrac{13+14+15}{2}=21$\n\nFormule de Héron : $S=\\sqrt{21\\cdot 8\\cdot 7\\cdot 6}=\\sqrt{7056}=84$\n\n- Rayon inscrit : $r=\\dfrac{S}{s}=\\dfrac{84}{21}=4$\n- Rayon circonscrit : $R=\\dfrac{abc}{4S}=\\dfrac{13\\cdot14\\cdot15}{336}=\\dfrac{2730}{336}=\\dfrac{65}{8}$\n\n**Formule d'Euler**\n\n$$OI^2=R^2-2Rr=R(R-2r)=\\frac{65}{8}\\left(\\frac{65}{8}-8\\right)=\\frac{65}{8}\\cdot\\frac{1}{8}=\\frac{65}{64}$$\n\n**Vérification par coordonnées**\n\nAvec $B=(0,0)$, $C=(14,0)$, on trouve $A=(5,12)$.\n\n- Incentre : $I=\\dfrac{14A+15B+13C}{42}=\\dfrac{(252,168)}{42}=(6,4)$\n- Circoncentre : $O=\\left(7,\\dfrac{33}{8}\\right)$ (car $49+k^2=4+(k-12)^2 \\Rightarrow k=\\tfrac{33}{8}$)\n\n$$OI^2=(7-6)^2+\\left(\\frac{33}{8}-4\\right)^2=1+\\frac{1}{64}=\\frac{65}{64}$$\n\nSoit $OI^2 = 1{,}015625$ (et $OI=\\frac{\\sqrt{65}}{8}\\approx 1{,}0078$).\n\nRÉPONSE: 65/64",
+          "reasoning_content": "Triangle sides 13,14,15. s = 21, area = sqrt(21*8*7*6) = sqrt(7056) = 84. r = 4. R = abc/(4K) = 13*14*15/(336) = 2730/336 = 65/8 = 8.125.\n\nEuler: OI² = R² - 2Rr = (65/8)² - 2*(65/8)*4 = 4225/64 - 65 = 4225/64 - 4160/64 = 65/64.\n\nSo OI² = 65/64 = 1.015625.\n\nLet me verify with coordinates. Place triangle: sides a=13, b=14, c=15. Let's set base BC = 14 (a=14 opposite A). Actually let's just trust Euler's formula.\n\nCheck: R = 65/8 = 8.125, r = 4. OI² = R(R-2r) = 8.125*(8.125-8) = 8.125*0.125 = 1.015625 = 65/64. Yes.\n\nAnswer: 65/64.\n\nLet me double-check with coordinates quickly. Let B=(0,0), C=(14,0), A=(x,y) with AB=13, AC=15. x²+y²=169, (x-14)²+y²=225 → x²-28x+196+y²=225 → 169-28x+196=225 → 365-28x=225 → 28x=140 → x=5. y²=169-25=144, y=12. A=(5,12).\n\nIncenter: I = (a*A + b*B + c*C)/(a+b+c) where a = BC = 14 (opposite A), b = CA = 15 (opposite B), c = AB = 13 (opposite C). I = (14*(5,12) + 15*(0,0) + 13*(14,0))/42 = ((70+182), (168))/42 = (252,168)/42 = (6,4). Good, r=4.\n\nCircumcenter: x = 7, and distance to B: 49 + k² = R². Distance to A: (7-5)² + (k-12)² = 4 + k² -24k +144 = 148 -24k + k². Set equal: 49 = 148-24k → 24k = 99 → k = 33/8. R² = 49 + (33/8)² = 49 + 1089/64 = (3136+1089)/64 = 4225/64. R = 65/8. Good.\n\nOI² = (7-6)² + (33/8 - 4)² = 1 + (1/8)² = 1 + 1/64 = 65/64. ✓"
+        }
+      }
+    ],
+    "created": 1796591869,
+    "model": "C:\\Users\\andre\\Documents\\Codex\\2026-12-04\\https-github-com-nbald-llama-cpp\\models\\UD-IQ2_XXS\\Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 1311,
+      "prompt_tokens": 109,
+      "total_tokens": 1420,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-u8RFaipLAkuzz3syZM88GpgIEXoVJoEu",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 109,
+      "prompt_ms": 1391.912,
+      "prompt_per_token_ms": 12.769834862385322,
+      "prompt_per_second": 78.30954830477789,
+      "predicted_n": 1311,
+      "predicted_ms": 44124.301,
+      "predicted_per_token_ms": 33.68267251908397,
+      "predicted_per_second": 29.688855580964333
+    }
+  }
+}

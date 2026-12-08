@@ -1,0 +1,47 @@
+{
+  "tache": "c-lru",
+  "correct": true,
+  "detail": "[]",
+  "secondes": 35.0,
+  "jetons": 731,
+  "fin": "stop",
+  "prompt": "Écris `lru(capacite, operations)` qui simule un cache LRU. operations est une liste de tuples ('get', cle) ou ('put', cle, valeur). Renvoie la liste des résultats des 'get' (None si absente). Un 'get' réussi rend la clé la plus récente ; un 'put' sur une clé existante la met à jour et la rend la plus récente.",
+  "attendu": "('code', 'lru', [(\"2, [('put',1,1),('put',2,2),('get',1),('put',3,3),('get',2),('put',4,4),('get',1),('get',3),('get',4)]\", [1, None, None, 3, 4]), (\"1, [('put','a',1),('put','a',2),('get','a')]\", [2])])",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\nfrom collections import OrderedDict\n\n\ndef lru(capacite, operations):\n    \"\"\"Simule un cache LRU.\n\n    operations : liste de tuples ('get', cle) ou ('put', cle, valeur).\n    Renvoie la liste des résultats des 'get' (None si la clé est absente).\n    \"\"\"\n    cache = OrderedDict()  # clé -> valeur, du plus ancien au plus récent\n    resultats = []\n\n    for operation in operations:\n        action = operation[0]\n\n        if action == 'get':\n            cle = operation[1]\n            if cle in cache:\n                valeur = cache.pop(cle)      # retire puis réinsère en fin\n                cache[cle] = valeur          # devient la plus récente\n                resultats.append(valeur)\n            else:\n                resultats.append(None)\n\n        elif action == 'put':\n            cle, valeur = operation[1], operation[2]\n            if cle in cache:\n                cache.pop(cle)               # mise à jour : repositionnée en fin\n            cache[cle] = valeur\n            if capacite is not None and capacite > 0:\n                while len(cache) > capacite:\n                    cache.popitem(last=False)  # éviction du plus ancien\n\n        else:\n            raise ValueError(\"Operation inconnue : {!r}\".format(action))\n\n    return resultats\n```",
+          "reasoning_content": "The user wants a function `lru(capacite, operations)` simulating an LRU cache. operations is a list of tuples ('get', key) or ('put', key, value). Return the list of results of 'get' (None if absent). A successful 'get' makes the key most recent; a 'put' on an existing key updates it and makes it most recent.\n\nOnly standard library. Use OrderedDict or dict (Python 3.7+ dicts preserve insertion order). Let's use OrderedDict for clarity, or plain dict with move_to_end.\n\nEdge cases: capacite could be 0? Then put does nothing. Let's handle capacity <= 0 gracefully.\n\nWrite:\n\n```python\nfrom collections import OrderedDict\n\ndef lru(capacite, operations):\n    cache = OrderedDict()\n    resultats = []\n    for op in operations:\n        nom = op[0]\n        if nom == 'get':\n            cle = op[1]\n            if cle in cache:\n                valeur = cache.pop(cle)\n                cache[cle] = valeur\n                resultats.append(valeur)\n            else:\n                resultats.append(None)\n        elif nom == 'put':\n            cle, valeur = op[1], op[2]\n            if cle in cache:\n                cache.pop(cle)\n            cache[cle] = valeur\n            if capacite is not None and capacite > 0 and len(cache) > capacite:\n                cache.popitem(last=False)\n        else:\n            raise ValueError(...)\n    return resultats\n```\n\nMaybe handle capacite None meaning unlimited? Keep simple but robust. I'll include a brief note? The user asked only the function in a python block. I'll give just the code block, maybe with a short sentence. \"Donne uniquement la fonction Python complète\" — so just the block.\n\nI'll use OrderedDict.move_to_end for clarity.\n\nLet me write final code with docstring."
+        }
+      }
+    ],
+    "created": 1796588005,
+    "model": "C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\models\\GSQ-RCO\\Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 731,
+      "prompt_tokens": 133,
+      "total_tokens": 864,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-O5VRaHsJXaxVydMVZJTnbTQev3j1fhyM",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 133,
+      "prompt_ms": 1952.506,
+      "prompt_per_token_ms": 14.680496240601505,
+      "prompt_per_second": 68.11758837104726,
+      "predicted_n": 731,
+      "predicted_ms": 32889.615,
+      "predicted_per_token_ms": 45.054267123287666,
+      "predicted_per_second": 22.195455921268767
+    }
+  }
+}

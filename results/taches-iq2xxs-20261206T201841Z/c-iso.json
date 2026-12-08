@@ -1,0 +1,47 @@
+{
+  "tache": "c-iso",
+  "correct": true,
+  "detail": "[]",
+  "secondes": 21.0,
+  "jetons": 522,
+  "fin": "stop",
+  "prompt": "Écris `semaine_iso(annee, mois, jour)` qui renvoie le numéro de semaine ISO 8601 de la date.",
+  "attendu": "('code', 'semaine_iso', [('2026, 12, 6', 49), ('2027, 1, 1', 53), ('2024, 12, 30', 1), ('2026, 1, 5', 2)])",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\nfrom datetime import date\n\n\ndef semaine_iso(annee, mois, jour):\n    \"\"\"Renvoie le numéro de semaine ISO 8601 (1 à 53) de la date donnée.\"\"\"\n    return date(annee, mois, jour).isocalendar()[1]\n```",
+          "reasoning_content": "The user wants a function `semaine_iso(annee, mois, jour)` that returns the ISO 8601 week number. Standard library only. Give only the complete Python function in a python block.\n\nI could use `datetime.date(...).isocalendar()[1]`, but maybe they want a manual implementation. The instruction says \"bibliothèque standard seulement\" — so using datetime is fine. But perhaps a manual implementation is more interesting. Let me provide a robust implementation using datetime, which is simplest and correct. But maybe they want it computed without datetime? The constraint \"standard library only\" suggests datetime is allowed.\n\nI'll give a clean implementation using datetime.date, with validation maybe. Let me write it nicely.\n\nActually, let me provide a manual implementation that doesn't rely on isocalendar, to be safe? Hmm. The safest answer: use datetime.date.isocalendar(). That's standard library and correct. I'll add a brief note? The user said \"Donne uniquement la fonction Python complète\" — only the function. So just the code block, no prose.\n\nI'll write:\n\n```python\nfrom datetime import date\n\n\ndef semaine_iso(annee, mois, jour):\n    \"\"\"Renvoie le numéro de semaine ISO 8601 (1-53) de la date donnée.\"\"\"\n    return date(annee, mois, jour).isocalendar()[1]\n```\n\nMaybe include a manual fallback? Keep it simple. Perhaps I'll implement it manually to demonstrate, but the requirement is just correctness. I'll go with datetime — concise and correct.\n\nHmm, but maybe they'd prefer a pure algorithm. I could give the manual version which is also short:\n\n```python\ndef semaine_iso(annee, mois, jour):\n    from datetime import date\n    d = date(annee, mois, jour)\n    # jeudi de la semaine contenant le jour\n    jeudi = d - timedelta(days=d.weekday() - 3)\n    return jeudi.isocalendar()[1]\n```\n\nThat's redundant. Just use isocalendar.\n\nI'll output just the block."
+        }
+      }
+    ],
+    "created": 1796589022,
+    "model": "C:\\Users\\andre\\Documents\\Codex\\2026-12-04\\https-github-com-nbald-llama-cpp\\models\\UD-IQ2_XXS\\Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 522,
+      "prompt_tokens": 77,
+      "total_tokens": 599,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-Jq1EkMNFsdbAKeDUqrXpPYxyVpMFVc9N",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 77,
+      "prompt_ms": 1283.613,
+      "prompt_per_token_ms": 16.6702987012987,
+      "prompt_per_second": 59.98692752410578,
+      "predicted_n": 522,
+      "predicted_ms": 19537.521,
+      "predicted_per_token_ms": 37.50004030710173,
+      "predicted_per_second": 26.66663800386958
+    }
+  }
+}

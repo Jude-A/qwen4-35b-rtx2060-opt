@@ -1,0 +1,44 @@
+{
+  "case": "copie",
+  "prompt": "On transfère 18 Go décimaux. Source 80 Mo/s, destination 150 Mo/s. Après chaque tranche complète de 3 Go, sauf la dernière, pause de 4 secondes. Donne la durée totale en secondes.",
+  "expected": 245,
+  "correct": false,
+  "seconds": 9.437000000005355,
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"résultat\": 225\n}",
+          "reasoning_content": "Thinking Process:\n\n1.  **Analyze the Request:**\n    *   Input data:\n        *   Total data to transfer: 18 Go (decimal).\n        *   Source speed: 80 Mo/s (decimal).\n        *   Destination speed: 150 Mo/s (decimal).\n        *   Pause condition: After every complete chunk of 3 Go, except the last one.\n        *   Pause duration: 4 seconds.\n    *   Output format: JSON with key \"résultat\".\n    *   Language: French.\n    *   Constraint: \"Réponds uniquement en JSON\" (Respond only in JSON).\n\n2.  **Unit Conversion & Clarification:**\n    *   \"Go\" usually means Gigabytes (GB). In computing contexts, it can be ambiguous (decimal vs binary). The prompt says \"18 Go décimaux\" (18 decimal Go).\n    *   \"Mo\" usually means Megabytes (MB). The prompt says \"80 Mo/s\" and \"150 Mo/s\". Usually, in transfer speeds, \"Mo\" implies decimal (10^6) unless specified as \"MiB\". Given \"Go décimaux\", it's safe to assume \"Mo\" also refers to decimal (10^6) for consistency, or standard SI prefixes where 1 Go = 1000 Mo.\n    *   Let's assume:\n        *   1 Go = 1000 Mo (decimal).\n        *   Total Data = 18 * 1000 Mo = 18000 Mo.\n    *   Speed:\n        *   Source: 80 Mo/s.\n        *   Destination: 150 Mo/s.\n        *   Total Transfer Speed = Source + Destination? Or is it a bottleneck? Usually, transfer speed is limited by the slower link or the combined throughput if it's a push-pull scenario. However, in standard file transfer problems like this, the effective speed is usually the sum if it's a full duplex scenario, OR the minimum of the two if it's a half-duplex bottleneck.\n        *   Wait, standard file transfer: Data moves from Source to Destination. The rate is determined by the bottleneck. If Source sends at 80 and Destination receives at 150, the actual throughput is limited by the Source (80"
+        }
+      }
+    ],
+    "created": 1796468084,
+    "model": "models/Qwen3.5-4B-Q4_K_M.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 528,
+      "prompt_tokens": 76,
+      "total_tokens": 604,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-2u59NY8unJqCeOg5Sy2ape9ne4a2yhVx",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 76,
+      "prompt_ms": 126.242,
+      "prompt_per_token_ms": 1.661078947368421,
+      "prompt_per_second": 602.0183457169563,
+      "predicted_n": 528,
+      "predicted_ms": 9309.988,
+      "predicted_per_token_ms": 17.66601138519924,
+      "predicted_per_second": 56.60587317620603
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "tache": "c-osa",
+  "correct": true,
+  "detail": "[]",
+  "secondes": 26.9,
+  "jetons": 719,
+  "fin": "stop",
+  "prompt": "Écris `distance_osa(a, b)` qui calcule la distance d'édition « optimal string alignment » entre deux chaînes : insertion, suppression, substitution et transposition de deux caractères adjacents coûtent 1 chacune, avec la restriction qu'aucune sous-chaîne n'est modifiée plus d'une fois (ce n'est donc pas la distance de Damerau-Levenshtein non restreinte).",
+  "attendu": "('code', 'distance_osa', [(\"'CA', 'ABC'\", 3), (\"'kitten', 'sitting'\", 3), (\"'', 'abc'\", 3), (\"'abcdef', 'badcfe'\", 3), (\"'ab', 'ba'\", 1), (\"'abc', 'abc'\", 0), (\"'algorithme', 'logarithme'\", 3)])",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\ndef distance_osa(a, b):\n    \"\"\"Distance d'édition « optimal string alignment » (Damerau-Levenshtein restreint).\n\n    Insertion, suppression, substitution et transposition de deux caractères\n    adjacents coûtent 1 chacune, avec la restriction qu'aucune sous-chaîne\n    n'est modifiée plus d'une fois.\n    \"\"\"\n    n, m = len(a), len(b)\n\n    # Matrice (n+1) x (m+1) des coûts\n    dp = [[0] * (m + 1) for _ in range(n + 1)]\n\n    for i in range(1, n + 1):\n        dp[i][0] = i\n    for j in range(1, m + 1):\n        dp[0][j] = j\n\n    for i in range(1, n + 1):\n        for j in range(1, m + 1):\n            sub = 0 if a[i - 1] == b[j - 1] else 1\n            best = min(\n                dp[i - 1][j] + 1,      # suppression d'un caractère de a\n                dp[i][j - 1] + 1,      # insertion d'un caractère de b\n                dp[i - 1][j - 1] + sub  # substitution\n            )\n            # Transposition de deux caractères adjacents (une seule fois)\n            if i > 1 and j > 1 and a[i - 1] == b[j - 2] and a[i - 2] == b[j - 1]:\n                best = min(best, dp[i - 2][j - 2] + 1)\n            dp[i][j] = best\n\n    return dp[n][m]\n```",
+          "reasoning_content": "The user wants the OSA (Optimal String Alignment) distance, also known as restricted Damerau-Levenshtein distance. Standard DP:\n\n```python\ndef distance_osa(a, b):\n    n, m = len(a), len(b)\n    dp = [[0]*(m+1) for _ in range(n+1)]\n    for i in range(1, n+1):\n        dp[i][0] = i\n    for j in range(1, m+1):\n        dp[0][j] = j\n    for i in range(1, n+1):\n        for j in range(1, m+1):\n            cost = 0 if a[i-1] == b[j-1] else 1\n            dp[i][j] = min(\n                dp[i-1][j] + 1,\n                dp[i][j-1] + 1,\n                dp[i-1][j-1] + cost,\n            )\n            if i > 1 and j > 1 and a[i-1] == b[j-2] and a[i-2] == b[j-1]:\n                dp[i][j] = min(dp[i][j], dp[i-2][j-2] + 1)\n    return dp[n][m]\n```\n\nProvide only the function in a python block. Maybe add a docstring. Keep it simple."
+        }
+      }
+    ],
+    "created": 1796593214,
+    "model": "C:\\Users\\andre\\Documents\\Codex\\2026-12-04\\https-github-com-nbald-llama-cpp\\models\\UD-IQ2_XXS\\Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 719,
+      "prompt_tokens": 133,
+      "total_tokens": 852,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-Gv9mgtt9b0tFpCaFXoHGmpW9nv0F40De",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 133,
+      "prompt_ms": 1545.722,
+      "prompt_per_token_ms": 11.62196992481203,
+      "prompt_per_second": 86.04393286761785,
+      "predicted_n": 719,
+      "predicted_ms": 25191.099,
+      "predicted_per_token_ms": 35.08509610027855,
+      "predicted_per_second": 28.502130851853664
+    }
+  }
+}

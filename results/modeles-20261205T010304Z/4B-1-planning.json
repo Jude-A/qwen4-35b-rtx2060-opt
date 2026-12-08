@@ -1,0 +1,44 @@
+{
+  "case": "planning",
+  "prompt": "Projet à t=0. A dure 7 minutes. B dure 6 et peut commencer 3 minutes après le début de A. C dure 4 et attend A et B. D dure 2 et attend A. E dure 3 et attend C et D. Ressources indépendantes. À quelle minute finit E au plus tôt ?",
+  "expected": 16,
+  "correct": false,
+  "seconds": 17.8440000000046,
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "length",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "",
+          "reasoning_content": "Thinking Process:\n\n1.  **Analyze the Request:**\n    *   Input: A project scheduling problem with tasks A, B, C, D, E and their durations and dependencies.\n    *   Constraints: Independent resources.\n    *   Goal: Find the earliest finish time of task E.\n    *   Output Format: JSON with key \"résultat\".\n    *   Language: French.\n\n2.  **Break Down the Tasks:**\n    *   **Task A:**\n        *   Duration: 7 minutes.\n        *   Start: t=0.\n        *   Finish: 0 + 7 = 7.\n    *   **Task B:**\n        *   Duration: 6 minutes.\n        *   Start Constraint: Can start 3 minutes after the start of A.\n        *   Start of A = 0. So Earliest Start of B = 0 + 3 = 3.\n        *   Finish: 3 + 6 = 9.\n    *   **Task C:**\n        *   Duration: 4 minutes.\n        *   Dependencies: Waits for A and B (A and B must finish before C starts).\n        *   Finish of A = 7.\n        *   Finish of B = 9.\n        *   Earliest Start of C = max(Finish A, Finish B) = max(7, 9) = 9.\n        *   Finish: 9 + 4 = 13.\n    *   **Task D:**\n        *   Duration: 2 minutes.\n        *   Dependencies: Waits for A.\n        *   Finish of A = 7.\n        *   Earliest Start of D = 7.\n        *   Finish: 7 + 2 = 9.\n    *   **Task E:**\n        *   Duration: 3 minutes.\n        *   Dependencies: Waits for C and D.\n        *   Finish of C = 13.\n        *   Finish of D = 9.\n        *   Earliest Start of E = max(Finish C, Finish D) = max(13, 9) = 13.\n        *   Finish: 13 + 3 = 16.\n\n3.  **Verify Dependencies and Constraints:**\n    *   A: Starts 0, Ends 7.\n    *   B: Starts max(0+3, 0) = 3, Ends 3+6=9.\n    *   C: Starts max(7, 9) = 9, Ends 9+4=13.\n    *   D: Starts max(7) = 7, Ends 7+2=9.\n    *   E: Starts max(13, 9) = 13, Ends 13+3=16.\n\n4.  **Check for Resource Constraints:**\n    *   \"Ressources indépendantes\" (Independent resources). This means no resource contention. Tasks can run in parallel if dependencies allow.\n    *   A runs 0-7.\n    *   B runs 3-9 (parallel with A).\n    *   C runs 9-13 (waits for A and B).\n    *   D runs 7-9 (parallel with B).\n    *   E runs 13-16 (waits for C and D).\n    *   No conflicts.\n\n5.  **Calculate Final Result:**\n    *   Earliest finish of E = 16.\n\n6.  **Format Output:**\n    *   JSON format.\n    *   Key: \"résultat\".\n    *   Value: 16 (integer or string? Usually integer for time). Let's use integer.\n\n7.  **Draft JSON:**\n    ```json\n    {\n      \"résultat\": 16\n    }\n    ```\n\n8.  **Final Review:**\n    *   A: 0-7.\n    *   B: Start >= 3. 3-9.\n    *   C: Start >= A_end (7) AND B_end (9). Start = 9. 9-13.\n    *   D: Start >= A_end (7). Start = 7. 7-9.\n    *   E: Start >= C_end (13) AND D_end (9). Start = 13. 13-16.\n    *   Result: 16.\n    *   Constraint: \"Réponds uniquement en JSON avec la clé 'résultat'\". (Respond only in JSON with key 'résultat').\n\n    Wait,"
+        }
+      }
+    ],
+    "created": 1796432749,
+    "model": "models/Qwen3.5-4B-Q4_K_M.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 1024,
+      "prompt_tokens": 94,
+      "total_tokens": 1118,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-jmgQGp39PjlB26ZBfLlEx3sE8aDSqEIE",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 94,
+      "prompt_ms": 135.574,
+      "prompt_per_token_ms": 1.442276595744681,
+      "prompt_per_second": 693.3482821189903,
+      "predicted_n": 1024,
+      "predicted_ms": 17695.875,
+      "predicted_per_token_ms": 17.298020527859236,
+      "predicted_per_second": 57.81008285829325
+    }
+  }
+}

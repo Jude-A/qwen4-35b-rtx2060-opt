@@ -1,0 +1,47 @@
+{
+  "tache": "semaine",
+  "correct": true,
+  "detail": "mardi",
+  "secondes": 20.7,
+  "jetons": 455,
+  "fin": "stop",
+  "prompt": "Le 6 décembre 2026 est un dimanche. Quel jour de la semaine sera-t-on 100 jours plus tard ? Réponds par le nom du jour en minuscules.",
+  "attendu": "('txt', 'mardi')",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "**Raisonnement :**\n\n100 jours = 14 semaines (98 jours) + 2 jours.\n\nDonc le jour sera décalé de 2 jours par rapport à dimanche :\n- dimanche + 1 = lundi\n- dimanche + 2 = mardi\n\nRÉPONSE: mardi",
+          "reasoning_content": "100 mod 7 = 2 (since 98 = 14*7). So 100 days later is Sunday + 2 = Tuesday.\n\nWait, check: 100 = 7*14 + 2. Yes, remainder 2. Sunday + 2 = mardi.\n\nAnswer: mardi.\n\nBut let me double check the premise: December 6, 2026 — is it actually a Sunday? Let's verify. Jan 1, 2026 is a Thursday. Let me compute: 2024 Jan 1 was Monday. 2025 Jan 1: 2024 is leap year (366 days), so +2 → Wednesday. 2026 Jan 1: 2025 has 365 days, +1 → Thursday.\n\nDays from Jan 1 to Dec 6, 2026: Jan 1 is day 1. Day-of-year for Dec 6, 2026 (non-leap): Jan 31, Feb 28 (59), Mar 31 (90), Apr 30 (120), May 31 (151), Jun 30 (181), Jul 31 (212), Aug 31 (243), Sep 30 (273), Oct 31 (304), Nov 30 (334), Dec 6 → 340.\n\nDay 1 = Thursday. (340 - 1) mod 7 = 339 mod 7 = 339 - 336 = 3. Thursday + 3 = Sunday. Yes, correct.\n\nSo answer: mardi."
+        }
+      }
+    ],
+    "created": 1796586066,
+    "model": "C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\models\\UD-IQ3_XXS\\Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 455,
+      "prompt_tokens": 92,
+      "total_tokens": 547,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-DCcGTicCRYAJM1AwNlLzYAHGf0bxVUMn",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 92,
+      "prompt_ms": 1687.295,
+      "prompt_per_token_ms": 18.340163043478263,
+      "prompt_per_second": 54.52514231358476,
+      "predicted_n": 455,
+      "predicted_ms": 19040.716,
+      "predicted_per_token_ms": 41.93990308370044,
+      "predicted_per_second": 23.84364117399787
+    }
+  }
+}

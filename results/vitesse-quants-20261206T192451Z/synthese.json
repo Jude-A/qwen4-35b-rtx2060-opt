@@ -1,0 +1,20 @@
+{
+  "P": {
+    "surcharges": "-ub 1024 -ctk q4_0 -ctv q4_0",
+    "court_mediane": 26.75814912014841,
+    "prefill8192_s_mediane": 17.136364,
+    "decode8192_mediane": 25.248635905088868
+  },
+  "G": {
+    "surcharges": "-ub 1024 -ctk q4_0 -ctv q4_0 -ncmoe 37",
+    "court_mediane": 21.21963117743365,
+    "prefill8192_s_mediane": 19.874275500000003,
+    "decode8192_mediane": 21.582803197618553
+  },
+  "U": {
+    "surcharges": "-ub 1024 -ctk q4_0 -ctv q4_0 -ncmoe 37",
+    "court_mediane": 21.97483884399538,
+    "prefill8192_s_mediane": 20.957654499999997,
+    "decode8192_mediane": 21.216557099888377
+  }
+}

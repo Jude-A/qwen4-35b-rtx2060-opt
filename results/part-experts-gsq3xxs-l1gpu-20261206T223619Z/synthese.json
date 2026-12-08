@@ -1,0 +1,24 @@
+{
+  "modele": "gsq3xxs",
+  "extra": "-ot blk\\.(0|[2-9]|[12][0-9]|3[0-6])\\.ffn_(gate|up|down)_exps=CPU",
+  "fenetres": 24,
+  "horloge_s": 37.898094,
+  "jetons_estimes": 907,
+  "jetons_s": 23.921586582510695,
+  "ms_par_jeton": 41.80324731182796,
+  "part_graphe_cpu_pct": 30.3013233330415,
+  "graphes_cpu_par_jeton": 37.14829993739902,
+  "ops_ms_par_jeton": {
+    "MUL_MAT_ID": 11.431,
+    "GLU": 0.173,
+    "GET_ROWS": 0.15
+  },
+  "mmid_ms_par_jeton": {
+    "iq3_s": 6.91,
+    "iq2_s": 1.914,
+    "iq2_xxs": 1.017,
+    "iq2_xs": 0.992,
+    "iq3_xxs": 0.598
+  },
+  "part_mul_mat_id_pct": 27.34545172641136
+}

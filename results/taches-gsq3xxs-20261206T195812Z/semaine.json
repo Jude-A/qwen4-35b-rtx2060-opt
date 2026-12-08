@@ -1,0 +1,47 @@
+{
+  "tache": "semaine",
+  "correct": true,
+  "detail": "mardi",
+  "secondes": 19.8,
+  "jetons": 421,
+  "fin": "stop",
+  "prompt": "Le 6 décembre 2026 est un dimanche. Quel jour de la semaine sera-t-on 100 jours plus tard ? Réponds par le nom du jour en minuscules.",
+  "attendu": "('txt', 'mardi')",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "100 jours = 14 semaines (98 jours) + 2 jours. Dimanche + 2 jours = mardi.\n\nRÉPONSE: mardi",
+          "reasoning_content": "100 mod 7 = 2 (since 98 = 14*7). So 100 days after Sunday = Tuesday.\n\nWait, but let me verify: December 6, 2026 — is it actually a Sunday? Let's check. Jan 1, 2026 is a Thursday. Let me compute day of year for Dec 6, 2026: 2026 is not a leap year. Days: Jan 31, Feb 28 (59), Mar 31 (90), Apr 30 (120), May 31 (151), Jun 30 (181), Jul 31 (212), Aug 31 (243), Sep 30 (273), Oct 31 (304), Nov 30 (334), Dec 6 → 340. Day 1 = Thursday. (340-1) mod 7 = 339 mod 7 = 339 - 336 = 3. Thursday + 3 = Sunday. Yes, Sunday.\n\nSo 100 days later: 100 mod 7 = 2 → Tuesday.\n\nAnswer: mardi? The question says answer in lowercase — presumably French day name? \"Réponds par le nom du jour en minuscule.\" The question is in French, so \"mardi\". Hmm, ambiguous. The question asks \"Quel jour de la semaine sera-t-on 100 jours plus tard ?\" in French. I'd answer \"mardi\".\n\nHmm, but many such tasks expect English. The instruction is in French, so French answer \"mardi\" seems right. I'll say mardi."
+        }
+      }
+    ],
+    "created": 1796587378,
+    "model": "C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\models\\GSQ-RCO\\Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 421,
+      "prompt_tokens": 92,
+      "total_tokens": 513,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-dERx9hAvGLQWcrUJGuHGkZMPlDoENu88",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 92,
+      "prompt_ms": 1675.169,
+      "prompt_per_token_ms": 18.208358695652176,
+      "prompt_per_second": 54.91983196919236,
+      "predicted_n": 421,
+      "predicted_ms": 18134.222,
+      "predicted_per_token_ms": 43.17671904761905,
+      "predicted_per_second": 23.16062966473003
+    }
+  }
+}

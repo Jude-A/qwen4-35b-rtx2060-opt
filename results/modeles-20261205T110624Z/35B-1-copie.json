@@ -1,0 +1,44 @@
+{
+  "case": "copie",
+  "prompt": "On transfère 18 Go décimaux. Source 80 Mo/s, destination 150 Mo/s. Après chaque tranche complète de 3 Go, sauf la dernière, pause de 4 secondes. Donne la durée totale en secondes.",
+  "expected": 245,
+  "correct": true,
+  "seconds": 14.84299999999348,
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"résultat\": 245}",
+          "reasoning_content": "We need to compute: 18 GB decimal = 18,000 MB (decimal, 10^9 bytes). Transfer rate limited by min(80, 150) = 80 MB/s.\n\nTotal data 18000 MB. Chunks of 3000 MB (3 GB). Number of chunks = 6. Pauses after each complete chunk except the last: so 5 pauses of 4 s = 20 s.\n\nTransfer time = 18000/80 = 225 s.\n\nTotal = 245 s.\n\nAnswer JSON with key \"résultat\"."
+        }
+      }
+    ],
+    "created": 1796468812,
+    "model": "models/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 154,
+      "prompt_tokens": 88,
+      "total_tokens": 242,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-tYoMD952iDu876Dxj85WX6eMOUfS6wIR",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 88,
+      "prompt_ms": 4352.376,
+      "prompt_per_token_ms": 49.45881818181818,
+      "prompt_per_second": 20.218841386865474,
+      "predicted_n": 154,
+      "predicted_ms": 10492.558,
+      "predicted_per_token_ms": 68.57881045751634,
+      "predicted_per_second": 14.581763569951196
+    }
+  }
+}

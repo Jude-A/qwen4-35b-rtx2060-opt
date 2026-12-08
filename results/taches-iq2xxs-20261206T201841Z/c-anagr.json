@@ -1,0 +1,47 @@
+{
+  "tache": "c-anagr",
+  "correct": true,
+  "detail": "[]",
+  "secondes": 13.0,
+  "jetons": 319,
+  "fin": "stop",
+  "prompt": "Écris `groupes(mots)` qui regroupe les anagrammes : renvoie une liste de listes, chaque groupe trié alphabétiquement, et les groupes triés par leur premier élément.",
+  "attendu": "('code', 'groupes', [(\"['chien','niche','chine','rat','art','tar','x']\", [['art', 'rat', 'tar'], ['chien', 'chine', 'niche'], ['x']]), ('[]', [])])",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\ndef groupes(mots):\n    \"\"\"Regroupe les anagrammes.\n\n    Retourne une liste de listes : chaque liste contient les mots d'un même\n    groupe d'anagrammes, triés alphabétiquement ; les groupes eux-mêmes sont\n    triés selon leur premier élément.\n    \"\"\"\n    par_cle = {}\n    for mot in mots:\n        cle = ''.join(sorted(mot))\n        par_cle.setdefault(cle, []).append(mot)\n\n    resultat = [sorted(groupe) for groupe in par_cle.values()]\n    return sorted(resultat, key=lambda groupe: groupe[0])\n```",
+          "reasoning_content": "The user wants a function `groupes(mots)` that groups anagrams: returns a list of lists, each group sorted alphabetically, and groups sorted by their first element.\n\nLet me write it.\n\n```python\ndef groupes(mots):\n    groupes = {}\n    for mot in mots:\n        cle = ''.join(sorted(mot))\n        groupes.setdefault(cle, []).append(mot)\n    resultat = [sorted(g) for g in groupes.values()]\n    return sorted(resultat, key=lambda g: g[0])\n```\n\nNote: sorting by first element — since each group is sorted, first element is the minimum. Sorting groups by first element gives a stable, deterministic order.\n\nShould I handle empty strings? Fine.\n\nProvide just the function in a python block. Maybe add a docstring. Keep it minimal."
+        }
+      }
+    ],
+    "created": 1796588934,
+    "model": "C:\\Users\\andre\\Documents\\Codex\\2026-12-04\\https-github-com-nbald-llama-cpp\\models\\UD-IQ2_XXS\\Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 319,
+      "prompt_tokens": 87,
+      "total_tokens": 406,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-vQmqhlQJXQRUBsH908qrxaxsaFBOS2Da",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 87,
+      "prompt_ms": 1303.985,
+      "prompt_per_token_ms": 14.988333333333332,
+      "prompt_per_second": 66.71855887912821,
+      "predicted_n": 319,
+      "predicted_ms": 11513.857,
+      "predicted_per_token_ms": 36.20709748427673,
+      "predicted_per_second": 27.61889434617783
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "tache": "c-romain",
+  "correct": true,
+  "detail": "[]",
+  "secondes": 27.6,
+  "jetons": 584,
+  "fin": "stop",
+  "prompt": "Écris `romain(n)` qui convertit un entier 1 ≤ n ≤ 3999 en chiffres romains (notation soustractive standard).",
+  "attendu": "('code', 'romain', [('1994', 'MCMXCIV'), ('4', 'IV'), ('3999', 'MMMCMXCIX'), ('58', 'LVIII'), ('40', 'XL')])",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\ndef romain(n):\n    \"\"\"Convertit un entier 1 <= n <= 3999 en chiffres romains (notation soustractive standard).\"\"\"\n    if isinstance(n, bool) or not isinstance(n, int):\n        raise TypeError(\"romain() attend un entier\")\n    if not 1 <= n <= 3999:\n        raise ValueError(\"romain() attend un entier compris entre 1 et 3999\")\n\n    valeurs = (\n        (1000, \"M\"), (900, \"CM\"), (500, \"D\"), (400, \"CD\"),\n        (100, \"C\"),  (90, \"XC\"),  (50, \"L\"),  (40, \"XL\"),\n        (10, \"X\"),   (9, \"IX\"),   (5, \"V\"),   (4, \"IV\"),\n        (1, \"I\"),\n    )\n\n    parties = []\n    for valeur, symbole in valeurs:\n        quotient, n = divmod(n, valeur)\n        if quotient:\n            parties.append(symbole * quotient)\n    return \"\".join(parties)\n```",
+          "reasoning_content": "The user wants a function `romain(n)` converting integer 1 ≤ n ≤ 3999 to Roman numerals with standard subtractive notation. Provide only the Python function in a code block.\n\nLet me write it cleanly.\n\n```python\ndef romain(n):\n    \"\"\"Convertit un entier 1 <= n <= 3999 en chiffres romains (notation soustractive).\"\"\"\n    if not isinstance(n, int) or isinstance(n, bool):\n        raise TypeError(\"romain() attend un entier\")\n    if not 1 <= n <= 3999:\n        raise ValueError(\"romain() attend un entier entre 1 et 3999\")\n    valeurs = [\n        (1000, \"M\"), (900, \"CM\"), (500, \"D\"), (400, \"CD\"),\n        (100, \"C\"), (90, \"XC\"), (50, \"L\"), (40, \"XL\"),\n        (10, \"X\"), (9, \"IX\"), (5, \"V\"), (4, \"IV\"), (1, \"I\"),\n    ]\n    resultat = []\n    for valeur, symbole in valeurs:\n        quotient, n = divmod(n, valeur)\n        resultat.append(symbole * quotient)\n    return \"\".join(resultat)\n```\n\nThat's good. Maybe keep it simple. Provide only the function."
+        }
+      }
+    ],
+    "created": 1796586540,
+    "model": "C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\models\\UD-IQ3_XXS\\Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 584,
+      "prompt_tokens": 78,
+      "total_tokens": 662,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-Vv2f3wpSq3xHjbMBPl9Y6hhcWE4nCFXS",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 78,
+      "prompt_ms": 1715.062,
+      "prompt_per_token_ms": 21.98797435897436,
+      "prompt_per_second": 45.47940540925052,
+      "predicted_n": 584,
+      "predicted_ms": 25778.358,
+      "predicted_per_token_ms": 44.21673756432247,
+      "predicted_per_second": 22.615870258299616
+    }
+  }
+}

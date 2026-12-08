@@ -1,0 +1,47 @@
+{
+  "tache": "p-lambdas",
+  "correct": true,
+  "detail": "126",
+  "secondes": 56.4,
+  "jetons": 1517,
+  "fin": "stop",
+  "prompt": "Qu'affiche ce programme Python ?\n```python\nfs = [lambda x: x * i for i in range(4)]\ng = (f(2) for f in fs)\nfs.append(lambda x: x + 100)\nprint(sum(g))\n```",
+  "attendu": "('txt', '126')",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "## Analyse du programme\n\n**1. Création de la liste de lambdas**\n\n```python\nfs = [lambda x: x * i for i in range(4)]\n```\n\nEn Python 3, une compréhension de liste possède sa **propre portée** : la variable de boucle `i` n'est qu'une **seule** variable (une cellule) partagée par toutes les lambdas créées. Une fois la compréhension terminée, `i` vaut **3**.\n\nDonc les 4 lambdas sont toutes équivalentes à `lambda x: x * 3` :\n- `fs[0](2) = fs[1](2) = fs[2](2) = fs[3](2) = 6`\n\n**2. Le générateur paresseux**\n\n```python\ng = (f(2) for f in fs)\n```\n\nC'est un **générateur** : rien n'est calculé maintenant. L'itérable `fs` est évalué à la création, mais c'est la **même liste** (même objet) qui est référencée.\n\n**3. L'ajout après coup**\n\n```python\nfs.append(lambda x: x + 100)\n```\n\nLa liste `fs` contient maintenant **5** éléments. Comme `g` itère sur cet objet même, il verra le 5ᵉ élément lors de la consommation.\n\n**4. Consommation**\n\n```python\nprint(sum(g))\n```\n\n- 4 premières lambdas : `2 * 3 = 6` chacune → `4 × 6 = 24`\n- 5ᵉ lambda : `2 + 100 = 102`\n\nTotal : `24 + 102 = 126`\n\nRÉPONSE: 126",
+          "reasoning_content": "We need to analyze this Python program.\n\n```python\nfs = [lambda x: x * i for i in range(4)]\ng = (f(2) for f in fs)\nfs.append(lambda x: x + 100)\nprint(sum(g))\n```\n\nFirst, `fs = [lambda x: x * i for i in range(4)]` — this is a list comprehension. Important: in Python 3, list comprehensions have their own scope, and the loop variable `i` is local to the comprehension. Each lambda captures `i` from the comprehension's scope. So each lambda closes over a distinct `i` value: 0, 1, 2, 3. So `fs[0](2) = 0`, `fs[1](2) = 2`, `fs[2](2) = 4`, `fs[3](2) = 6`.\n\nWait — actually, in a list comprehension, the loop variable is a single variable in the comprehension's scope, but each lambda created captures that variable... Hmm, careful. In Python 3, list comprehension creates a new scope, and the loop variable `i` is a single cell in that scope. All four lambdas reference the same cell! But since the comprehension completes before the lambdas are called, `i` ends up as 3 for all of them.\n\nWait, that's the classic gotcha. Let me think carefully.\n\n```python\n>>> fs = [lambda x: x * i for i in range(4)]\n>>> [f(2) for f in fs]\n[6, 6, 6, 6]\n```\n\nYes! This is the classic behavior. In Python 3, list comprehension's loop variable is a single variable in the comprehension's scope, and all lambdas close over the same variable. After the comprehension finishes, `i == 3`. So all lambdas return `x * 3`.\n\nHmm, but wait. Let me double check. Actually, I recall that in Python 3, list comprehensions do create a new scope, and the loop variable is indeed a single variable. So yes, all lambdas see `i = 3`.\n\nActually hold on. Let me reconsider. There's a subtlety: in Python 3, the comprehension's implicit function scope — the loop variable is a local variable of that function scope. All the lambdas defined inside reference that same local variable. So after the comprehension completes, `i = 3`, and all lambdas return `x * 3`.\n\nLet me verify with known examples:\n```python\n>>> funcs = [lambda x: x + i for i in range(3)]\n>>> [f(1) for f in funcs]\n[3, 3, 3]\n```\nYes, this is well-known. So `fs` = 4 lambdas each returning `x * 3`.\n\nSo `fs[0](2) = 6`, ..., `fs[3](2) = 6`.\n\nThen `g = (f(2) for f in fs)` — a generator expression over `fs`. Generator expressions are lazy. It iterates over `fs` at the time of consumption.\n\nThen `fs.append(lambda x: x + 100)` adds a 5th lambda.\n\nThen `print(sum(g))` — consumes the generator. The generator iterates over `fs`, which now has 5 elements. So it calls each of the 5 lambdas with 2.\n\nThe first 4: `2 * 3 = 6` each → 24. The fifth: `2 + 100 = 102`.\n\nTotal: 24 + 102 = 126.\n\nWait, but careful: does the generator capture `fs` at creation time? The generator expression `(f(2) for f in fs)` — the outermost iterable `fs` is evaluated eagerly at generator creation time (the iterable expression is evaluated immediately), but the reference to the list object is captured. Since `append` mutates the same list object, the generator will see the appended element. Yes.\n\nSo the answer is 126.\n\nLet me double-check the lambda closure issue once more. Actually, I want to be careful: is it possible that in Python 3, list comprehension creates a scope where each iteration... no, there's only one `i` variable.\n\nHmm, but actually there's a nuance. Let me recall PEP 202 / the actual behavior. In Python 3:\n\n```python\n>>> [lambda: i for i in range(3)]\n>>> _[0]()\n2\n```\n\nYes, all return 2. Confirmed.\n\nSo the answer: 126.\n\nLet me compute: 4 lambdas × 6 = 24, plus 102 = 126.\n\nActually wait — one more consideration. The generator `g` is created before the append. The generator's first iteration happens at `sum(g)`. Since `fs` is the same list object, the append is visible. Yes.\n\nAnswer: 126."
+        }
+      }
+    ],
+    "created": 1796592720,
+    "model": "C:\\Users\\andre\\Documents\\Codex\\2026-12-04\\https-github-com-nbald-llama-cpp\\models\\UD-IQ2_XXS\\Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 1517,
+      "prompt_tokens": 110,
+      "total_tokens": 1627,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-jT5CK0No1BmRfgDt25UNtzSE1GvdQfuL",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 110,
+      "prompt_ms": 1478.513,
+      "prompt_per_token_ms": 13.441027272727272,
+      "prompt_per_second": 74.3990752871297,
+      "predicted_n": 1517,
+      "predicted_ms": 54915.395,
+      "predicted_per_token_ms": 36.2238753298153,
+      "predicted_per_second": 27.606102077568593
+    }
+  }
+}

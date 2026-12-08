@@ -1,0 +1,47 @@
+{
+  "tache": "multiples",
+  "correct": true,
+  "detail": "83",
+  "secondes": 10.2,
+  "jetons": 261,
+  "fin": "stop",
+  "prompt": "Combien d'entiers entre 1 et 1000 sont multiples de 6 mais pas de 4 ?",
+  "attendu": "('num', 83)",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "## Résolution\n\n**Multiples de 6 entre 1 et 1000 :**\n\n$$\\left\\lfloor \\frac{1000}{6} \\right\\rfloor = 166$$\n\n**Multiples de 6 *et* de 4** (donc multiples de 12, car $\\text{ppcm}(6,4) = 12$) :\n\n$$\\left\\lfloor \\frac{1000}{12} \\right\\rfloor = 83$$\n\n**Multiples de 6 mais pas de 4 :**\n\n$$166 - 83 = 83$$\n\nRÉPONSE: 83",
+          "reasoning_content": "Multiples of 6 up to 1000: floor(1000/6) = 166.\nMultiples of both 6 and 4 = multiples of 12: floor(1000/12) = 83.\n166 - 83 = 83.\n\nCheck: 1000/12 = 83.33, so 83. Yes.\n\nAnswer: 83."
+        }
+      }
+    ],
+    "created": 1796588657,
+    "model": "C:\\Users\\andre\\Documents\\Codex\\2026-12-04\\https-github-com-nbald-llama-cpp\\models\\UD-IQ2_XXS\\Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 261,
+      "prompt_tokens": 76,
+      "total_tokens": 337,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-ouPaQv5w4d0ZOjd0FCr60LSoQBHohFsr",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 76,
+      "prompt_ms": 1210.19,
+      "prompt_per_token_ms": 15.923552631578948,
+      "prompt_per_second": 62.80005618952396,
+      "predicted_n": 261,
+      "predicted_ms": 8938.01,
+      "predicted_per_token_ms": 34.376961538461536,
+      "predicted_per_second": 29.08924917291433
+    }
+  }
+}

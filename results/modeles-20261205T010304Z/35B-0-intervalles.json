@@ -1,0 +1,43 @@
+{
+  "case": "intervalles",
+  "prompt": "Créneaux semi-ouverts de la forme [début,fin) : A(1,5), B(5,9), C(3,6), D(5,7), E(7,8). Combien de paires distinctes ont une intersection de durée strictement positive ?",
+  "expected": 5,
+  "correct": false,
+  "seconds": 1.735000000000582,
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```json\n{\"résultat\": 6}\n```"
+        }
+      }
+    ],
+    "created": 1796432599,
+    "model": "models/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 13,
+      "prompt_tokens": 100,
+      "total_tokens": 113,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-bzeh8A7tGD3BhQCyCcYE1sUAGxnK9XsV",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 100,
+      "prompt_ms": 1305.659,
+      "prompt_per_token_ms": 13.056590000000002,
+      "prompt_per_second": 76.58967617119018,
+      "predicted_n": 13,
+      "predicted_ms": 424.345,
+      "predicted_per_token_ms": 35.36208333333334,
+      "predicted_per_second": 28.27887685727415
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "case": "python",
+  "prompt": "En Python, a=[[0]]*3; b=a[:]; b[1].append(2); b[0]=[7]; a[2]+=[3]. Quelle est la valeur de [a,b] ?",
+  "expected": [
+    [
+      [
+        0,
+        2,
+        3
+      ],
+      [
+        0,
+        2,
+        3
+      ],
+      [
+        0,
+        2,
+        3
+      ]
+    ],
+    [
+      [
+        7
+      ],
+      [
+        0,
+        2,
+        3
+      ],
+      [
+        0,
+        2,
+        3
+      ]
+    ]
+  ],
+  "correct": false,
+  "seconds": 4.905999999988126,
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"résultat\": [\n    [\n      0,\n      2,\n      3\n    ],\n    [\n      [\n        0,\n        2,\n        3\n      ],\n      [\n        7\n      ],\n      [\n        0,\n        2,\n        3\n      ]\n    ]\n  ]\n}"
+        }
+      }
+    ],
+    "created": 1796470142,
+    "model": "C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\models\\Qwen3.6-35B-A3B-UD-IQ3_S.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 90,
+      "prompt_tokens": 70,
+      "total_tokens": 160,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-BeJ06apCuW0qKVBrjwHOyaly4VaNgB7i",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 70,
+      "prompt_ms": 1201.178,
+      "prompt_per_token_ms": 17.159685714285715,
+      "prompt_per_second": 58.276125603366026,
+      "predicted_n": 90,
+      "predicted_ms": 3701.54,
+      "predicted_per_token_ms": 41.590337078651686,
+      "predicted_per_second": 24.044046531983984
+    }
+  }
+}

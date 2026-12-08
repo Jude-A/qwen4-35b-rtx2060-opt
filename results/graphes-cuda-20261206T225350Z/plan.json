@@ -1,0 +1,18 @@
+{
+  "variante": [
+    "P=%PROD",
+    "NG=%PROD ENV:GGML_CUDA_DISABLE_GRAPHS=1"
+  ],
+  "ordre": [
+    "P",
+    "NG",
+    "NG",
+    "P"
+  ],
+  "modele": "gsq3xxs",
+  "jetons": 512,
+  "long": [
+    8192
+  ],
+  "nom": "graphes-cuda"
+}

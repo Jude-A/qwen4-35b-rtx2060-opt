@@ -1,0 +1,47 @@
+{
+  "tache": "c-vendredi13",
+  "correct": true,
+  "detail": "[]",
+  "secondes": 60.0,
+  "jetons": 1660,
+  "fin": "stop",
+  "prompt": "Écris `vendredis13(debut, fin)` qui compte les vendredis 13 entre deux dates incluses, données en chaînes ISO 'AAAA-MM-JJ'.",
+  "attendu": "('code', 'vendredis13', [(\"'2026-01-01', '2026-12-31'\", 3), (\"'2000-01-01', '2030-12-31'\", 53), (\"'2026-02-13', '2026-02-13'\", 1), (\"'2026-02-14', '2026-03-12'\", 0), (\"'1999-08-13', '1999-08-13'\", 1)])",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\nfrom datetime import date\n\n\ndef vendredis13(debut, fin):\n    \"\"\"\n    Compte les vendredis 13 compris entre deux dates (incluses),\n    données en chaînes ISO 'AAAA-MM-JJ'.\n    \"\"\"\n    d1 = date.fromisoformat(debut)\n    d2 = date.fromisoformat(fin)\n    if d1 > d2:\n        d1, d2 = d2, d1\n\n    total = 0\n    annee, mois = d1.year, d1.month\n    while (annee, mois) <= (d2.year, d2.month):\n        jour = date(annee, mois, 13)          # le 13 existe toujours\n        if d1 <= jour <= d2 and jour.weekday() == 4:   # 4 = vendredi\n            total += 1\n        mois += 1\n        if mois == 13:\n            mois = 1\n            annee += 1\n    return total\n```",
+          "reasoning_content": "The user wants a function `vendredis13(debut, fin)` that counts Friday the 13ths between two dates inclusive, given as ISO strings 'AAAA-MM-JJ'. Standard library only.\n\nLet me write it carefully.\n\n```python\nfrom datetime import date, timedelta\n\n\ndef vendredis13(debut, fin):\n    \"\"\"Compte les vendredis 13 entre deux dates (incluses) au format 'AAAA-MM-JJ'.\"\"\"\n    d1 = date.fromisoformat(debut)\n    d2 = date.fromisoformat(fin)\n    if d1 > d2:\n        d1, d2 = d2, d1\n    # Premier vendredi 13 >= d1\n    courant = d1\n    while not (courant.day == 13 and courant.weekday() == 4):\n        courant += timedelta(days=1)\n    if courant > d2:\n        return 0\n    return (d2 - courant).days // 7 + 1\n```\n\nWait — the loop could be long but fine. Actually a smarter approach: iterate month by month. But the simple loop is fine; worst case ~ a few hundred iterations.\n\nActually, a cleaner approach: iterate over months. But let's keep it simple and correct.\n\nNote: `date.fromisoformat` exists in Python 3.7+. Fine.\n\nLet me double check the counting: if courant is the first Friday the 13th >= d1, then subsequent ones are every 7 days? No! Friday the 13ths are not exactly 7 days apart in general — they can be 12, 13, or 14 days apart. E.g., 2024: Jan 13 (Sat), Feb 13 (Mon)... Let's check: Friday the 13ths in 2024: Feb 9? No, that's the 9th. Let's compute: 2024-01-13 is Saturday. 2024-02-13 Tuesday. 2024-03-13 Wednesday. 2024-04-13 Saturday. 2024-05-13 Monday. 2024-06-13 Thursday. 2024-07-13 Saturday. 2024-08-13 Tuesday. 2024-09-13 Friday ✓. 2024-10-13 Sunday. 2024-11-13 Wednesday. 2024-12-13 Friday ✓. So Sept 13 to Dec 13 = 90 days, not 7. So the \"//7\" trick is WRONG.\n\nSo I must iterate properly. Let's iterate day by day or month by month.\n\nBetter: iterate month by month using calendar or manual date arithmetic.\n\nApproach: start at the first day of the month of d1, iterate months until month of d2, check if day 13 is a Friday and within [d1, d2].\n\n```python\nfrom datetime import date, timedelta\n\n\ndef vendredis13(debut, fin):\n    d1 = date.fromisoformat(debut)\n    d2 = date.fromisoformat(fin)\n    if d1 > d2:\n        d1, d2 = d2, d1\n    total = 0\n    y, m = d1.year, d1.month\n    while (y, m) <= (d2.year, d2.month):\n        jour = date(y, m, 13)\n        if d1 <= jour <= d2 and jour.weekday() == 4:\n            total += 1\n        m += 1\n        if m == 13:\n            m = 1\n            y += 1\n    return total\n```\n\nThat's clean and correct. Every month has a 13th, so date(y, m, 13) is always valid.\n\nLet me verify with a known example: 2024 has Friday the 13ths: Jan 13? Saturday. Let me recompute properly. 2024-01-01 was a Monday. Jan 13 = Monday + 12 days = Saturday. Yes. Feb 13: Feb 1 2024 is Thursday (Jan has 31 days, 31 mod 7 = 3, Monday+3 = Thursday). Feb 13 = Thursday + 12 = Thursday+5 = Tuesday. March 1: Feb has 29 days in 2024, 29 mod 7 = 1, Thursday+1 = Friday. March 13 = Friday + 12 = Friday + 5 = Wednesday. April 1: March 31 days, 31 mod 7 = 3, Friday+3 = Monday. April 13 = Monday+5 = Saturday. May 1: April 30 days, 30 mod 7 = 2, Monday+2 = Wednesday. May 13 = Wednesday+5 = Monday. June 1: May 31, +3 = Saturday. June 13 = Saturday+5 = Thursday. July 1: June 30, +2 = Monday. July 13 = Monday+5 = Saturday. Aug 1: July 31, +3 = Thursday. Aug 13 = Tuesday. Sep 1: Aug 31, +3 = Sunday. Sep 13 = Sunday+5 = Friday ✓. Oct 1: Sep 30, +2 = Tuesday. Oct 13 = Tuesday+5 = Sunday. Nov 1: Oct 31, +3 = Friday. Nov 13 = Friday+5 = Wednesday. Dec 1: Nov 30, +2 = Sunday. Dec 13 = Sunday+5 = Friday ✓.\n\nSo 2024 has 2 Friday the 13ths: Sep 13 and Dec 13. Correct (known fact: 2024 has two).\n\nGood. The function is correct.\n\nShould I handle invalid input? Keep it simple. Maybe mention it. The user asked only for the function in a python block. I'll give the code block with a brief note maybe. They said \"Donne uniquement la fonction Python complète\" — only the function. So just the code block. I'll add a tiny comment inside.\n\nI'll include the import inside the block."
+        }
+      }
+    ],
+    "created": 1796593146,
+    "model": "C:\\Users\\andre\\Documents\\Codex\\2026-12-04\\https-github-com-nbald-llama-cpp\\models\\UD-IQ2_XXS\\Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 1660,
+      "prompt_tokens": 81,
+      "total_tokens": 1741,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-zEzhbMCmJACgTiWkbZOz5BlFfowkyuXx",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 81,
+      "prompt_ms": 1341.969,
+      "prompt_per_token_ms": 16.56751851851852,
+      "prompt_per_second": 60.359069397281154,
+      "predicted_n": 1660,
+      "predicted_ms": 58528.374,
+      "predicted_per_token_ms": 35.27930922242315,
+      "predicted_per_second": 28.345226197467912
+    }
+  }
+}

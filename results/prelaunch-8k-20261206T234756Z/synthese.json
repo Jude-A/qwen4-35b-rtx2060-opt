@@ -1,0 +1,20 @@
+{
+  "P": {
+    "surcharges": "%PROD",
+    "court_mediane": 23.30689657296689,
+    "prefill8192_s_mediane": 19.591677500000003,
+    "decode8192_mediane": 23.364104686231876
+  },
+  "L": {
+    "surcharges": "%PROD BIN:downloads/phase3b",
+    "court_mediane": 22.417289278137826,
+    "prefill8192_s_mediane": 19.4507005,
+    "decode8192_mediane": 21.877989732684462
+  },
+  "LP": {
+    "surcharges": "%PROD BIN:downloads/phase3b ENV:GGML_SCHED_PRELAUNCH=1",
+    "court_mediane": 23.099129520648752,
+    "prefill8192_s_mediane": 19.432977,
+    "decode8192_mediane": 23.055354238232933
+  }
+}

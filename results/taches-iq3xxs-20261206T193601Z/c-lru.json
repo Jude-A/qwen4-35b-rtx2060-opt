@@ -1,0 +1,47 @@
+{
+  "tache": "c-lru",
+  "correct": true,
+  "detail": "[]",
+  "secondes": 39.8,
+  "jetons": 869,
+  "fin": "stop",
+  "prompt": "Écris `lru(capacite, operations)` qui simule un cache LRU. operations est une liste de tuples ('get', cle) ou ('put', cle, valeur). Renvoie la liste des résultats des 'get' (None si absente). Un 'get' réussi rend la clé la plus récente ; un 'put' sur une clé existante la met à jour et la rend la plus récente.",
+  "attendu": "('code', 'lru', [(\"2, [('put',1,1),('put',2,2),('get',1),('put',3,3),('get',2),('put',4,4),('get',1),('get',3),('get',4)]\", [1, None, None, 3, 4]), (\"1, [('put','a',1),('put','a',2),('get','a')]\", [2])])",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\nfrom collections import OrderedDict\n\n\ndef lru(capacite, operations):\n    \"\"\"Simule un cache LRU.\n\n    operations : liste de tuples ('get', cle) ou ('put', cle, valeur).\n    Renvoie la liste des résultats des 'get' (None si la clé est absente).\n\n    - Un 'get' réussi renvoie la valeur et rend la clé la plus récente.\n    - Un 'put' sur une clé existante met à jour sa valeur et la rend\n      la plus récente ; sinon elle est insérée, et les clés les moins\n      récentes sont évacuées quand la capacité est dépassée.\n    \"\"\"\n    cache = OrderedDict()  # clé -> valeur, du plus ancien au plus récent\n    resultats = []\n\n    for operation in operations:\n        if not operation:\n            continue\n        nom = operation[0]\n\n        if nom == 'get':\n            cle = operation[1]\n            if cle in cache:\n                cache.move_to_end(cle)          # rendue la plus récente\n                resultats.append(cache[cle])\n            else:\n                resultats.append(None)\n\n        elif nom == 'put':\n            cle, valeur = operation[1], operation[2]\n            if capacite <= 0:\n                continue                        # rien n'est stockable\n            if cle in cache:\n                cache.move_to_end(cle)          # mise à jour + plus récente\n            cache[cle] = valeur\n            while len(cache) > capacite:        # évacue le plus ancien\n                cache.popitem(last=False)\n\n        else:\n            raise ValueError(\"Operation inconnue : {!r}\".format(nom))\n\n    return resultats\n```",
+          "reasoning_content": "The user wants a function `lru(capacite, operations)` simulating an LRU cache. Return list of results of 'get' (None if absent). Use OrderedDict or manual doubly-linked list. Standard library only.\n\nLet me write it with OrderedDict.\n\nEdge cases: capacite <= 0? Probably handle capacity 0 → nothing stored. Let's write clean code.\n\nReturn list of results of 'get' operations — only gets produce entries in the result list (puts produce nothing).\n\nLet me write:\n\n```python\nfrom collections import OrderedDict\n\n\ndef lru(capacite, operations):\n    \"\"\"Simule un cache LRU.\n\n    operations : liste de tuples ('get', cle) ou ('put', cle, valeur).\n    Renvoie la liste des résultats des 'get' (None si la clé est absente).\n    \"\"\"\n    cache = OrderedDict()\n    resultats = []\n\n    for operation in operations:\n        if not operation:\n            continue\n        nom = operation[0]\n        if nom == 'get':\n            cle = operation[1]\n            if cle in cache:\n                cache.move_to_end(cle)\n                resultats.append(cache[cle])\n            else:\n                resultats.append(None)\n        elif nom == 'put':\n            cle, valeur = operation[1], operation[2]\n            if capacite <= 0:\n                continue\n            if cle in cache:\n                cache.move_to_end(cle)\n            cache[cle] = valeur\n            while len(cache) > capacite:\n                cache.popitem(last=False)\n        else:\n            raise ValueError(f\"Operation inconnue : {nom!r}\")\n\n    return resultats\n```\n\nMaybe also provide a manual doubly-linked list version? The user asked only for the function. Keep it simple but complete. I'll give the OrderedDict version. Maybe mention briefly. The instruction: \"Donne uniquement la fonction Python complète (bibliothèque standard seulement) dans un bloc ```python.\" So just the code block. I'll include a short docstring inside.\n\nI could avoid the import by implementing manually, but OrderedDict is standard library. Fine.\n\nMaybe handle operations given as lists too — indexing works.\n\nI'll output just the code block."
+        }
+      }
+    ],
+    "created": 1796586661,
+    "model": "C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\models\\UD-IQ3_XXS\\Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 869,
+      "prompt_tokens": 133,
+      "total_tokens": 1002,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-7gT6Nn04Ayzf6s9SJdDoSybwq7vrKDKC",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 133,
+      "prompt_ms": 1985.405,
+      "prompt_per_token_ms": 14.927857142857142,
+      "prompt_per_second": 66.98885114120293,
+      "predicted_n": 869,
+      "predicted_ms": 37687.325,
+      "predicted_per_token_ms": 43.41857718894009,
+      "predicted_per_second": 23.031616067205622
+    }
+  }
+}

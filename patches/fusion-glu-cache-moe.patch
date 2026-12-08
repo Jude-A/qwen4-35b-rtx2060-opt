@@ -1,0 +1,21 @@
+diff --git a/src/llama-graph.cpp b/src/llama-graph.cpp
+index e14fd2a..b4fad2e 100644
+--- a/src/llama-graph.cpp
++++ b/src/llama-graph.cpp
+@@ -2609,6 +2609,16 @@ ggml_tensor * llm_graph_context::build_moe_ffn(
+     auto build_experts = [&](ggml_tensor * cur, ggml_tensor * ids, ggml_tensor * mm_ids, bool cached) {
+         ggml_tensor * up = nullptr;
+ 
++        // the cached experts are views of the MoE cache bank: add them to the graph first, so that they do not sit
++        // between the gate and up products and the GLU (the CUDA backend fuses these only when they are consecutive)
++        if (cached && mm_ids != nullptr && moe_cache != nullptr) {
++            for (ggml_tensor * w : { gate_up_exps, up_exps, gate_exps, down_exps }) {
++                if (ggml_tensor * v = w ? moe_cache->get_experts(w) : nullptr) {
++                    ggml_build_forward_expand(gf, v);
++                }
++            }
++        }
++
+         if (gate_up_exps) {
+             // merged gate_up path: one mul_mat_id, then split into gate and up views
+             ggml_tensor * gate_up = build_lora_mm_id(gate_up_exps, cur, ids, mm_ids, cached); // [n_ff*2, n_expert_used, n_tokens]

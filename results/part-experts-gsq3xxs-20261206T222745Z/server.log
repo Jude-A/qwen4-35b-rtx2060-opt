@@ -1,0 +1,130 @@
+0.00.201.982 I srv  llama_server: initializing ...
+0.00.201.999 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.203.047 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.210.452 I srv    load_model: loading model 'C:\Users\andre\Documents\ChatGPT\Qwen 35B\models\GSQ-RCO\Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf'
+0.00.785.872 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance
+0.00.921.798 W model has unused tensor blk.40.hc_attn_norm.weight (size = 32768 bytes) -- ignoring
+0.00.921.823 W model has unused tensor blk.40.hc_attn_up.weight (size = 1179648 bytes) -- ignoring
+0.00.921.874 W model has unused tensor blk.40.hc_attn_down_inject.weight (size = 1198080 bytes) -- ignoring
+0.00.922.022 W model has unused tensor blk.40.hc_ffn_norm.weight (size = 32768 bytes) -- ignoring
+0.00.922.037 W model has unused tensor blk.40.hc_ffn_up.weight (size = 1179648 bytes) -- ignoring
+0.00.922.090 W model has unused tensor blk.40.hc_ffn_down_inject.weight (size = 1198080 bytes) -- ignoring
+0.00.922.289 W model has unused tensor blk.40.attn_q.weight (size = 9437184 bytes) -- ignoring
+0.00.922.336 W model has unused tensor blk.40.attn_k.weight (size = 589824 bytes) -- ignoring
+0.00.922.382 W model has unused tensor blk.40.attn_v.weight (size = 589824 bytes) -- ignoring
+0.00.922.462 W model has unused tensor blk.40.attn_output.weight (size = 4718592 bytes) -- ignoring
+0.00.922.509 W model has unused tensor blk.40.attn_q_norm.weight (size = 1024 bytes) -- ignoring
+0.00.922.522 W model has unused tensor blk.40.attn_k_norm.weight (size = 1024 bytes) -- ignoring
+0.00.922.537 W model has unused tensor blk.40.indexer.q_proj.weight (size = 2097152 bytes) -- ignoring
+0.00.922.589 W model has unused tensor blk.40.indexer.k_proj.weight (size = 524288 bytes) -- ignoring
+0.00.922.641 W model has unused tensor blk.40.indexer.q_norm.weight (size = 512 bytes) -- ignoring
+0.00.922.657 W model has unused tensor blk.40.indexer.k_norm.weight (size = 512 bytes) -- ignoring
+0.00.922.671 W model has unused tensor blk.40.ffn_gate_inp.weight (size = 2097152 bytes) -- ignoring
+0.00.922.722 W model has unused tensor blk.40.ffn_down_exps.weight (size = 150994944 bytes) -- ignoring
+0.00.922.824 W model has unused tensor blk.40.ffn_gate_exps.weight (size = 150994944 bytes) -- ignoring
+0.00.922.873 W model has unused tensor blk.40.ffn_up_exps.weight (size = 150994944 bytes) -- ignoring
+0.00.922.922 W model has unused tensor blk.40.ffn_gate_inp_shexp.weight (size = 8192 bytes) -- ignoring
+0.00.922.973 W model has unused tensor blk.40.ffn_gate_shexp.weight (size = 589824 bytes) -- ignoring
+0.00.923.024 W model has unused tensor blk.40.ffn_up_shexp.weight (size = 589824 bytes) -- ignoring
+0.00.923.076 W model has unused tensor blk.40.ffn_down_shexp.weight (size = 589824 bytes) -- ignoring
+0.00.923.135 W model has unused tensor blk.40.nextn.eh_proj.weight (size = 4718592 bytes) -- ignoring
+0.00.923.188 W model has unused tensor blk.40.nextn.enorm.weight (size = 8192 bytes) -- ignoring
+0.00.923.208 W model has unused tensor blk.40.nextn.hnorm.weight (size = 32768 bytes) -- ignoring
+0.00.923.225 W model has unused tensor blk.40.nextn.hc_head_norm.weight (size = 32768 bytes) -- ignoring
+0.00.923.240 W model has unused tensor blk.40.nextn.hc_head_down.weight (size = 1179648 bytes) -- ignoring
+0.00.923.295 W model has unused tensor blk.40.nextn.hc_head_up.weight (size = 1179648 bytes) -- ignoring
+0.04.212.750 I cmn          init: llama threadpool init, n_threads = 12
+0.05.115.606 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 73728, kv_unified = 'false'
+0.05.115.708 W srv          init: --cache-idle-slots requires --cache-ram, disabling
+0.05.124.926 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.05.124.981 I srv  server_run_i: model loaded
+0.05.125.153 I srv  server_on_li: listening on http://127.0.0.1:8091
+0.05.571.460 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.05.571.763 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+ggml_wall_profile now_us=9219003 graphs=1402 graph_us=1833843 op.MUL_MAT_ID=1768811 op.GET_ROWS=6283 op.GLU=7444 mmid.iq2_xxs=130104 mmid.iq2_xs=114343 mmid.iq3_xxs=89092 mmid.iq3_s=901910 mmid.iq2_s=247620 mmid.iq1_m=285742
+ggml_moe_profile calls=4096 convert_us=82513 route_us=19307 route_barrier_us=242671 expert_us=18978498 scale_us=2381 all_barriers_us=2776850 all_barriers=130476
+0.10.993.098 I slot print_timing: id  0 | task 0 | prompt eval time =    1902.65 ms /    31 tokens (   61.38 ms per token,    16.29 tokens per second)
+0.10.993.113 I slot print_timing: id  0 | task 0 |        eval time =    3518.59 ms /    64 tokens (   55.85 ms per token,    17.90 tokens per second)
+0.10.993.115 I slot print_timing: id  0 | task 0 |       total time =    5421.24 ms /    95 tokens
+0.10.993.116 I slot print_timing: id  0 | task 0 |    graphs reused =         63
+0.10.993.118 I slot print_timing: id  0 | task 0 |   graph reallocs =          1    /     0        (same size) / (changed size)
+0.10.993.158 I slot      release: id  0 | task 0 | stop processing: n_tokens = 94, truncated = 0
+0.11.013.247 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.182 (> 0.100 thold), f_keep = 0.170
+0.11.013.748 I slot launch_slot_: id  0 | task 67 | processing task, is_child = 0
+ggml_wall_profile now_us=13030810 graphs=2805 graph_us=2981191 op.MUL_MAT_ID=2856998 op.GET_ROWS=15499 op.GLU=13864 mmid.iq2_xxs=212490 mmid.iq2_xs=186267 mmid.iq3_xxs=140710 mmid.iq3_s=1417575 mmid.iq2_s=389285 mmid.iq1_m=510671
+ggml_moe_profile calls=8192 convert_us=145433 route_us=35045 route_barrier_us=490416 expert_us=30425702 scale_us=4860 all_barriers_us=4864615 all_barriers=261276
+ggml_wall_profile now_us=14759894 graphs=4207 graph_us=3663304 op.MUL_MAT_ID=3491843 op.GET_ROWS=20464 op.GLU=18701 mmid.iq2_xxs=255167 mmid.iq2_xs=227655 mmid.iq3_xxs=165542 mmid.iq3_s=1742028 mmid.iq2_s=467329 mmid.iq1_m=634122
+ggml_moe_profile calls=12288 convert_us=191635 route_us=48844 route_barrier_us=685552 expert_us=37050023 scale_us=7226 all_barriers_us=6262059 all_barriers=392352
+ggml_wall_profile now_us=16476813 graphs=5610 graph_us=4320832 op.MUL_MAT_ID=4098399 op.GET_ROWS=25787 op.GLU=24601 mmid.iq2_xxs=297777 mmid.iq2_xs=269503 mmid.iq3_xxs=193712 mmid.iq3_s=2040986 mmid.iq2_s=548923 mmid.iq1_m=747498
+ggml_moe_profile calls=16384 convert_us=238648 route_us=63263 route_barrier_us=888977 expert_us=43323641 scale_us=9711 all_barriers_us=7697783 all_barriers=523428
+0.17.899.023 I slot print_timing: id  0 | task 67 | n_gen =    100, tg =  20.35 t/s, tg_3s =  20.56 t/s
+ggml_wall_profile now_us=18373591 graphs=7012 graph_us=5110602 op.MUL_MAT_ID=4824378 op.GET_ROWS=47493 op.GLU=31286 mmid.iq2_xxs=345317 mmid.iq2_xs=312941 mmid.iq3_xxs=220254 mmid.iq3_s=2403770 mmid.iq2_s=643092 mmid.iq1_m=899004
+ggml_moe_profile calls=20480 convert_us=286267 route_us=77299 route_barrier_us=1416766 expert_us=49569791 scale_us=12076 all_barriers_us=10731115 all_barriers=654492
+ggml_wall_profile now_us=20041388 graphs=8414 graph_us=5722047 op.MUL_MAT_ID=5392297 op.GET_ROWS=52318 op.GLU=36850 mmid.iq2_xxs=388366 mmid.iq2_xs=349244 mmid.iq3_xxs=241845 mmid.iq3_s=2662931 mmid.iq2_s=711968 mmid.iq1_m=1037943
+ggml_moe_profile calls=24576 convert_us=332014 route_us=91450 route_barrier_us=1603116 expert_us=55472544 scale_us=14570 all_barriers_us=11996233 all_barriers=785568
+0.20.935.129 I slot print_timing: id  0 | task 67 | n_gen =    167, tg =  21.01 t/s, tg_3s =  22.07 t/s
+ggml_wall_profile now_us=21935725 graphs=9817 graph_us=6444588 op.MUL_MAT_ID=6069978 op.GET_ROWS=58377 op.GLU=42839 mmid.iq2_xxs=433779 mmid.iq2_xs=393204 mmid.iq3_xxs=271959 mmid.iq3_s=2995151 mmid.iq2_s=794712 mmid.iq1_m=1181173
+ggml_moe_profile calls=28672 convert_us=381327 route_us=106566 route_barrier_us=1817673 expert_us=62508446 scale_us=17076 all_barriers_us=13444355 all_barriers=916644
+0.23.938.586 I slot print_timing: id  0 | task 67 | n_gen =    220, tg =  20.09 t/s, tg_3s =  17.65 t/s
+ggml_wall_profile now_us=24107157 graphs=11219 graph_us=7415593 op.MUL_MAT_ID=6911873 op.GET_ROWS=83593 op.GLU=67947 mmid.iq2_xxs=495240 mmid.iq2_xs=450479 mmid.iq3_xxs=311340 mmid.iq3_s=3396030 mmid.iq2_s=904190 mmid.iq1_m=1354594
+ggml_moe_profile calls=32768 convert_us=439464 route_us=124844 route_barrier_us=2838714 expert_us=69546313 scale_us=20231 all_barriers_us=17798764 all_barriers=1047708
+ggml_wall_profile now_us=26053302 graphs=12621 graph_us=8199043 op.MUL_MAT_ID=7560969 op.GET_ROWS=110644 op.GLU=101848 mmid.iq2_xxs=540271 mmid.iq2_xs=497451 mmid.iq3_xxs=337568 mmid.iq3_s=3680673 mmid.iq2_s=1008330 mmid.iq1_m=1496676
+ggml_moe_profile calls=36864 convert_us=499353 route_us=149606 route_barrier_us=3681676 expert_us=75218615 scale_us=22797 all_barriers_us=21206025 all_barriers=1178784
+0.26.944.863 I slot print_timing: id  0 | task 67 | n_gen =    276, tg =  19.77 t/s, tg_3s =  18.63 t/s
+ggml_wall_profile now_us=27848777 graphs=14024 graph_us=8857090 op.MUL_MAT_ID=8148726 op.GET_ROWS=128450 op.GLU=114749 mmid.iq2_xxs=619458 mmid.iq2_xs=528616 mmid.iq3_xxs=356954 mmid.iq3_s=3925588 mmid.iq2_s=1076127 mmid.iq1_m=1641983
+ggml_moe_profile calls=40960 convert_us=546165 route_us=164564 route_barrier_us=4421185 expert_us=80223520 scale_us=25282 all_barriers_us=23969717 all_barriers=1309860
+ggml_wall_profile now_us=29392731 graphs=15425 graph_us=9359688 op.MUL_MAT_ID=8613581 op.GET_ROWS=132894 op.GLU=119244 mmid.iq2_xxs=658741 mmid.iq2_xs=560732 mmid.iq3_xxs=373123 mmid.iq3_s=4113777 mmid.iq2_s=1130420 mmid.iq1_m=1776788
+ggml_moe_profile calls=45056 convert_us=590959 route_us=178451 route_barrier_us=4594732 expert_us=85023338 scale_us=27640 all_barriers_us=25035031 all_barriers=1440924
+0.29.977.749 I slot print_timing: id  0 | task 67 | n_gen =    346, tg =  20.36 t/s, tg_3s =  23.08 t/s
+ggml_wall_profile now_us=30948567 graphs=16827 graph_us=9869022 op.MUL_MAT_ID=9088504 op.GET_ROWS=137911 op.GLU=124922 mmid.iq2_xxs=696752 mmid.iq2_xs=590644 mmid.iq3_xxs=390769 mmid.iq3_s=4320801 mmid.iq2_s=1185731 mmid.iq1_m=1903807
+ggml_moe_profile calls=49152 convert_us=637116 route_us=192971 route_barrier_us=4783251 expert_us=89848835 scale_us=30093 all_barriers_us=26156858 all_barriers=1572000
+ggml_wall_profile now_us=32632494 graphs=18230 graph_us=10502407 op.MUL_MAT_ID=9675018 op.GET_ROWS=143381 op.GLU=131511 mmid.iq2_xxs=739004 mmid.iq2_xs=629995 mmid.iq3_xxs=415221 mmid.iq3_s=4594758 mmid.iq2_s=1258374 mmid.iq1_m=2037666
+ggml_moe_profile calls=53248 convert_us=684920 route_us=207473 route_barrier_us=4979281 expert_us=95960174 scale_us=32597 all_barriers_us=27463951 all_barriers=1703076
+0.32.978.924 I slot print_timing: id  0 | task 67 | n_gen =    414, tg =  20.71 t/s, tg_3s =  22.66 t/s
+ggml_wall_profile now_us=34323573 graphs=19632 graph_us=11056902 op.MUL_MAT_ID=10184621 op.GET_ROWS=148570 op.GLU=136666 mmid.iq2_xxs=778029 mmid.iq2_xs=665979 mmid.iq3_xxs=436385 mmid.iq3_s=4811443 mmid.iq2_s=1318745 mmid.iq1_m=2174040
+ggml_moe_profile calls=57344 convert_us=731090 route_us=221362 route_barrier_us=5175901 expert_us=101219157 scale_us=34968 all_barriers_us=28689660 all_barriers=1834140
+0.36.015.236 I slot print_timing: id  0 | task 67 | n_gen =    483, tg =  20.97 t/s, tg_3s =  22.72 t/s
+ggml_wall_profile now_us=35884851 graphs=21034 graph_us=11575111 op.MUL_MAT_ID=10668600 op.GET_ROWS=153506 op.GLU=142040 mmid.iq2_xxs=814861 mmid.iq2_xs=699406 mmid.iq3_xxs=456319 mmid.iq3_s=5022680 mmid.iq2_s=1375561 mmid.iq1_m=2299773
+ggml_moe_profile calls=61440 convert_us=777179 route_us=235524 route_barrier_us=5357001 expert_us=106144854 scale_us=37396 all_barriers_us=29815017 all_barriers=1965216
+ggml_wall_profile now_us=37640022 graphs=22437 graph_us=12270674 op.MUL_MAT_ID=11323594 op.GET_ROWS=158422 op.GLU=147437 mmid.iq2_xxs=859342 mmid.iq2_xs=740747 mmid.iq3_xxs=484133 mmid.iq3_s=5328204 mmid.iq2_s=1458544 mmid.iq1_m=2452624
+ggml_moe_profile calls=65536 convert_us=824707 route_us=249302 route_barrier_us=5540595 expert_us=112968143 scale_us=39831 all_barriers_us=31160834 all_barriers=2096292
+0.39.040.772 I slot print_timing: id  0 | task 67 | n_gen =    547, tg =  21.00 t/s, tg_3s =  21.15 t/s
+ggml_wall_profile now_us=39296313 graphs=23839 graph_us=12867223 op.MUL_MAT_ID=11874639 op.GET_ROWS=163705 op.GLU=152495 mmid.iq2_xxs=904342 mmid.iq2_xs=777924 mmid.iq3_xxs=507622 mmid.iq3_s=5563272 mmid.iq2_s=1525423 mmid.iq1_m=2596056
+ggml_moe_profile calls=69632 convert_us=870592 route_us=262846 route_barrier_us=5725187 expert_us=118700495 scale_us=42309 all_barriers_us=32417272 all_barriers=2227356
+ggml_wall_profile now_us=41021519 graphs=25241 graph_us=13538701 op.MUL_MAT_ID=12496171 op.GET_ROWS=168336 op.GLU=157814 mmid.iq2_xxs=948923 mmid.iq2_xs=818958 mmid.iq3_xxs=534679 mmid.iq3_s=5847718 mmid.iq2_s=1599249 mmid.iq1_m=2746644
+ggml_moe_profile calls=73728 convert_us=917168 route_us=276027 route_barrier_us=5914198 expert_us=125203958 scale_us=44649 all_barriers_us=33811978 all_barriers=2358432
+0.42.086.625 I slot print_timing: id  0 | task 67 | n_gen =    614, tg =  21.10 t/s, tg_3s =  22.00 t/s
+ggml_wall_profile now_us=42719510 graphs=26644 graph_us=14190120 op.MUL_MAT_ID=13104071 op.GET_ROWS=173432 op.GLU=163016 mmid.iq2_xxs=991746 mmid.iq2_xs=856337 mmid.iq3_xxs=560238 mmid.iq3_s=6150574 mmid.iq2_s=1676549 mmid.iq1_m=2868627
+ggml_moe_profile calls=77824 convert_us=964349 route_us=289840 route_barrier_us=6098647 expert_us=131415644 scale_us=47106 all_barriers_us=35244394 all_barriers=2489508
+ggml_wall_profile now_us=44486677 graphs=28046 graph_us=14890170 op.MUL_MAT_ID=13755090 op.GET_ROWS=179879 op.GLU=168560 mmid.iq2_xxs=1036070 mmid.iq2_xs=897521 mmid.iq3_xxs=583871 mmid.iq3_s=6460177 mmid.iq2_s=1755430 mmid.iq1_m=3022021
+ggml_moe_profile calls=81920 convert_us=1014028 route_us=304525 route_barrier_us=6313539 expert_us=138248433 scale_us=49623 all_barriers_us=36635291 all_barriers=2620572
+0.45.107.213 I slot print_timing: id  0 | task 67 | n_gen =    678, tg =  21.11 t/s, tg_3s =  21.19 t/s
+ggml_wall_profile now_us=46269033 graphs=29447 graph_us=15524289 op.MUL_MAT_ID=14345139 op.GET_ROWS=185057 op.GLU=174224 mmid.iq2_xxs=1077773 mmid.iq2_xs=936231 mmid.iq3_xxs=606985 mmid.iq3_s=6727486 mmid.iq2_s=1822873 mmid.iq1_m=3173791
+ggml_moe_profile calls=86016 convert_us=1061843 route_us=319079 route_barrier_us=6516939 expert_us=144344369 scale_us=52096 all_barriers_us=37977933 all_barriers=2751648
+ggml_wall_profile now_us=47877584 graphs=30850 graph_us=16088027 op.MUL_MAT_ID=14867473 op.GET_ROWS=190024 op.GLU=179868 mmid.iq2_xxs=1114907 mmid.iq2_xs=970726 mmid.iq3_xxs=625318 mmid.iq3_s=6964374 mmid.iq2_s=1882690 mmid.iq1_m=3309458
+ggml_moe_profile calls=90112 convert_us=1108083 route_us=333013 route_barrier_us=6704346 expert_us=149715324 scale_us=54538 all_barriers_us=39200498 all_barriers=2882724
+0.48.128.639 I slot print_timing: id  0 | task 67 | n_gen =    744, tg =  21.17 t/s, tg_3s =  21.84 t/s
+ggml_wall_profile now_us=49554770 graphs=32252 graph_us=16701992 op.MUL_MAT_ID=15434694 op.GET_ROWS=194843 op.GLU=185728 mmid.iq2_xxs=1155875 mmid.iq2_xs=1007005 mmid.iq3_xxs=646501 mmid.iq3_s=7212892 mmid.iq2_s=1952495 mmid.iq1_m=3459926
+ggml_moe_profile calls=94208 convert_us=1154088 route_us=346972 route_barrier_us=6882839 expert_us=155592135 scale_us=56801 all_barriers_us=40522827 all_barriers=3013788
+0.51.157.523 I slot print_timing: id  0 | task 67 | n_gen =    812, tg =  21.27 t/s, tg_3s =  22.45 t/s
+ggml_wall_profile now_us=51160480 graphs=33654 graph_us=17266552 op.MUL_MAT_ID=15958651 op.GET_ROWS=199873 op.GLU=190937 mmid.iq2_xxs=1195111 mmid.iq2_xs=1041557 mmid.iq3_xxs=665023 mmid.iq3_s=7441181 mmid.iq2_s=2012752 mmid.iq1_m=3603027
+ggml_moe_profile calls=98304 convert_us=1199891 route_us=361128 route_barrier_us=7068770 expert_us=160993191 scale_us=59189 all_barriers_us=41729382 all_barriers=3144864
+ggml_wall_profile now_us=52917113 graphs=35057 graph_us=17944037 op.MUL_MAT_ID=16591361 op.GET_ROWS=205076 op.GLU=196336 mmid.iq2_xxs=1240887 mmid.iq2_xs=1082518 mmid.iq3_xxs=691513 mmid.iq3_s=7736554 mmid.iq2_s=2092282 mmid.iq1_m=3747607
+ggml_moe_profile calls=102400 convert_us=1248838 route_us=375641 route_barrier_us=7274369 expert_us=167593435 scale_us=61563 all_barriers_us=43077978 all_barriers=3275940
+0.54.192.478 I slot print_timing: id  0 | task 67 | n_gen =    874, tg =  21.21 t/s, tg_3s =  20.43 t/s
+ggml_wall_profile now_us=54780534 graphs=36459 graph_us=18682915 op.MUL_MAT_ID=17266163 op.GET_ROWS=213833 op.GLU=206643 mmid.iq2_xxs=1294372 mmid.iq2_xs=1128123 mmid.iq3_xxs=719056 mmid.iq3_s=8041046 mmid.iq2_s=2183376 mmid.iq1_m=3900190
+ggml_moe_profile calls=106496 convert_us=1301230 route_us=391542 route_barrier_us=7616939 expert_us=174296841 scale_us=64069 all_barriers_us=45058235 all_barriers=3407004
+ggml_wall_profile now_us=56691592 graphs=37861 graph_us=19430216 op.MUL_MAT_ID=17912381 op.GET_ROWS=237612 op.GLU=223726 mmid.iq2_xxs=1342405 mmid.iq2_xs=1167486 mmid.iq3_xxs=742862 mmid.iq3_s=8337118 mmid.iq2_s=2280308 mmid.iq1_m=4042202
+ggml_moe_profile calls=110592 convert_us=1352927 route_us=408041 route_barrier_us=8340831 expert_us=179872492 scale_us=66616 all_barriers_us=48347102 all_barriers=3538080
+0.57.217.580 I slot print_timing: id  0 | task 67 | n_gen =    935, tg =  21.14 t/s, tg_3s =  20.16 t/s
+ggml_wall_profile now_us=58365750 graphs=39264 graph_us=19953784 op.MUL_MAT_ID=18398967 op.GET_ROWS=242810 op.GLU=228784 mmid.iq2_xxs=1380465 mmid.iq2_xs=1201413 mmid.iq3_xxs=763632 mmid.iq3_s=8561634 mmid.iq2_s=2335975 mmid.iq1_m=4155848
+ggml_moe_profile calls=114688 convert_us=1399917 route_us=422708 route_barrier_us=8525530 expert_us=184937800 scale_us=69003 all_barriers_us=49390584 all_barriers=3669156
+1.00.233.986 I slot print_timing: id  0 | task 67 | n_gen =    998, tg =  21.12 t/s, tg_3s =  20.89 t/s
+ggml_wall_profile now_us=60171869 graphs=40666 graph_us=20699242 op.MUL_MAT_ID=19097008 op.GET_ROWS=247811 op.GLU=233758 mmid.iq2_xxs=1428970 mmid.iq2_xs=1243101 mmid.iq3_xxs=790578 mmid.iq3_s=8898848 mmid.iq2_s=2420219 mmid.iq1_m=4315292
+ggml_moe_profile calls=118784 convert_us=1447741 route_us=436469 route_barrier_us=8709316 expert_us=192223824 scale_us=71497 all_barriers_us=50882060 all_barriers=3800220
+1.01.396.734 I slot print_timing: id  0 | task 67 | prompt eval time =    2021.57 ms /    88 tokens (   22.97 ms per token,    43.53 tokens per second)
+1.01.396.752 I slot print_timing: id  0 | task 67 |        eval time =   48361.39 ms /  1024 tokens (   47.27 ms per token,    21.15 tokens per second)
+1.01.396.754 I slot print_timing: id  0 | task 67 |       total time =   50382.95 ms /  1112 tokens
+1.01.396.755 I slot print_timing: id  0 | task 67 |    graphs reused =       1077
+1.01.396.757 I slot print_timing: id  0 | task 67 |   graph reallocs =          9    /     0        (same size) / (changed size)
+1.01.396.805 I slot      release: id  0 | task 67 | stop processing: n_tokens = 1111, truncated = 0

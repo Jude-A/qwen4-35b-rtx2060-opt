@@ -1,0 +1,47 @@
+{
+  "tache": "c-matrice",
+  "correct": true,
+  "detail": "[]",
+  "secondes": 34.9,
+  "jetons": 943,
+  "fin": "stop",
+  "prompt": "Écris `spirale(m)` qui renvoie la liste des éléments d'une matrice (liste de listes, rectangulaire, éventuellement vide) parcourue en spirale dans le sens horaire depuis le coin haut gauche.",
+  "attendu": "('code', 'spirale', [('[[1,2,3],[4,5,6],[7,8,9]]', [1, 2, 3, 6, 9, 8, 7, 4, 5]), ('[]', []), ('[[1,2,3,4]]', [1, 2, 3, 4]), ('[[1],[2],[3]]', [1, 2, 3]), ('[[1,2],[3,4],[5,6]]', [1, 2, 4, 6, 5, 3])])",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\ndef spirale(m):\n    \"\"\"Renvoie les éléments de la matrice m (liste de listes) en spirale\n    horaire, en partant du coin haut gauche.\"\"\"\n    if not m or not m[0]:\n        return []\n\n    n, p = len(m), len(m[0])\n    haut, bas = 0, n - 1\n    gauche, droite = 0, p - 1\n    res = []\n\n    while haut <= bas and gauche <= droite:\n        # ligne du haut, de gauche à droite\n        for j in range(gauche, droite + 1):\n            res.append(m[haut][j])\n        haut += 1\n\n        # colonne de droite, de haut en bas\n        for i in range(haut, bas + 1):\n            res.append(m[i][droite])\n        droite -= 1\n\n        # ligne du bas, de droite à gauche\n        if haut <= bas:\n            for j in range(droite, gauche - 1, -1):\n                res.append(m[bas][j])\n            bas -= 1\n\n        # colonne de gauche, de bas en haut\n        if gauche <= droite:\n            for i in range(bas, haut - 1, -1):\n                res.append(m[i][gauche])\n            gauche += 1\n\n    return res\n```",
+          "reasoning_content": "The user wants a function `spirale(m)` that returns the list of elements of a matrix (list of lists, rectangular, possibly empty) traversed in a spiral clockwise starting from the top-left corner.\n\nStandard spiral order traversal. Handle empty matrix (empty list, or list containing empty lists).\n\nLet me write it carefully.\n\n```python\ndef spirale(m):\n    if not m or not m[0]:\n        return []\n    n, p = len(m), len(m[0])\n    res = []\n    haut, bas = 0, n - 1\n    gauche, droite = 0, p - 1\n    while haut <= bas and gauche <= droite:\n        for j in range(gauche, droite + 1):\n            res.append(m[haut][j])\n        haut += 1\n        for i in range(haut, bas + 1):\n            res.append(m[i][droite])\n        droite -= 1\n        if haut <= bas:\n            for j in range(droite, gauche - 1, -1):\n                res.append(m[bas][j])\n            bas -= 1\n        if gauche <= droite:\n            for i in range(bas, haut - 1, -1):\n                res.append(m[i][gauche])\n            gauche += 1\n    return res\n```\n\nCheck: 3x3 matrix [[1,2,3],[4,5,6],[7,8,9]] → 1,2,3,6,9,8,7,4,5. Correct.\n\nSingle row: [[1,2,3]] → haut=0,bas=0,gauche=0,droite=2. First loop: 1,2,3. haut=1. Second loop range(1,1) empty. droite=1. if haut<=bas: 1<=0 false. if gauche<=droite: 0<=1 true: for i in range(0, 0, -1) empty; gauche=1. Loop condition: haut(1) <= bas(0) false. Done. Good.\n\nSingle column: [[1],[2],[3]] → first loop: 1. haut=1. second loop range(1,3): 2,3. droite=0. if haut<=bas: 1<=2 true: for j in range(0,-1,-1): empty; bas=1. if gauche<=droite: 0<=0 true: for i in range(1,0,-1): empty; gauche=1. Loop: haut(1)<=bas(1) and gauche(1)<=droite(0) false. Result [1,2,3]. Good.\n\nEmpty: [] → return []. [[]] → m[0] empty → return [].\n\nMaybe also handle non-rectangular? The problem says rectangular. Fine.\n\nProvide just the function in a python block."
+        }
+      }
+    ],
+    "created": 1796589056,
+    "model": "C:\\Users\\andre\\Documents\\Codex\\2026-12-04\\https-github-com-nbald-llama-cpp\\models\\UD-IQ2_XXS\\Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 943,
+      "prompt_tokens": 93,
+      "total_tokens": 1036,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-EhKBTT9TYRxpOdx0mS03ZWsvdAdLdfIp",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 93,
+      "prompt_ms": 1322.557,
+      "prompt_per_token_ms": 14.221043010752688,
+      "prompt_per_second": 70.31833032527143,
+      "predicted_n": 943,
+      "predicted_ms": 33399.809,
+      "predicted_per_token_ms": 35.456272823779194,
+      "predicted_per_second": 28.203754099312363
+    }
+  }
+}

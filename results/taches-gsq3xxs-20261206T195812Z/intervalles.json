@@ -1,0 +1,47 @@
+{
+  "tache": "intervalles",
+  "correct": true,
+  "detail": "5",
+  "secondes": 33.5,
+  "jetons": 715,
+  "fin": "stop",
+  "prompt": "Créneaux semi-ouverts [début,fin) : A(1,5), B(5,9), C(3,6), D(5,7), E(7,8). Combien de paires distinctes ont une intersection de durée strictement positive ?",
+  "attendu": "('num', 5)",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "## Analyse des paires\n\nIl y a $\\binom{5}{2} = 10$ paires. Pour chaque paire, on calcule la longueur de l'intersection $[\\max(début), \\min(fin))$.\n\n| Paire | Intersection | Durée | > 0 ? |\n|---|---|---|---|\n| A(1,5) & B(5,9) | vide (5 exclu de A) | 0 | non |\n| A(1,5) & C(3,6) | [3,5) | 2 | **oui** |\n| A(1,5) & D(5,7) | vide | 0 | non |\n| A(1,5) & E(7,8) | vide | 0 | non |\n| B(5,9) & C(3,6) | [5,6) | 1 | **oui** |\n| B(5,9) & D(5,7) | [5,7) | 2 | **oui** |\n| B(5,9) & E(7,8) | [7,8) | 1 | **oui** |\n| C(3,6) & D(5,7) | [5,6) | 1 | **oui** |\n| C(3,6) & E(7,8) | vide | 0 | non |\n| D(5,7) & E(7,8) | vide (7 exclu de D) | 0 | non |\n\nLes paires valides sont : {A,C}, {B,C}, {B,D}, {B,E}, {C,D}.\n\n**Total : 5 paires.**\n\nRÉPONSE: 5",
+          "reasoning_content": "We have intervals: A(1,5), B(5,9), C(3,6), D(5,7), E(7,8).\n\nCount pairs with intersection length > 0.\n\nPairs: 10 total.\n\nA-B: [1,5) ∩ [5,9) = empty (5 not in A). 0.\nA-C: [1,5)∩[3,6) = [3,5) length 2 >0. Yes.\nA-D: [1,5)∩[5,7) empty. No.\nA-E: [1,5)∩[7,8) empty. No.\nB-C: [5,9)∩[3,6) = [5,6) length 1. Yes.\nB-D: [5,9)∩[5,7) = [5,7) length 2. Yes.\nB-E: [5,9)∩[7,8) = [7,8) length 1. Yes.\nC-D: [3,6)∩[5,7) = [5,6) length 1. Yes.\nC-E: [3,6)∩[7,8) empty. No.\nD-E: [5,7)∩[7,8) empty. No.\n\nCount: A-C, B-C, B-D, B-E, C-D = 5."
+        }
+      }
+    ],
+    "created": 1796587423,
+    "model": "C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\models\\GSQ-RCO\\Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 715,
+      "prompt_tokens": 111,
+      "total_tokens": 826,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-wixZmW36E7UQa0l8iHFaAqhiIVObni8F",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 111,
+      "prompt_ms": 1910.449,
+      "prompt_per_token_ms": 17.211252252252255,
+      "prompt_per_second": 58.10152482479249,
+      "predicted_n": 715,
+      "predicted_ms": 31621.535,
+      "predicted_per_token_ms": 44.28786414565826,
+      "predicted_per_second": 22.57954903201252
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "tache": "tournoi",
+  "correct": true,
+  "detail": "36",
+  "secondes": 13.1,
+  "jetons": 270,
+  "fin": "stop",
+  "prompt": "Un tournoi à élimination directe réunit 37 équipes (des exemptions sont possibles). Combien de matchs faut-il jouer pour désigner le vainqueur ?",
+  "attendu": "('num', 36)",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "## Raisonnement\n\nDans un tournoi à élimination directe, **chaque match élimine exactement une équipe** (le perdant quitte la compétition).\n\nPour désigner un vainqueur, il faut qu'il reste **une seule équipe** invaincue : il faut donc éliminer les $37 - 1 = 36$ autres équipes.\n\nComme chaque match produit exactement une élimination, le nombre de matchs nécessaires est exactement :\n\n$$36$$\n\n**Vérification par l'arbre du tournoi :** avec des exemptions, le nombre de matchs n'est pas déterminé par la seule structure du tableau (par exemple, 37 équipes peuvent donner un premier tour de 18 matchs avec une exemption, puis 19 équipes → 9 matchs + 1 exemption, etc.). Mais quel que soit le déroulement, chaque match supprime une équipe, et il faut 36 suppressions : le total est toujours 36.\n\nRÉPONSE: 36",
+          "reasoning_content": "In a single-elimination tournament, each match eliminates exactly one team. To determine a winner from 37 teams, we need to eliminate 36 teams, so 36 matches.\n\nAnswer: 36.\n\nLet me write reasoning in French."
+        }
+      }
+    ],
+    "created": 1796586308,
+    "model": "C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\models\\UD-IQ3_XXS\\Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 270,
+      "prompt_tokens": 84,
+      "total_tokens": 354,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-CIDxxKskAZolVnxd8zOfLcjmga3OzoHJ",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 84,
+      "prompt_ms": 1666.221,
+      "prompt_per_token_ms": 19.835964285714287,
+      "prompt_per_second": 50.413480564703,
+      "predicted_n": 270,
+      "predicted_ms": 11395.805,
+      "predicted_per_token_ms": 42.3635873605948,
+      "predicted_per_second": 23.605177519271344
+    }
+  }
+}

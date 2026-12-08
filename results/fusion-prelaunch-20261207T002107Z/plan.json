@@ -1,0 +1,25 @@
+{
+  "variante": [
+    "P=%PROD",
+    "B=%PROD BIN:downloads/mix-b",
+    "D=%PROD BIN:downloads/mix-d",
+    "DP=%PROD BIN:downloads/mix-d ENV:GGML_SCHED_PRELAUNCH=1"
+  ],
+  "ordre": [
+    "P",
+    "B",
+    "D",
+    "DP",
+    "DP",
+    "D",
+    "B",
+    "P"
+  ],
+  "modele": "gsq3xxs",
+  "jetons": 512,
+  "long": [
+    8192
+  ],
+  "nom": "fusion-prelaunch",
+  "binaire": null
+}

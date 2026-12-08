@@ -1,0 +1,44 @@
+{
+  "case": "planning",
+  "prompt": "Projet à t=0. A dure 7 minutes. B dure 6 et peut commencer 3 minutes après le début de A. C dure 4 et attend A et B. D dure 2 et attend A. E dure 3 et attend C et D. Ressources indépendantes. À quelle minute finit E au plus tôt ?",
+  "expected": 16,
+  "correct": true,
+  "seconds": 14.51600000000326,
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"résultat\": 16}",
+          "reasoning_content": "We need to compute earliest finish of E.\n\nA: starts t=0, duration 7 → finishes t=7.\nB: can start 3 minutes after start of A → earliest start t=3, duration 6 → finishes t=9.\nC: waits for A and B → earliest start max(7,9)=9, duration 4 → finishes t=13.\nD: waits for A → earliest start 7, duration 2 → finishes t=9.\nE: waits for C and D → earliest start max(13,9)=13, duration 3 → finishes t=16.\n\nAnswer: 16.\n\nJSON only with key \"résultat\"."
+        }
+      }
+    ],
+    "created": 1796468826,
+    "model": "models/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 161,
+      "prompt_tokens": 106,
+      "total_tokens": 267,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-3C2vC707MN1LjvH1ZSh3eDXCA34GsFxx",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 106,
+      "prompt_ms": 4283.176,
+      "prompt_per_token_ms": 40.407320754716984,
+      "prompt_per_second": 24.747990743317573,
+      "predicted_n": 161,
+      "predicted_ms": 10229.113,
+      "predicted_per_token_ms": 63.93195625,
+      "predicted_per_second": 15.64162992431504
+    }
+  }
+}

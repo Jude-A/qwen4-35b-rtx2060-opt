@@ -1,0 +1,47 @@
+{
+  "tache": "f-chiffres",
+  "correct": true,
+  "detail": "37",
+  "secondes": 18.5,
+  "jetons": 393,
+  "fin": "stop",
+  "prompt": "Quelle est la somme des chiffres de 2 puissance 30 ?",
+  "attendu": "('num', 37)",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "## Calcul\n\n**Étape 1 : Calculer 2³⁰**\n\nOn sait que 2¹⁰ = 1024, donc :\n\n2³⁰ = (2¹⁰)³ = 1024³\n\n- 1024² = 1 048 576\n- 1024³ = 1 048 576 × 1024 = 1 073 741 824\n\n**Étape 2 : Somme des chiffres**\n\nLes chiffres de 1 073 741 824 sont : 1, 0, 7, 3, 7, 4, 1, 8, 2, 4\n\n1 + 0 + 7 + 3 + 7 + 4 + 1 + 8 + 2 + 4 = 37\n\nVérification partielle : 1+0=1 ; +7=8 ; +3=11 ; +7=18 ; +4=22 ; +1=23 ; +8=31 ; +2=33 ; +4=37 ✓\n\nRÉPONSE: 37",
+          "reasoning_content": "2^30 = 1073741824.\n\nSum of digits: 1+0+7+3+7+4+1+8+2+4 = 37.\n\nLet me verify: 1+0=1, +7=8, +3=11, +7=18, +4=22, +1=23, +8=31, +2=33, +4=37.\n\nYes, 37."
+        }
+      }
+    ],
+    "created": 1796588282,
+    "model": "C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\models\\GSQ-RCO\\Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 393,
+      "prompt_tokens": 64,
+      "total_tokens": 457,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-GUS1PsDslMFjDetstg22fdWR0fR5b9u2",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 64,
+      "prompt_ms": 1493.503,
+      "prompt_per_token_ms": 23.335984375,
+      "prompt_per_second": 42.85227415010215,
+      "predicted_n": 393,
+      "predicted_ms": 17054.473,
+      "predicted_per_token_ms": 43.50630867346939,
+      "predicted_per_second": 22.985172277091173
+    }
+  }
+}

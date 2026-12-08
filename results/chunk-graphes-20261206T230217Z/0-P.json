@@ -1,0 +1,99 @@
+{
+  "label": "0-P",
+  "model": "gsq3xxs",
+  "flags": [
+    "-c",
+    "73728",
+    "-ctk",
+    "q4_0",
+    "-ctv",
+    "q4_0",
+    "-ub",
+    "1024",
+    "--lazy-mode",
+    "on",
+    "--cache-ram",
+    "0",
+    "--reasoning-budget",
+    "2048",
+    "-t",
+    "12",
+    "-np",
+    "1",
+    "-fa",
+    "on",
+    "--fit",
+    "off",
+    "-ngl",
+    "99",
+    "--moe-cache-mib",
+    "1024",
+    "--moe-cache-cpu-share",
+    "0.95",
+    "-ot",
+    "blk\\.(0|[2-9]|[12][0-9]|3[0-6])\\.ffn_(gate|up|down)_exps=CPU"
+  ],
+  "env": {},
+  "vram_apres_chargement": {
+    "free_mib": 512,
+    "temperature_c": 67
+  },
+  "court": {
+    "jetons_s": 24.255011123196507,
+    "samples": {
+      "analyse": {
+        "usage": {
+          "completion_tokens": 512,
+          "prompt_tokens": 176,
+          "total_tokens": 688,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 176,
+          "prompt_ms": 2757.941,
+          "prompt_per_token_ms": 15.670119318181817,
+          "prompt_per_second": 63.81572339654837,
+          "predicted_n": 512,
+          "predicted_ms": 21196.007,
+          "predicted_per_token_ms": 41.47946575342466,
+          "predicted_per_second": 24.10831436317227
+        },
+        "finish": "length"
+      },
+      "code": {
+        "usage": {
+          "completion_tokens": 512,
+          "prompt_tokens": 111,
+          "total_tokens": 623,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 111,
+          "prompt_ms": 1841.595,
+          "prompt_per_token_ms": 16.590945945945947,
+          "prompt_per_second": 60.273838710465654,
+          "predicted_n": 512,
+          "predicted_ms": 21022.073,
+          "predicted_per_token_ms": 41.13908610567515,
+          "predicted_per_second": 24.307783537808092
+        },
+        "finish": "length"
+      }
+    },
+    "memoire": {
+      "ram_dispo_min_mo": 3446.0,
+      "pages_lues_total": 241,
+      "pages_lues_max_s": 60
+    },
+    "vram": {
+      "free_mib": 363,
+      "temperature_c": 74
+    }
+  }
+}

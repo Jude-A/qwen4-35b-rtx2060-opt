@@ -1,0 +1,47 @@
+{
+  "tache": "jours",
+  "correct": true,
+  "detail": "104",
+  "secondes": 38.5,
+  "jetons": 899,
+  "fin": "stop",
+  "prompt": "Combien de jours séparent le 17 novembre 2026 du 1er mars 2027 (le 1er mars exclu du décompte, c'est-à-dire la différence de dates) ?",
+  "attendu": "('num', 104)",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "## Calcul\n\n**Étape 1 : du 17 novembre 2026 au 31 décembre 2026**\n\nLe 17 novembre 2026 est le 321ᵉ jour de 2026 (304 jours jusqu'au 31 octobre + 17).\n2026 n'est pas bissextile → 365 jours.\n\n365 − 321 = **44 jours**\n\n**Étape 2 : du 1ᵉʳ janvier 2027 au 1ᵉʳ mars 2027**\n\nJanvier : 31 jours + Février : 28 jours (2027 non bissextile) = **59 jours**\n\n**Étape 3 : total**\n\n44 + 59 = **104 jours**\n\n*Vérification par les jours de la semaine :* le 17 novembre 2026 est un mardi, le 1ᵉʳ mars 2027 est un lundi. Or 104 = 14 × 7 + 6, et mardi + 6 jours = lundi. ✔\n\nRÉPONSE: 104",
+          "reasoning_content": "We need days between 17 November 2026 and 1 March 2027.\n\nFrom 17 Nov 2026 to 17 Dec 2026: 30 days\n17 Dec to 17 Jan 2027: 31 days → 61\n17 Jan to 17 Feb 2027: 31 days → 92\n17 Feb to 17 Mar: 28 days (2027 not leap) → 120\nBut we need 1 March, which is 16 days before 17 March: 120 - 16 = 104.\n\nLet me verify with day-of-year computation.\n\n2026: Nov 17. Day of year: Jan 31, Feb 28 (2026 not leap), Mar 31, Apr 30, May 31, Jun 30, Jul 31, Aug 31, Sep 30, Oct 31 = 31+28=59, +31=90, +30=120, +31=151, +30=181, +31=212, +31=243, +30=273, +31=304. So Oct 31 is day 304. Nov 17 = 304+17 = 321. Days remaining in 2026: 365 - 321 = 44.\n\nThen March 1, 2027: day of year = 31 (Jan) + 28 (Feb) + 1 = 60.\n\nTotal = 44 + 60 = 104.\n\nSo 104 days.\n\nCheck day of week: 17 Nov 2026 — let's verify. 1 Jan 2026 is a Thursday. Day 321: (321-1) mod 7 = 320 mod 7 = 320 - 315 = 5. Thursday + 5 = Tuesday. So 17 Nov 2026 is Tuesday. 1 March 2027: day 60 of 2027. 1 Jan 2027 is Friday (2026 has 365 days, so shifts by 1). (60-1) mod 7 = 59 mod 7 = 3. Friday + 3 = Monday. 104 mod 7 = 104 - 98 = 6. Tuesday + 6 = Monday. ✓"
+        }
+      }
+    ],
+    "created": 1796586046,
+    "model": "C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\models\\UD-IQ3_XXS\\Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 899,
+      "prompt_tokens": 100,
+      "total_tokens": 999,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-0moUrUl0j4wTe6Yf5RYQU2JL213kmi5c",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 100,
+      "prompt_ms": 1761.811,
+      "prompt_per_token_ms": 17.618109999999998,
+      "prompt_per_second": 56.7597772973378,
+      "predicted_n": 899,
+      "predicted_ms": 36789.404,
+      "predicted_per_token_ms": 40.968155902004455,
+      "predicted_per_second": 24.409202171364342
+    }
+  }
+}

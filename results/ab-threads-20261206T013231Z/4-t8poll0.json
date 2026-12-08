@@ -1,0 +1,53 @@
+{
+  "rate": 25.363830274442194,
+  "gpu": {
+    "free_mib": 326,
+    "temperature_c": 73
+  },
+  "samples": {
+    "analyse": {
+      "usage": {
+        "completion_tokens": 160,
+        "prompt_tokens": 176,
+        "total_tokens": 336,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 176,
+        "prompt_ms": 1997.021,
+        "prompt_per_token_ms": 11.346710227272727,
+        "prompt_per_second": 88.13127152894236,
+        "predicted_n": 160,
+        "predicted_ms": 6439.021,
+        "predicted_per_token_ms": 40.49698742138364,
+        "predicted_per_second": 24.69319481952303
+      },
+      "finish": "length"
+    },
+    "code": {
+      "usage": {
+        "completion_tokens": 160,
+        "prompt_tokens": 111,
+        "total_tokens": 271,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 111,
+        "prompt_ms": 1479.868,
+        "prompt_per_token_ms": 13.332144144144143,
+        "prompt_per_second": 75.00668978584577,
+        "predicted_n": 160,
+        "predicted_ms": 6177.37,
+        "predicted_per_token_ms": 38.85138364779874,
+        "predicted_per_second": 25.739109038312424
+      },
+      "finish": "length"
+    }
+  }
+}

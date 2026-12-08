@@ -1,0 +1,47 @@
+{
+  "tache": "cr-avant",
+  "correct": true,
+  "detail": "5030",
+  "secondes": 6.7,
+  "jetons": 136,
+  "fin": "stop",
+  "prompt": "Compte rendu de la réunion du 14 mars. Présents : Mme Ferrand (présidente), M. Okafor (trésorier), Mme Lindqvist, M. Barre. Le trésorier annonce un solde de 4 380 € au 1er mars, après paiement de la salle (650 €). La subvention municipale de 1 200 € est attendue pour avril mais n'est pas encore versée. Mme Lindqvist propose d'acheter un vidéoprojecteur à 540 € ; la décision est reportée à la prochaine réunion faute de quorum sur ce point, M. Barre ayant dû partir à 19 h 40. La date de la fête annuelle est fixée au samedi 21 juin ; Mme Ferrand se charge de la déclaration en mairie. Prochaine réunion : le 11 avril à 18 h 30.\n\nQuel aurait été le solde en euros au 1er mars sans le paiement de la salle ?",
+  "attendu": "('num', 5030)",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Le solde annoncé au 1er mars (4 380 €) est un solde **après** paiement de la salle (650 €). Pour retrouver le solde sans cette dépense, il suffit d'y réajouter le montant payé :\n\n4 380 € + 650 € = 5 030 €\n\nRÉPONSE: 5030",
+          "reasoning_content": "The balance at March 1 is 4380 € after paying the room (650 €). Without the payment, it would be 4380 + 650 = 5030 €."
+        }
+      }
+    ],
+    "created": 1796588823,
+    "model": "C:\\Users\\andre\\Documents\\Codex\\2026-12-04\\https-github-com-nbald-llama-cpp\\models\\UD-IQ2_XXS\\Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 136,
+      "prompt_tokens": 271,
+      "total_tokens": 407,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-o5xCsSYIBpoO3yIcryKzoPYmo2qFE9gO",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 271,
+      "prompt_ms": 1886.007,
+      "prompt_per_token_ms": 6.959435424354243,
+      "prompt_per_second": 143.68981663376647,
+      "predicted_n": 136,
+      "predicted_ms": 4759.582,
+      "predicted_per_token_ms": 35.25616296296297,
+      "predicted_per_second": 28.363835311588286
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "input_tokens": 8192,
+  "recall_in_first_100_chars": true,
+  "content": "Le code de contrôle est **SILEX-4827**.\n\n**Explication :**\nCette information est explicitement indiquée dans la première phrase de votre texte : *\"Le code de contrôle est SILEX-4827.\"* Le reste du texte consiste en une liste répétitive de lignes de registre (de 0000 à 0478) indiquant toutes le même statut (\"dossier de maintenance classé au registre\"), sans contenir d'autre code de contrôle. Le code demandé est donc celui mentionné dès le début.\n\n*Note : Bien que le code soit clairement énoncé, il n'y a aucune relation logique ou mathématique visible entre ce code (SILEX-4827) et les numéros de ligne (0000-0478) ou le nombre total de lignes (479 lignes). Il s'agit donc d'une information factuelle donnée dans l'énoncé.*\n\nCependant, si cette question fait partie d'un exercice de vérification ou de détection d'incohérence (par exemple, dans un contexte de sécurité ou d'audit), on pourrait noter que :\n- Le code **SILEX-4827** ne correspond à aucun numéro de ligne présent dans le registre (qui s'arrête à 0478).\n- Il n'y a aucune ligne dont le contenu ou l'identifiant correspond à \"SILEX-4827\".\n\nMais selon la consigne stricte de répondre à la question \"Quel est le code de contrôle ?\", la réponse est bien **SILEX-4827**, tel qu'écrit dans le texte.\n\nSi la question sous-entendait \"Quel est le code de contrôle *valide* ou *cohérent* avec le registre ?\", il n'y en a aucun, car le seul code fourni est indépendant des données du registre. Mais dans un contexte de lecture simple, la réponse est littérale.\n\n**Réponse finale :**\nLe code de contrôle est **SILEX-4827**.\n\n**Explication :**\nCe code est explicitement mentionné dans la première phrase de la description fournie : *\"Le code de contrôle est SILEX-4827.\"* Aucune autre information dans la liste des lignes ne contredit ou ne modifie cette donnée. Les lignes suivantes décrivent uniquement des dossiers de maintenance classés",
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 8192,
+    "prompt_ms": 60260.595,
+    "prompt_per_token_ms": 7.356029663085938,
+    "prompt_per_second": 135.94289933579316,
+    "predicted_n": 512,
+    "predicted_ms": 20090.289,
+    "predicted_per_token_ms": 39.315634050880625,
+    "predicted_per_second": 25.43517417793243
+  },
+  "tokens_evaluated": 8192,
+  "truncated": false,
+  "follow_up": {
+    "input_tokens": 8229,
+    "timings": {
+      "cache_n": 8188,
+      "prompt_n": 41,
+      "prompt_ms": 932.529,
+      "prompt_per_token_ms": 22.74460975609756,
+      "prompt_per_second": 43.966461096652225,
+      "predicted_n": 15,
+      "predicted_ms": 630.702,
+      "predicted_per_token_ms": 45.05014285714286,
+      "predicted_per_second": 22.197487878586085
+    },
+    "content": "Le code de contrôle est SILEX-4827.",
+    "truncated": false
+  }
+}

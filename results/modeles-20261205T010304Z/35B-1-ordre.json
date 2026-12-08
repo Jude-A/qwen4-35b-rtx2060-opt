@@ -1,0 +1,44 @@
+{
+  "case": "ordre",
+  "prompt": "Quatre colis J,K,L,M forment une file. K précède J. L est immédiatement après M. Il y a exactement un colis entre K et J. Donne toutes les files possibles sous forme de liste de chaînes sans espaces, en ordre alphabétique.",
+  "expected": [],
+  "correct": false,
+  "seconds": 38.06199999999808,
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "length",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "",
+          "reasoning_content": "We have 4 packages J, K, L, M in a queue (line). Constraints:\n- K precedes J (K before J).\n- L is immediately after M (M then L adjacent, M before L).\n- Exactly one package between K and J (so positions differ by 2).\n\nFind all permutations satisfying.\n\nPositions 1-4. Let's enumerate permutations of J,K,L,M.\n\nConstraint: |pos(K) - pos(J)| = 2, and pos(K) < pos(J).\n\nPossible (K,J) position pairs: (1,3), (2,4).\n\nCase (K,J) = (1,3): remaining positions 2 and 4 for L,M. L immediately after M: M at position p, L at p+1. Options: M=2, L=3 — no, 3 is J. M=4,L=5 no. M=2,L=3 invalid. So no valid.\n\nWait, positions 2 and 4 are not adjacent, so L immediately after M impossible. So case fails.\n\nCase (K,J) = (2,4): remaining positions 1 and 3 for L,M. M=1, L=2? No, 2 is K. M=3, L=4? No, 4 is J. Hmm, positions 1 and 3 not adjacent. Fails.\n\nHmm, so no solutions? Let me re-check. Maybe \"exactly one colis between K and J\" means positions differ by 2 — yes.\n\nHmm, so with 4 items, K at position p, J at p+2. Remaining two positions are the other two. If K=1,J=3: remaining 2,4 — not adjacent. If K=2,J=4: remaining 1,3 — not adjacent. So indeed no solution.\n\nHmm, but maybe the intended answer is empty list. But let me reconsider: maybe \"L est immédiatement après M\" — L immediately after M, yes adjacent.\n\nSo the answer is empty list. But wait — maybe the puzzle intends something else. Let me double check: perhaps the constraint \"exactly one colis between K and J\" could be interpreted as K and J not necessarily... no.\n\nHmm, but maybe the intended answer is [\"KM JL\"]? No.\n\nLet me reconsider: maybe the answer should be empty. But the question asks \"Donne toutes les files possibles\" — perhaps the expected answer is empty list [].\n\nActually, let me reconsider whether \"K précède J\" plus \"exactly one between\" — maybe the intended reading is that the queue could be like K _ J with the middle being L or M, and L immediately after M... Let's check all permutations exhaustively to be safe.\n\nAll 24 permutations:\n1. JKLM: K at 2, J at 1 — K doesn't precede J. No.\n2. JKML: no.\n3. JKL M: J first, no.\n4. JMLK: no.\n5. JMKL: no.\n6. JLMK: no.\n7. KJLM: K=1,J=2, zero between. No.\n8. KJML: no.\n9. KLMJ: K=1,J=4, two between. No.\n10. KMLJ: K=1,J=4. No.\n11. KLJM: K=1,J=3, one between (L). L immediately after M? L=2, M=4. No.\n12. KLMJ done.\n13. KJLM done.\n14. KMLJ done.\n15. LKJM: K=2,J=4, one between (J? no, position 3 is J)... wait LKJM: L=1,K=2,J=3,M=4. K=2,J=3, zero between. No.\n16. LMKJ: K=3,J=4. No.\n17. LMJK: K=4, J=3. No.\n18. LKJM done.\n19. MLKJ: K=3,J=4. No.\n20. MLJK: K=4,J=2. No.\n21. MKLJ: K=2,J=4, one between (L=3). L immediately after M? M=1, L=3. No.\n22. MKJL: K=2,J=3. No.\n23. MJKL: K=3,J=2. No.\n24. MJLK: K=4,J=2. No.\n\nSo indeed no valid arrangement. Answer: empty list."
+        }
+      }
+    ],
+    "created": 1796432690,
+    "model": "models/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 1024,
+      "prompt_tokens": 89,
+      "total_tokens": 1113,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-n8p5tMt8Q2UunNzqSHDeAw8AZ3UUcmTg",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 89,
+      "prompt_ms": 1289.566,
+      "prompt_per_token_ms": 14.489505617977528,
+      "prompt_per_second": 69.01546721920398,
+      "predicted_n": 1024,
+      "predicted_ms": 36762.738,
+      "predicted_per_token_ms": 35.936205278592375,
+      "predicted_per_second": 27.827089483922553
+    }
+  }
+}

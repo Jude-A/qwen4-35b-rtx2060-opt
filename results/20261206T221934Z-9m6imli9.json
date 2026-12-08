@@ -1,0 +1,55 @@
+{
+  "timestamp_utc": "2026-12-06T22:19:34.615628+00:00",
+  "url": "http://127.0.0.1:8081",
+  "build": "b12987-ef708d40d",
+  "model": "C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\models\\GSQ-RCO\\Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "context": 73728,
+  "requested_tokens_per_prompt": 160,
+  "tokens_per_second": 20.560238221200148,
+  "samples": {
+    "analyse": {
+      "usage": {
+        "completion_tokens": 160,
+        "prompt_tokens": 176,
+        "total_tokens": 336,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 176,
+        "prompt_ms": 2838.291,
+        "prompt_per_token_ms": 16.12665340909091,
+        "prompt_per_second": 62.00914564433315,
+        "predicted_n": 160,
+        "predicted_ms": 8025.288,
+        "predicted_per_token_ms": 50.47350943396226,
+        "predicted_per_second": 19.812373088666725
+      },
+      "finish": "length"
+    },
+    "code": {
+      "usage": {
+        "completion_tokens": 160,
+        "prompt_tokens": 111,
+        "total_tokens": 271,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 111,
+        "prompt_ms": 1963.238,
+        "prompt_per_token_ms": 17.68682882882883,
+        "prompt_per_second": 56.539247915942944,
+        "predicted_n": 160,
+        "predicted_ms": 7538.734,
+        "predicted_per_token_ms": 47.4134213836478,
+        "predicted_per_second": 21.091074443003293
+      },
+      "finish": "length"
+    }
+  }
+}

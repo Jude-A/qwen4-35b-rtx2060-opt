@@ -1,0 +1,47 @@
+{
+  "tache": "p-finally",
+  "correct": true,
+  "detail": "12 110",
+  "secondes": 15.1,
+  "jetons": 394,
+  "fin": "stop",
+  "prompt": "Qu'affiche ce programme Python ? Recopie la sortie exacte.\n```python\ndef f(d):\n    try:\n        d['x'] = d.get('x', 0) + 1\n        return d['x']\n    finally:\n        d['x'] *= 10\nd = {}\nr = f(d) + f(d)\nprint(r, d['x'])\n```",
+  "attendu": "('txt', '12 110')",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "## Analyse pas à pas\n\n**Premier appel `f(d)`** avec `d = {}` :\n- `d.get('x', 0)` → `0`, donc `d['x'] = 0 + 1 = 1`\n- `return 1` (la valeur de retour est figée avant le `finally`)\n- `finally` : `d['x'] *= 10` → `d['x'] = 10`\n\n**Deuxième appel `f(d)`** avec `d = {'x': 10}` :\n- `d.get('x', 0)` → `10`, donc `d['x'] = 10 + 1 = 11`\n- `return 11`\n- `finally` : `d['x'] *= 10` → `d['x'] = 110`\n\n**Calcul final :**\n- `r = 1 + 11 = 12`\n- `d['x'] = 110`\n\nLe `print` affiche donc `12 110`.\n\nRÉPONSE: 12 110",
+          "reasoning_content": "We need to trace.\n\nd = {}\n\nf(d): d.get('x', 0) = 0, d['x'] = 1, return 1. finally: d['x'] *= 10 → d['x'] = 10. Returns 1.\n\nSecond call: d.get('x', 0) = 10, d['x'] = 11, return 11. finally: d['x'] = 110.\n\nr = 1 + 11 = 12. print(12, 110) → \"12 110\"."
+        }
+      }
+    ],
+    "created": 1796592754,
+    "model": "C:\\Users\\andre\\Documents\\Codex\\2026-12-04\\https-github-com-nbald-llama-cpp\\models\\UD-IQ2_XXS\\Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 394,
+      "prompt_tokens": 140,
+      "total_tokens": 534,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-FzBF8mfvM5ouV1HEgVyuqfp87Hk5UqtC",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 140,
+      "prompt_ms": 1578.45,
+      "prompt_per_token_ms": 11.274642857142858,
+      "prompt_per_second": 88.69460546738888,
+      "predicted_n": 394,
+      "predicted_ms": 13516.479,
+      "predicted_per_token_ms": 34.39307633587786,
+      "predicted_per_second": 29.075619471609436
+    }
+  }
+}

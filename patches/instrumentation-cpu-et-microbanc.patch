@@ -1,0 +1,230 @@
+diff --git a/ggml/src/ggml-cpu/ggml-cpu.c b/ggml/src/ggml-cpu/ggml-cpu.c
+index 56943f0..8a038f2 100644
+--- a/ggml/src/ggml-cpu/ggml-cpu.c
++++ b/ggml/src/ggml-cpu/ggml-cpu.c
+@@ -582,14 +582,88 @@ struct ggml_state {
+ 
+ static struct ggml_state g_state = {0};
+ 
++#ifdef GGML_MOE_PROFILE
++// Sum thread wall times. This is diagnostic work time, not elapsed decode time.
++#if defined(_MSC_VER) && !defined(__clang__)
++typedef volatile LONG64 ggml_profile_atomic64;
++static long long ggml_profile_add(ggml_profile_atomic64 * value, int64_t delta) {
++    return InterlockedExchangeAdd64(value, delta) + delta;
++}
++static long long ggml_profile_read(ggml_profile_atomic64 * value) {
++    return InterlockedCompareExchange64(value, 0, 0);
++}
++#else
++typedef atomic_llong ggml_profile_atomic64;
++static long long ggml_profile_add(ggml_profile_atomic64 * value, int64_t delta) {
++    return atomic_fetch_add_explicit(value, delta, memory_order_relaxed) + delta;
++}
++static long long ggml_profile_read(ggml_profile_atomic64 * value) {
++    return atomic_load_explicit(value, memory_order_relaxed);
++}
++#endif
++static ggml_profile_atomic64 ggml_moe_profile_us[5];
++static ggml_profile_atomic64 ggml_moe_profile_calls;
++static ggml_profile_atomic64 ggml_moe_profile_barriers_us;
++static ggml_profile_atomic64 ggml_moe_profile_barriers;
++
++static void ggml_moe_profile_add(int stage, int64_t start) {
++    ggml_profile_add(&ggml_moe_profile_us[stage], ggml_time_us() - start);
++}
++
++// Wall time seen by thread 0, node start to the barrier after it (2026-12-06).
++// Only thread 0 writes these, so plain integers are enough.
++static long long ggml_wall_op_us[GGML_OP_COUNT];
++static long long ggml_wall_mmid_type_us[GGML_TYPE_COUNT];
++static long long ggml_wall_graph_us;
++static long long ggml_wall_graphs;
++
++static void ggml_wall_profile_report(void) {
++    fprintf(stderr, "ggml_wall_profile now_us=%lld graphs=%lld graph_us=%lld", (long long) ggml_time_us(),
++            ggml_wall_graphs, ggml_wall_graph_us);
++    for (int op = 0; op < GGML_OP_COUNT; ++op) {
++        if (ggml_wall_op_us[op] > 0) {
++            fprintf(stderr, " op.%s=%lld", ggml_op_name((enum ggml_op) op), ggml_wall_op_us[op]);
++        }
++    }
++    for (int t = 0; t < GGML_TYPE_COUNT; ++t) {
++        if (ggml_wall_mmid_type_us[t] > 0) {
++            fprintf(stderr, " mmid.%s=%lld", ggml_type_name((enum ggml_type) t), ggml_wall_mmid_type_us[t]);
++        }
++    }
++    fprintf(stderr, "\n");
++}
++
++static void ggml_moe_profile_report(void) {
++    ggml_wall_profile_report();
++    const long long calls = ggml_profile_read(&ggml_moe_profile_calls);
++    fprintf(stderr, "ggml_moe_profile calls=%lld convert_us=%lld route_us=%lld route_barrier_us=%lld expert_us=%lld scale_us=%lld all_barriers_us=%lld all_barriers=%lld\n",
++            calls,
++            ggml_profile_read(&ggml_moe_profile_us[0]),
++            ggml_profile_read(&ggml_moe_profile_us[1]),
++            ggml_profile_read(&ggml_moe_profile_us[2]),
++            ggml_profile_read(&ggml_moe_profile_us[3]),
++            ggml_profile_read(&ggml_moe_profile_us[4]),
++            ggml_profile_read(&ggml_moe_profile_barriers_us),
++            ggml_profile_read(&ggml_moe_profile_barriers));
++}
++#endif
++
+ void ggml_barrier(struct ggml_threadpool * tp) {
+     int n_threads = atomic_load_explicit(&tp->n_graph, memory_order_relaxed) & GGML_THREADPOOL_N_THREADS_MASK;
+     if (n_threads == 1) {
+         return;
+     }
+ 
++#if defined(GGML_MOE_PROFILE) && defined(GGML_USE_OPENMP)
++    const int64_t barrier_start = ggml_time_us();
++#endif
++
+ #ifdef GGML_USE_OPENMP
+     #pragma omp barrier
++#ifdef GGML_MOE_PROFILE
++    ggml_profile_add(&ggml_moe_profile_barriers_us, ggml_time_us() - barrier_start);
++    ggml_profile_add(&ggml_moe_profile_barriers, 1);
++#endif
+ #else
+     int n_passed = atomic_load_explicit(&tp->n_barrier_passed, memory_order_relaxed);
+ 
+@@ -1694,6 +1768,10 @@ static void ggml_compute_forward_mul_mat_id(
+         const struct ggml_compute_params * params,
+               struct ggml_tensor * dst) {
+ 
++#ifdef GGML_MOE_PROFILE
++    int64_t profile_start = ggml_time_us();
++#endif
++
+     const struct ggml_tensor * src0 = dst->src[0];
+     const struct ggml_tensor * src1 = dst->src[1];
+     const struct ggml_tensor * ids = dst->src[2];
+@@ -1789,6 +1867,11 @@ static void ggml_compute_forward_mul_mat_id(
+ #endif
+     }
+ 
++#ifdef GGML_MOE_PROFILE
++    ggml_moe_profile_add(0, profile_start);
++    profile_start = ggml_time_us();
++#endif
++
+     if (ith == 0) {
+         // initialize matrix_row_counts
+         memset(matrix_row_counts, 0, n_as*sizeof(int64_t));
+@@ -1817,8 +1900,18 @@ static void ggml_compute_forward_mul_mat_id(
+         *current_chunk_ctr = nth;
+     }
+ 
++#ifdef GGML_MOE_PROFILE
++    ggml_moe_profile_add(1, profile_start);
++    profile_start = ggml_time_us();
++#endif
++
+     ggml_barrier(params->threadpool);
+ 
++#ifdef GGML_MOE_PROFILE
++    ggml_moe_profile_add(2, profile_start);
++    profile_start = ggml_time_us();
++#endif
++
+     for (int cur_a = 0; cur_a < n_as; ++cur_a) {
+         const int64_t cne1 = matrix_row_counts[cur_a];
+ 
+@@ -1885,7 +1978,21 @@ static void ggml_compute_forward_mul_mat_id(
+         }
+     }
+ 
++#ifdef GGML_MOE_PROFILE
++    ggml_moe_profile_add(3, profile_start);
++    profile_start = ggml_time_us();
++#endif
++
+     ggml_compute_forward_mul_mat_id_scale(params, dst);
++#ifdef GGML_MOE_PROFILE
++    ggml_moe_profile_add(4, profile_start);
++    if (ith == 0) {
++        const long long calls = ggml_profile_add(&ggml_moe_profile_calls, 1);
++        if (calls % 4096 == 0) {
++            ggml_moe_profile_report();
++        }
++    }
++#endif
+ }
+ 
+ /////////////////////////////////
+@@ -3283,6 +3390,10 @@ static thread_ret_t ggml_graph_compute_thread(void * data) {
+     GGML_PRINT_DEBUG("thread #%d compute-start cplan %p last-graph %d\n", state->ith, (const void *)cplan, state->last_graph);
+ #endif
+ 
++#ifdef GGML_MOE_PROFILE
++    const int64_t wall_graph_start = state->ith == 0 ? ggml_time_us() : 0;
++#endif
++
+     for (int node_n = 0; node_n < cgraph->n_nodes && atomic_load_explicit(&tp->abort, memory_order_relaxed) != node_n; node_n++) {
+         struct ggml_tensor * node = cgraph->nodes[node_n];
+ 
+@@ -3295,6 +3406,10 @@ static thread_ret_t ggml_graph_compute_thread(void * data) {
+             continue;
+         }
+ 
++#ifdef GGML_MOE_PROFILE
++        const int64_t wall_node_start = state->ith == 0 ? ggml_time_us() : 0;
++#endif
++
+         // TODO: move fused-op detection into ggml_graph_plan so fusion decisions are made once at planning time
+         // Try fused ops, fall back to normal compute
+         const int n_fused = ggml_cpu_try_fuse_ops(cgraph, node_n, &params, cplan);
+@@ -3313,6 +3428,16 @@ static thread_ret_t ggml_graph_compute_thread(void * data) {
+         if (node_n + 1 < cgraph->n_nodes) {
+             ggml_barrier(state->threadpool);
+         }
++
++#ifdef GGML_MOE_PROFILE
++        if (state->ith == 0) {
++            const int64_t dt = ggml_time_us() - wall_node_start;
++            ggml_wall_op_us[node->op] += dt;
++            if (node->op == GGML_OP_MUL_MAT_ID) {
++                ggml_wall_mmid_type_us[node->src[0]->type] += dt;
++            }
++        }
++#endif
+     }
+ 
+ #ifdef GGML_USE_OPENMP
+@@ -3323,6 +3448,13 @@ static thread_ret_t ggml_graph_compute_thread(void * data) {
+ 
+     ggml_barrier(state->threadpool);
+ 
++#ifdef GGML_MOE_PROFILE
++    if (state->ith == 0) {
++        ggml_wall_graph_us += ggml_time_us() - wall_graph_start;
++        ggml_wall_graphs++;
++    }
++#endif
++
+ #ifdef GGML_USE_CPU_RISCV64_SPACEMIT
+     ggml_backend_cpu_riscv64_spacemit_clear_numa_thread_affinity_threaded(state->ith);
+ #endif
+diff --git a/tests/test-backend-ops.cpp b/tests/test-backend-ops.cpp
+index ee481f5..d1a67ad 100644
+--- a/tests/test-backend-ops.cpp
++++ b/tests/test-backend-ops.cpp
+@@ -16366,6 +16366,15 @@ static std::vector<std::unique_ptr<test_case>> make_test_cases_perf() {
+     }
+ 
+ 
++    // qwen4-35b-a3b experts (local, phase 3a): 256 experts, 8 used, gate/up 2048->512, down 512->2048
++    for (int bs : {1}) {
++        for (ggml_type type_a : {GGML_TYPE_IQ1_M, GGML_TYPE_IQ2_XXS, GGML_TYPE_IQ2_XS, GGML_TYPE_IQ2_S,
++                                 GGML_TYPE_IQ3_XXS, GGML_TYPE_IQ3_S, GGML_TYPE_Q2_K, GGML_TYPE_Q4_K}) {
++            test_cases.emplace_back(new test_mul_mat_id(type_a, GGML_TYPE_F32, 256, 8, false, 512, bs, 2048));
++            test_cases.emplace_back(new test_mul_mat_id(type_a, GGML_TYPE_F32, 256, 8, false, 2048, bs, 512));
++        }
++    }
++
+     // gpt-oss-20b
+     for (int bs : {1, 4, 8, 512}) {
+         for (ggml_type type_a : {GGML_TYPE_MXFP4}) {

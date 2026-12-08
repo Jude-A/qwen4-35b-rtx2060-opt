@@ -1,0 +1,28 @@
+{
+  "usage": {
+    "completion_tokens": 96,
+    "prompt_tokens": 111,
+    "total_tokens": 207,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 111,
+    "prompt_ms": 4704.344,
+    "prompt_per_token_ms": 42.381477477477475,
+    "prompt_per_second": 23.59521327521967,
+    "predicted_n": 96,
+    "predicted_ms": 11345.968,
+    "predicted_per_token_ms": 119.43124210526317,
+    "predicted_per_second": 8.373018503136972
+  },
+  "finish": "length",
+  "elapsed_s": 16.05606230000558,
+  "process_cpu_s": 93.421875,
+  "gpu": {
+    "free_mib": 245,
+    "temperature_c": 69
+  }
+}

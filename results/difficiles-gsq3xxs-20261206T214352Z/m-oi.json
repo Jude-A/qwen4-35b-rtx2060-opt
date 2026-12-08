@@ -1,0 +1,47 @@
+{
+  "tache": "m-oi",
+  "correct": true,
+  "detail": "65/64",
+  "secondes": 22.4,
+  "jetons": 497,
+  "fin": "stop",
+  "prompt": "Un triangle a pour côtés 13, 14 et 15. Soit I le centre de son cercle inscrit et O le centre de son cercle circonscrit. Que vaut OI² ? Donne la valeur exacte sous forme de fraction ou en décimal.",
+  "attendu": "('num', 1.015625)",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "## Mise en place\n\n**Demi‑périmètre et aire**\n\n$s=\\dfrac{13+14+15}{2}=21$, et par Héron :\n\n$$K=\\sqrt{21\\cdot 8\\cdot 7\\cdot 6}=\\sqrt{7056}=84.$$\n\n**Rayons**\n\n$$r=\\frac{K}{s}=\\frac{84}{21}=4,\\qquad R=\\frac{abc}{4K}=\\frac{13\\cdot14\\cdot15}{4\\cdot84}=\\frac{2730}{336}=\\frac{65}{8}.$$\n\n## Théorème d'Euler\n\n$$OI^2=R^2-2Rr$$\n\n$$OI^2=\\left(\\frac{65}{8}\\right)^2-2\\cdot\\frac{65}{8}\\cdot 4=\\frac{4225}{64}-65=\\frac{4225-4160}{64}=\\frac{65}{64}.$$\n\nDonc $OI=\\dfrac{\\sqrt{65}}{8}\\approx 1{,}0078$, et $OI^2 = 1{,}015625$.\n\nRÉPONSE: 65/64",
+          "reasoning_content": "Triangle 13,14,15: area = 84 (s=21, s-a=8, s-b=7, s-c=6, sqrt(21*8*7*6)= sqrt(7056)=84). r = 4. R = abc/(4K) = 13*14*15/(336) = 2730/336 = 65/8.\n\nOI² = R² - 2Rr = (65/8)² - 2*(65/8)*4 = 4225/64 - 65 = 4225/64 - 4160/64 = 65/64.\n\nSo OI² = 65/64 = 1.015625."
+        }
+      }
+    ],
+    "created": 1796593970,
+    "model": "C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\models\\GSQ-RCO\\Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 497,
+      "prompt_tokens": 109,
+      "total_tokens": 606,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-2xquXwNhGSCrhFJgy0F46wsGkXJXW9XZ",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 109,
+      "prompt_ms": 1779.804,
+      "prompt_per_token_ms": 16.328477064220184,
+      "prompt_per_second": 61.24269863423163,
+      "predicted_n": 497,
+      "predicted_ms": 20571.977,
+      "predicted_per_token_ms": 41.47576008064516,
+      "predicted_per_second": 24.110468332722714
+    }
+  }
+}

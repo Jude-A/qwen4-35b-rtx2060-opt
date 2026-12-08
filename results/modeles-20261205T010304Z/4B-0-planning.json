@@ -1,0 +1,43 @@
+{
+  "case": "planning",
+  "prompt": "Projet à t=0. A dure 7 minutes. B dure 6 et peut commencer 3 minutes après le début de A. C dure 4 et attend A et B. D dure 2 et attend A. E dure 3 et attend C et D. Ressources indépendantes. À quelle minute finit E au plus tôt ?",
+  "expected": 16,
+  "correct": false,
+  "seconds": 0.35899999999674037,
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"résultat\": 12\n}"
+        }
+      }
+    ],
+    "created": 1796432711,
+    "model": "models/Qwen3.5-4B-Q4_K_M.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 13,
+      "prompt_tokens": 96,
+      "total_tokens": 109,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-JZ5YhLzmh3SjuXoWTRlGnfB9rPiQkLwP",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 96,
+      "prompt_ms": 145.752,
+      "prompt_per_token_ms": 1.51825,
+      "prompt_per_second": 658.6530545035403,
+      "predicted_n": 13,
+      "predicted_ms": 211.756,
+      "predicted_per_token_ms": 17.646333333333335,
+      "predicted_per_second": 56.66899639207389
+    }
+  }
+}

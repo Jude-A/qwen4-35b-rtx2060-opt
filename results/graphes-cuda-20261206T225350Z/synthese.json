@@ -1,0 +1,14 @@
+{
+  "P": {
+    "surcharges": "%PROD",
+    "court_mediane": 23.72669958153688,
+    "prefill8192_s_mediane": 19.552384,
+    "decode8192_mediane": 23.596114563526626
+  },
+  "NG": {
+    "surcharges": "%PROD ENV:GGML_CUDA_DISABLE_GRAPHS=1",
+    "court_mediane": 14.651197168186776,
+    "prefill8192_s_mediane": 19.4843345,
+    "decode8192_mediane": 14.41298376945186
+  }
+}

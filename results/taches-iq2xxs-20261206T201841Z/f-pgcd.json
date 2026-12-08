@@ -1,0 +1,47 @@
+{
+  "tache": "f-pgcd",
+  "correct": true,
+  "detail": "1260",
+  "secondes": 13.2,
+  "jetons": 345,
+  "fin": "stop",
+  "prompt": "Quel est le PPCM de 84, 90 et 126 ?",
+  "attendu": "('num', 1260)",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "## Décomposition factorielle\n\n- 84 = 2² × 3 × 7\n- 90 = 2 × 3² × 5\n- 126 = 2 × 3² × 7\n\n## Calcul du PPCM\n\nOn prend chaque facteur premier à sa plus grande puissance :\n\n- 2 → 2²\n- 3 → 3²\n- 5 → 5\n- 7 → 7\n\nPPCM = 2² × 3² × 5 × 7 = 4 × 9 × 5 × 7 = **1260**\n\n## Vérification\n\n- 1260 ÷ 84 = 15 ✓\n- 1260 ÷ 90 = 14 ✓\n- 1260 ÷ 126 = 10 ✓\n\nRÉPONSE: 1260",
+          "reasoning_content": "PPCM(84, 90, 126).\n\n84 = 2^2 · 3 · 7\n90 = 2 · 3^2 · 5\n126 = 2 · 3^2 · 7\n\nPPCM = 2^2 · 3^2 · 5 · 7 = 4 · 9 · 5 · 7 = 1260.\n\nCheck: 1260/84 = 15, 1260/90 = 14, 1260/126 = 10. Yes."
+        }
+      }
+    ],
+    "created": 1796589234,
+    "model": "C:\\Users\\andre\\Documents\\Codex\\2026-12-04\\https-github-com-nbald-llama-cpp\\models\\UD-IQ2_XXS\\Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 345,
+      "prompt_tokens": 70,
+      "total_tokens": 415,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-dHHgyKgwjtN8agOlhWSi497u9R21Zpsg",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 70,
+      "prompt_ms": 1242.188,
+      "prompt_per_token_ms": 17.74554285714286,
+      "prompt_per_second": 56.35217857522371,
+      "predicted_n": 345,
+      "predicted_ms": 11962.633,
+      "predicted_per_token_ms": 34.77509593023256,
+      "predicted_per_second": 28.75621111171763
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "tache": "c-topo",
+  "correct": true,
+  "detail": "[]",
+  "secondes": 23.8,
+  "jetons": 632,
+  "fin": "stop",
+  "prompt": "Écris `ordre_topo(n, aretes)`. Les sommets sont 0..n-1 ; `aretes` est une liste de couples (a, b) signifiant que a doit précéder b. Renvoie, parmi tous les ordres topologiques, la liste la plus petite dans l'ordre lexicographique, ou None si le graphe contient un cycle.",
+  "attendu": "('code', 'ordre_topo', [('4, [(1, 0), (2, 0), (3, 1)]', [2, 3, 1, 0]), ('3, [(0, 1), (1, 2), (2, 0)]', None), ('5, []', [0, 1, 2, 3, 4]), ('6, [(5, 2), (5, 0), (4, 0), (4, 1), (2, 3), (3, 1)]', [4, 5, 0, 2, 3, 1]), ('4, [(3, 2), (2, 1), (1, 0)]', [3, 2, 1, 0]), ('2, [(0, 1), (0, 1)]', [0, 1])])",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\nimport heapq\n\n\ndef ordre_topo(n, aretes):\n    \"\"\"\n    Renvoie l'ordre topologique le plus petit au sens lexicographique\n    (liste de 0..n-1) tel que chaque arête (a, b) de `aretes` respecte\n    a avant b, ou None si le graphe contient un cycle.\n    \"\"\"\n    successeurs = [[] for _ in range(n)]\n    degre_entrant = [0] * n\n\n    for a, b in aretes:\n        successeurs[a].append(b)\n        degre_entrant[b] += 1\n\n    tas = [i for i in range(n) if degre_entrant[i] == 0]\n    heapq.heapify(tas)\n\n    ordre = []\n    while tas:\n        u = heapq.heappop(tas)          # plus petit sommet disponible\n        ordre.append(u)\n        for v in successeurs[u]:\n            degre_entrant[v] -= 1\n            if degre_entrant[v] == 0:\n                heapq.heappush(tas, v)\n\n    return ordre if len(ordre) == n else None\n```",
+          "reasoning_content": "The user wants a function `ordre_topo(n, aretes)` that returns the lexicographically smallest topological order, or None if there's a cycle.\n\nStandard approach: Kahn's algorithm with a min-heap (heapq).\n\n```python\nimport heapq\n\ndef ordre_topo(n, aretes):\n    from collections import deque\n    indegre = [0] * n\n    succ = [[] for _ in range(n)]\n    for a, b in aretes:\n        succ[a].append(b)\n        indegre[b] += 1\n    tas = [i for i in range(n) if indegre[i] == 0]\n    heapq.heapify(tas)\n    ordre = []\n    while tas:\n        u = heapq.heappop(tas)\n        ordre.append(u)\n        for v in succ[u]:\n            indegre[v] -= 1\n            if indegre[v] == 0:\n                heapq.heappush(tas, v)\n    return ordre if len(ordre) == n else None\n```\n\nNote: duplicate edges could cause issues? With duplicates, indegree counting works fine since each edge decrements once. Self-loops (a, a) would create a cycle — indegree never reaches 0, so returns None. Good.\n\nShould I handle n=0? Returns []. Fine.\n\nLet me write it cleanly with imports at top.\n\nAlso note: the lexicographically smallest topological order — greedy with min-heap is correct: at each step, pick the smallest available vertex. This is optimal because any topological order must start with a vertex of indegree 0, and choosing the smallest available first is exchange-argument optimal.\n\nProvide the code."
+        }
+      }
+    ],
+    "created": 1796593028,
+    "model": "C:\\Users\\andre\\Documents\\Codex\\2026-12-04\\https-github-com-nbald-llama-cpp\\models\\UD-IQ2_XXS\\Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 632,
+      "prompt_tokens": 127,
+      "total_tokens": 759,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-GX4Ob8hduUzFPDC8UBQltmJ6jPg7ODgc",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 127,
+      "prompt_ms": 1501.001,
+      "prompt_per_token_ms": 11.818905511811023,
+      "prompt_per_second": 84.61020345755932,
+      "predicted_n": 632,
+      "predicted_ms": 22162.82,
+      "predicted_per_token_ms": 35.123328050713155,
+      "predicted_per_second": 28.471106113752672
+    }
+  }
+}

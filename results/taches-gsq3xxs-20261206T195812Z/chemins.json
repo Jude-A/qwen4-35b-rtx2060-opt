@@ -1,0 +1,47 @@
+{
+  "tache": "chemins",
+  "correct": true,
+  "detail": "66",
+  "secondes": 16.3,
+  "jetons": 343,
+  "fin": "stop",
+  "prompt": "Sur une grille, on part de (0,0) pour aller en (5,4) en ne faisant que des pas +1 en x ou +1 en y. Le point (2,2) est interdit. Combien de chemins ?",
+  "attendu": "('num', 66)",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "## Mise en place\n\n**Nombre total de chemins** de (0,0) à (5,4) : il faut 5 pas en x et 4 pas en y, soit 9 pas au total :\n\n$$\\binom{9}{4} = 126$$\n\n**Chemins passant par (2,2)** : on décompose en deux morceaux indépendants.\n\n- De (0,0) à (2,2) : 2 pas en x, 2 pas en y → $\\binom{4}{2} = 6$\n- De (2,2) à (5,4) : 3 pas en x, 2 pas en y → $\\binom{5}{2} = 10$\n\nDonc $6 \\times 10 = 60$ chemins interdits.\n\n## Résultat\n\n$$126 - 60 = 66$$\n\nRÉPONSE: 66",
+          "reasoning_content": "Total paths from (0,0) to (5,4): C(9,4) = 126.\n\nPaths through (2,2): C(4,2) * C(5,2) = 6 * 10 = 60.\n\nWait: from (0,0) to (2,2): C(4,2)=6. From (2,2) to (5,4): need +3 in x, +2 in y: C(5,2)=10. So 60.\n\n126 - 60 = 66."
+        }
+      }
+    ],
+    "created": 1796587563,
+    "model": "C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\models\\GSQ-RCO\\Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 343,
+      "prompt_tokens": 102,
+      "total_tokens": 445,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-cKN5kx2tg3GOtsMReBC1WND0VWLJHn3i",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 102,
+      "prompt_ms": 1723.112,
+      "prompt_per_token_ms": 16.893254901960784,
+      "prompt_per_second": 59.195223525806796,
+      "predicted_n": 343,
+      "predicted_ms": 14540.923,
+      "predicted_per_token_ms": 42.517318713450294,
+      "predicted_per_second": 23.51982745524476
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "tache": "anagrammes",
+  "correct": true,
+  "detail": "60",
+  "secondes": 12.7,
+  "jetons": 328,
+  "fin": "stop",
+  "prompt": "Combien d'arrangements distincts des lettres du mot MISSIS (6 lettres) existe-t-il ?",
+  "attendu": "('num', 60)",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "## Analyse\n\nLe mot **MISSIS** contient 6 lettres avec des répétitions :\n\n- **M** : 1 fois\n- **I** : 2 fois\n- **S** : 3 fois\n\n## Calcul\n\nLe nombre d'arrangements distincts de $n$ objets dont certains sont identiques est donné par :\n\n$$\\frac{n!}{n_1!\\,n_2!\\,\\cdots\\,n_k!}$$\n\nIci :\n\n$$\\frac{6!}{1!\\cdot 2!\\cdot 3!} = \\frac{720}{1 \\times 2 \\times 6} = \\frac{720}{12} = 60$$\n\n## Vérification\n\nOn peut aussi raisonner par choix de positions : choisir 2 positions parmi 6 pour les « I » ($\\binom{6}{2} = 15$), puis 3 positions parmi les 4 restantes pour les « S » ($\\binom{4}{3} = 4$), la dernière allant au « M » :\n\n$$15 \\times 4 = 60 \\quad \\checkmark$$\n\nRÉPONSE: 60",
+          "reasoning_content": "MISSIS: letters M, I, S, S, I, S. Counts: M:1, I:2, S:3. Total 6 letters.\n\nNumber of distinct arrangements = 6!/(1!·2!·3!) = 720/12 = 60."
+        }
+      }
+    ],
+    "created": 1796588620,
+    "model": "C:\\Users\\andre\\Documents\\Codex\\2026-12-04\\https-github-com-nbald-llama-cpp\\models\\UD-IQ2_XXS\\Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 328,
+      "prompt_tokens": 73,
+      "total_tokens": 401,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-mtyLQEQTdEJyMchT5yGCnveaISSGHd8u",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 73,
+      "prompt_ms": 1248.478,
+      "prompt_per_token_ms": 17.102438356164384,
+      "prompt_per_second": 58.47119452645541,
+      "predicted_n": 328,
+      "predicted_ms": 11465.162,
+      "predicted_per_token_ms": 35.06165749235474,
+      "predicted_per_second": 28.52118443681825
+    }
+  }
+}

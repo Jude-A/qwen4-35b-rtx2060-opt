@@ -1,0 +1,43 @@
+{
+  "case": "copie",
+  "prompt": "On transfère 18 Go décimaux. Source 80 Mo/s, destination 150 Mo/s. Après chaque tranche complète de 3 Go, sauf la dernière, pause de 4 secondes. Donne la durée totale en secondes.",
+  "expected": 245,
+  "correct": false,
+  "seconds": 2.577999999994063,
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"résultat\": 120.04\n}"
+        }
+      }
+    ],
+    "created": 1796470135,
+    "model": "C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\models\\Qwen3.6-35B-A3B-UD-IQ3_S.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 17,
+      "prompt_tokens": 78,
+      "total_tokens": 95,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-xOomMcQc0afCIyntaz3KPCNdyg5iQWRj",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 78,
+      "prompt_ms": 1809.704,
+      "prompt_per_token_ms": 23.201333333333334,
+      "prompt_per_second": 43.100971208551236,
+      "predicted_n": 17,
+      "predicted_ms": 763.368,
+      "predicted_per_token_ms": 47.7105,
+      "predicted_per_second": 20.95974680625858
+    }
+  }
+}

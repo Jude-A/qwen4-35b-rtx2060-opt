@@ -1,0 +1,43 @@
+{
+  "case": "copie",
+  "prompt": "On transfère 18 Go décimaux. Source 80 Mo/s, destination 150 Mo/s. Après chaque tranche complète de 3 Go, sauf la dernière, pause de 4 secondes. Donne la durée totale en secondes.",
+  "expected": 245,
+  "correct": false,
+  "seconds": 2.4060000000026776,
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```json\n{\"résultat\": 120}\n```"
+        }
+      }
+    ],
+    "created": 1796432592,
+    "model": "models/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 15,
+      "prompt_tokens": 89,
+      "total_tokens": 104,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-vWfslFnn7hgPPr32o7mZqLgfzdQo302C",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 89,
+      "prompt_ms": 1760.645,
+      "prompt_per_token_ms": 19.78252808988764,
+      "prompt_per_second": 50.54965651792383,
+      "predicted_n": 15,
+      "predicted_ms": 645.927,
+      "predicted_per_token_ms": 46.13764285714286,
+      "predicted_per_second": 21.6742758856651
+    }
+  }
+}

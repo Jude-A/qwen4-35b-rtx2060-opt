@@ -1,0 +1,53 @@
+{
+  "request": {
+    "model": "Qwen3.5-4B-Q4_K_M.gguf",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Je copie 20 Go depuis un disque à 120 Mo/s vers un SSD à 3 500 Mo/s. En unités décimales, quel est le temps minimal et quel disque limite le débit ? Réponds en deux phrases."
+      }
+    ],
+    "chat_template_kwargs": {
+      "enable_thinking": true
+    },
+    "temperature": 0,
+    "max_tokens": 1024
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "length",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "",
+          "reasoning_content": "Thinking Process:\n\n1.  **Analyze the Request:**\n    *   Task: Calculate the minimum time to copy 20 GB from a 120 MB/s drive to a 3500 MB/s SSD.\n    *   Units: Decimal units (GB, MB/s).\n    *   Constraint 1: Answer in exactly two sentences.\n    *   Constraint 2: Identify which disk limits the throughput.\n    *   Language: French.\n\n2.  **Perform Calculations:**\n    *   Data to copy: 20 GB.\n    *   Source speed: 120 MB/s (This is the bottleneck).\n    *   Destination speed: 3500 MB/s (This is fast enough).\n    *   Time = Data / Speed.\n    *   Time = 20 GB / 120 MB/s.\n    *   Need to ensure unit consistency. The prompt says \"En unités décimales\" (in decimal units). Usually, 1 GB = 1000 MB in decimal context (SI), whereas 1 GiB = 1024 MiB in binary context. However, in consumer storage marketing, \"GB\" and \"MB\" often imply decimal (10^9 and 10^6) or sometimes binary (2^30 and 2^20).\n    *   Let's check the speeds given: 120 MB/s and 3500 MB/s. These are typical marketing numbers (decimal).\n    *   Let's assume decimal units (1 GB = 1000 MB).\n    *   Time = 20,000 MB / 120 MB/s = 166.666... seconds.\n    *   Convert to minutes: 166.66 / 60 ≈ 2.78 minutes.\n    *   Wait, the prompt asks for \"En unités décimales\" (In decimal units). This usually refers to the calculation method (1 GB = 1000 MB) rather than the output format (seconds vs minutes). But usually, time is expressed in seconds or minutes. Let's keep it in seconds for precision or convert to minutes.\n    *   Let's re-read carefully: \"En unités décimales, quel est le temps minimal\". This implies using the decimal definition of GB/MB (1 GB = 1000 MB).\n    *   Calculation: 20 GB = 20,000 MB.\n    *   Speed = 120 MB/s.\n    *   Time = 20,000 / 120 = 166.67 seconds.\n    *   Which disk limits the throughput? The source disk (120 MB/s) is much slower than the destination (3500 MB/s), so the source limits the speed.\n\n3.  **Drafting the Response (in French):**\n    *   Sentence 1: Identify the limiting factor and the time.\n    *   Sentence 2: Confirm the limiting disk.\n    *   Draft 1: Le disque source à 120 Mo/s limite le débit, ce qui donne un temps minimal de 166,67 secondes (environ 2 minutes 47 secondes). Le disque de destination à 3 500 Mo/s n'est pas le goulot d'étranglement.\n    *   Critique 1: Two sentences? Yes.\n    *   Critique 2: Decimal units? Yes (120 MB/s is given as decimal).\n    *   Critique 3: Time calculation. 20 GB / 120 MB/s = 20000 / 120 = 166.666... s.\n    *   Refinement: Make it concise.\n    *   Draft 2: Le disque source à 120 Mo/s limite le débit, ce qui entraîne un temps minimal de 166,67 secondes pour le transfert. Le disque de destination à 3 500 Mo/s ne constitue pas la contrainte principale.\n    *   Check constraints: \"Réponds en deux phrases.\" (Answer in two sentences).\n    *   Check content: Time minimal? Yes. Which disk limits? Yes. Decimal units? Yes (120 MB/s is the given unit).\n    *   Wait, is \"166,67 secondes\" considered \"unités décimales\"? Usually, time isn't measured in GB/MB, but the calculation uses decimal units. The prompt asks \"En unités décimales, quel est le temps minimal\". This likely means \"Assuming decimal definitions for GB/MB\".\n"
+        }
+      }
+    ],
+    "created": 1796402117,
+    "model": "models/Qwen3.5-4B-Q4_K_M.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 1024,
+      "prompt_tokens": 64,
+      "total_tokens": 1088,
+      "prompt_tokens_details": {
+        "cached_tokens": 62
+      }
+    },
+    "id": "chatcmpl-NqQAtlsht1SChcOs8B5TmEAiPaDE8C9c",
+    "timings": {
+      "cache_n": 62,
+      "prompt_n": 2,
+      "prompt_ms": 276.916,
+      "prompt_per_token_ms": 138.458,
+      "prompt_per_second": 7.222406794840313,
+      "predicted_n": 1024,
+      "predicted_ms": 18546.141,
+      "predicted_per_token_ms": 18.12917008797654,
+      "predicted_per_second": 55.159722984959515
+    }
+  }
+}

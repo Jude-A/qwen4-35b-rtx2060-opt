@@ -1,0 +1,52 @@
+{
+  "request": {
+    "model": "Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Je copie 20 Go depuis un disque à 120 Mo/s vers un SSD à 3 500 Mo/s. En unités décimales, quel est le temps minimal et quel disque limite le débit ? Réponds en deux phrases."
+      }
+    ],
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "temperature": 0,
+    "max_tokens": 128
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Le débit est limité par le disque source à 120 Mo/s, car c'est le maillon le plus lent de la chaîne. Le temps minimal est de 20 Go ÷ 120 Mo/s, soit environ 167 secondes (≈ 2 min 47 s) en unités décimales."
+        }
+      }
+    ],
+    "created": 1796407834,
+    "model": "models/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 71,
+      "prompt_tokens": 77,
+      "total_tokens": 148,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-6jTsgmUkEwck4kbnwGEcQTTh2teKhnLl",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 77,
+      "prompt_ms": 3014.0,
+      "prompt_per_token_ms": 39.142857142857146,
+      "prompt_per_second": 25.547445255474454,
+      "predicted_n": 71,
+      "predicted_ms": 3990.99,
+      "predicted_per_token_ms": 57.01414285714285,
+      "predicted_per_second": 17.539507741187027
+    }
+  }
+}

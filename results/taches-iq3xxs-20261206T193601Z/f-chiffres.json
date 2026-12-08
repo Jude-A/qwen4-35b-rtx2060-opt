@@ -1,0 +1,47 @@
+{
+  "tache": "f-chiffres",
+  "correct": true,
+  "detail": "37",
+  "secondes": 22.6,
+  "jetons": 497,
+  "fin": "stop",
+  "prompt": "Quelle est la somme des chiffres de 2 puissance 30 ?",
+  "attendu": "('num', 37)",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "## Calcul\n\n**Étape 1 : Calculer 2³⁰**\n\nOn peut procéder par doubles successifs :\n- 2¹⁰ = 1 024\n- 2²⁰ = 1 024 × 1 024 = 1 048 576\n- 2³⁰ = 1 048 576 × 1 024 = **1 073 741 824**\n\n**Étape 2 : Sommer les chiffres**\n\nLes chiffres de 1 073 741 824 sont : 1, 0, 7, 3, 7, 4, 1, 8, 2, 4\n\n$$1 + 0 + 7 + 3 + 7 + 4 + 1 + 8 + 2 + 4 = 37$$\n\n**Vérification (modulo 9)** : comme 2⁶ = 64 ≡ 1 (mod 9), on a 2³⁰ = (2⁶)⁵ ≡ 1 (mod 9). Or 37 = 4×9 + 1 ≡ 1 (mod 9). ✓\n\nRÉPONSE: 37",
+          "reasoning_content": "2^30 = 1073741824.\n\nSum of digits: 1+0+7+3+7+4+1+8+2+4 = 37.\n\nLet me verify: 1+0=1, +7=8, +3=11, +7=18, +4=22, +1=23, +8=31, +2=33, +4=37.\n\nYes, 37.\n\nNote: 2^30 = 1073741824. Correct.\n\nAlso digit sum mod 9: 2^30 mod 9. 2^6=64≡1 mod 9, so 2^30 = (2^6)^5 ≡ 1 mod 9. 37 ≡ 1 mod 9. Consistent."
+        }
+      }
+    ],
+    "created": 1796587053,
+    "model": "C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\models\\UD-IQ3_XXS\\Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 497,
+      "prompt_tokens": 64,
+      "total_tokens": 561,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-XeSMCtyaHNv6N3yAr81yoHdgdlOrxYz4",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 64,
+      "prompt_ms": 1501.1,
+      "prompt_per_token_ms": 23.4546875,
+      "prompt_per_second": 42.63540070614883,
+      "predicted_n": 497,
+      "predicted_ms": 21079.819,
+      "predicted_per_token_ms": 42.49963508064516,
+      "predicted_per_second": 23.529613797917335
+    }
+  }
+}

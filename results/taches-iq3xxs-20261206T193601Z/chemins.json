@@ -1,0 +1,47 @@
+{
+  "tache": "chemins",
+  "correct": true,
+  "detail": "66",
+  "secondes": 16.6,
+  "jetons": 356,
+  "fin": "stop",
+  "prompt": "Sur une grille, on part de (0,0) pour aller en (5,4) en ne faisant que des pas +1 en x ou +1 en y. Le point (2,2) est interdit. Combien de chemins ?",
+  "attendu": "('num', 66)",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "## Mise en place\n\n**Nombre total de chemins (sans contrainte)**\n\nPour aller de (0,0) à (5,4) avec des pas +1 en x ou +1 en y, il faut 5 pas vers la droite et 4 pas vers le haut, soit 9 pas au total :\n\n$$\\binom{9}{4} = 126$$\n\n**Nombre de chemins passant par (2,2)**\n\n- De (0,0) à (2,2) : 2 pas à droite, 2 pas en haut → $\\binom{4}{2} = 6$\n- De (2,2) à (5,4) : 3 pas à droite, 2 pas en haut → $\\binom{5}{2} = 10$\n\nD'où $6 \\times 10 = 60$ chemins interdits.\n\n**Résultat**\n\n$$126 - 60 = 66$$\n\nRÉPONSE: 66",
+          "reasoning_content": "Total paths from (0,0) to (5,4): C(9,4) = 126.\nPaths through (2,2): C(4,2) * C(5,2) = 6 * 10 = 60.\nWait: from (0,0) to (2,2): C(4,2)=6. From (2,2) to (5,4): need +3 x, +2 y: C(5,2)=10. So 60.\n126 - 60 = 66."
+        }
+      }
+    ],
+    "created": 1796586237,
+    "model": "C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\models\\UD-IQ3_XXS\\Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 356,
+      "prompt_tokens": 102,
+      "total_tokens": 458,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-6UqZNU2L3inmCGMMJcZDvr9aOZr1ZF2v",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 102,
+      "prompt_ms": 1770.693,
+      "prompt_per_token_ms": 17.359735294117648,
+      "prompt_per_second": 57.60456499235045,
+      "predicted_n": 356,
+      "predicted_ms": 14846.222,
+      "predicted_per_token_ms": 41.82034366197183,
+      "predicted_per_second": 23.911807327143567
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "variante": [
+    "A=-ub 1024",
+    "H=-ub 1024 -ctk q4_0 -ctv q4_0"
+  ],
+  "ordre": [
+    "A",
+    "H"
+  ],
+  "modele": "iq2xxs",
+  "jetons": 128,
+  "long": [
+    32768
+  ],
+  "nom": "kv-long"
+}

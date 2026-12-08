@@ -1,0 +1,47 @@
+{
+  "tache": "cr-date",
+  "correct": true,
+  "detail": "11/04",
+  "secondes": 5.3,
+  "jetons": 71,
+  "fin": "stop",
+  "prompt": "Compte rendu de la réunion du 14 mars. Présents : Mme Ferrand (présidente), M. Okafor (trésorier), Mme Lindqvist, M. Barre. Le trésorier annonce un solde de 4 380 € au 1er mars, après paiement de la salle (650 €). La subvention municipale de 1 200 € est attendue pour avril mais n'est pas encore versée. Mme Lindqvist propose d'acheter un vidéoprojecteur à 540 € ; la décision est reportée à la prochaine réunion faute de quorum sur ce point, M. Barre ayant dû partir à 19 h 40. La date de la fête annuelle est fixée au samedi 21 juin ; Mme Ferrand se charge de la déclaration en mairie. Prochaine réunion : le 11 avril à 18 h 30.\n\nQuelle est la date de la prochaine réunion ? Réponds au format JJ/MM.",
+  "attendu": "('txt', '11/04')",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "La prochaine réunion est annoncée pour le 11 avril à 18 h 30, soit le 11/04.\n\nRÉPONSE: 11/04",
+          "reasoning_content": "The next meeting: 11 April at 18:30. Format JJ/MM → 11/04."
+        }
+      }
+    ],
+    "created": 1796586459,
+    "model": "C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\models\\UD-IQ3_XXS\\Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 71,
+      "prompt_tokens": 267,
+      "total_tokens": 338,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-z3UWhzl6UN7VT5JNUmR3wdV3hC1FdK5S",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 267,
+      "prompt_ms": 2395.965,
+      "prompt_per_token_ms": 8.973651685393259,
+      "prompt_per_second": 111.43735405149907,
+      "predicted_n": 71,
+      "predicted_ms": 2920.381,
+      "predicted_per_token_ms": 41.71972857142857,
+      "predicted_per_second": 23.96947521573384
+    }
+  }
+}

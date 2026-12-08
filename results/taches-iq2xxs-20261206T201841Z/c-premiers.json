@@ -1,0 +1,47 @@
+{
+  "tache": "c-premiers",
+  "correct": true,
+  "detail": "[]",
+  "secondes": 14.4,
+  "jetons": 370,
+  "fin": "stop",
+  "prompt": "Écris `premiers(n)` qui renvoie la liste croissante des nombres premiers strictement inférieurs à n.",
+  "attendu": "('code', 'premiers', [('10', [2, 3, 5, 7]), ('2', []), ('0', []), ('30', [2, 3, 5, 7, 11, 13, 17, 19, 23, 29])])",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\ndef premiers(n):\n    \"\"\"Renvoie la liste croissante des nombres premiers strictement inférieurs à n.\"\"\"\n    if n <= 2:\n        return []\n    crible = bytearray([1]) * n\n    crible[0] = crible[1] = 0\n    i = 2\n    while i * i < n:\n        if crible[i]:\n            for multiple in range(i * i, n, i):\n                crible[multiple] = 0\n        i += 1\n    return [i for i in range(n) if crible[i]]\n```",
+          "reasoning_content": "The user wants a function `premiers(n)` returning the increasing list of primes strictly less than n. Only standard library. Give only the complete Python function in a python block.\n\nLet me write an efficient sieve.\n\n```python\ndef premiers(n):\n    if n <= 2:\n        return []\n    crible = bytearray([1]) * n\n    crible[0] = crible[1] = 0\n    i = 2\n    while i * i < n:\n        if crible[i]:\n            for multiple in range(i * i, n, i):\n                crible[multiple] = 0\n        i += 1\n    return [i for i in range(n) if crible[i]]\n```\n\nNote `bytearray([1]) * n` gives n bytes of value 1. That works.\n\nEdge: n <= 2 returns []. For n=3, crible size 3, i=2, 2*2=4 < 3 false, so returns [2]. Good.\n\nProvide only the function."
+        }
+      }
+    ],
+    "created": 1796588921,
+    "model": "C:\\Users\\andre\\Documents\\Codex\\2026-12-04\\https-github-com-nbald-llama-cpp\\models\\UD-IQ2_XXS\\Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 370,
+      "prompt_tokens": 69,
+      "total_tokens": 439,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-GV3TZlUWlIJnxuj5sItj8CRc213CrnTz",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 69,
+      "prompt_ms": 1174.838,
+      "prompt_per_token_ms": 17.02663768115942,
+      "prompt_per_second": 58.731501704915914,
+      "predicted_n": 370,
+      "predicted_ms": 13072.463,
+      "predicted_per_token_ms": 35.42672899728997,
+      "predicted_per_second": 28.227274385859808
+    }
+  }
+}

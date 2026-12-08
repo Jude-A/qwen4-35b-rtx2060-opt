@@ -1,0 +1,47 @@
+{
+  "tache": "f-liste",
+  "correct": true,
+  "detail": "53,59,61,67,71",
+  "secondes": 10.1,
+  "jetons": 235,
+  "fin": "stop",
+  "prompt": "Donne les cinq premiers nombres premiers supérieurs à 50, séparés par des virgules sans espace, par ordre croissant.",
+  "attendu": "('txt', '53,59,61,67,71')",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Les cinq premiers nombres premiers supérieurs à 50 sont : 53, 59, 61, 67, 71.\n\nRÉPONSE: 53,59,61,67,71",
+          "reasoning_content": "The first five primes greater than 50: 53, 59, 61, 67, 71.\n\nCheck: 51 = 3×17, 52, 53 prime, 54, 55, 56, 57=3×19, 58, 59 prime, 60, 61 prime, 62, 63, 64, 65, 66, 67 prime, 68, 69, 70, 71 prime. Yes.\n\nFormat: \"53,59,61,67,71\" then final line \"RÉPONSE: 53,59,61,67,71\"."
+        }
+      }
+    ],
+    "created": 1796589137,
+    "model": "C:\\Users\\andre\\Documents\\Codex\\2026-12-04\\https-github-com-nbald-llama-cpp\\models\\UD-IQ2_XXS\\Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 235,
+      "prompt_tokens": 79,
+      "total_tokens": 314,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-3EzEvqoUmNVRLZ72uOE4WM6p3Wd4Ub0D",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 79,
+      "prompt_ms": 1281.444,
+      "prompt_per_token_ms": 16.22081012658228,
+      "prompt_per_second": 61.64920199400052,
+      "predicted_n": 235,
+      "predicted_ms": 8806.381,
+      "predicted_per_token_ms": 37.634106837606836,
+      "predicted_per_second": 26.571641631221723
+    }
+  }
+}

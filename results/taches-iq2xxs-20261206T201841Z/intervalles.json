@@ -1,0 +1,47 @@
+{
+  "tache": "intervalles",
+  "correct": true,
+  "detail": "5",
+  "secondes": 25.2,
+  "jetons": 675,
+  "fin": "stop",
+  "prompt": "Créneaux semi-ouverts [début,fin) : A(1,5), B(5,9), C(3,6), D(5,7), E(7,8). Combien de paires distinctes ont une intersection de durée strictement positive ?",
+  "attendu": "('num', 5)",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "## Analyse\n\nIntervalles : A(1,5), B(5,9), C(3,6), D(5,7), E(7,8) — 10 paires au total.\n\n| Paire | Intersection | Durée |\n|---|---|---|\n| A–B | (1,5)∩(5,9) = ∅ | 0 |\n| A–C | (3,5) | 2 ✔ |\n| A–D | (1,5)∩(5,7) = ∅ | 0 |\n| A–E | ∅ | 0 |\n| B–C | (5,6) | 1 ✔ |\n| B–D | (5,7) | 2 ✔ |\n| B–E | (7,8) | 1 ✔ |\n| C–D | (5,6) | 1 ✔ |\n| C–E | ∅ | 0 |\n| D–E | (5,7)∩(7,8) = ∅ | 0 |\n\nPaires valides : A–C, B–C, B–D, B–E, C–D → **5 paires**.\n\nRÉPONSE: 5",
+          "reasoning_content": "We have intervals: A(1,5), B(5,9), C(3,6), D(5,7), E(7,8).\n\nCount pairs with intersection of positive length.\n\nPairs: 10 total.\n\nA∩B: (1,5)∩(5,9) = empty. No.\nA∩C: (1,5)∩(3,6) = (3,5) length 2 >0. Yes.\nA∩D: (1,5)∩(5,7) = empty. No.\nA∩E: (1,5)∩(7,8) empty. No.\nB∩C: (5,9)∩(3,6) = (5,6) length 1 >0. Yes.\nB∩D: (5,9)∩(5,7) = (5,7) length 2. Yes.\nB∩E: (5,9)∩(7,8) = (7,8) length 1. Yes.\nC∩D: (3,6)∩(5,7) = (5,6) length 1. Yes.\nC∩E: (3,6)∩(7,8) empty. No.\nD∩E: (5,7)∩(7,8) empty. No.\n\nCount: A-C, B-C, B-D, B-E, C-D = 5.\n\nWait, also check A∩B: no. So 5.\n\nHmm, but let me double check B∩E: (5,9) and (7,8): intersection (7,8), positive. Yes.\n\nTotal 5."
+        }
+      }
+    ],
+    "created": 1796588556,
+    "model": "C:\\Users\\andre\\Documents\\Codex\\2026-12-04\\https-github-com-nbald-llama-cpp\\models\\UD-IQ2_XXS\\Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 675,
+      "prompt_tokens": 111,
+      "total_tokens": 786,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-B4XFdFOuB2O83Vd1gDF1ZFCwkjqaVWBH",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 111,
+      "prompt_ms": 1428.419,
+      "prompt_per_token_ms": 12.86863963963964,
+      "prompt_per_second": 77.70829147470035,
+      "predicted_n": 675,
+      "predicted_ms": 23782.304,
+      "predicted_per_token_ms": 35.2853175074184,
+      "predicted_per_second": 28.340399651774696
+    }
+  }
+}

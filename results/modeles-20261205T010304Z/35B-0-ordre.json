@@ -1,0 +1,43 @@
+{
+  "case": "ordre",
+  "prompt": "Quatre colis J,K,L,M forment une file. K précède J. L est immédiatement après M. Il y a exactement un colis entre K et J. Donne toutes les files possibles sous forme de liste de chaînes sans espaces, en ordre alphabétique.",
+  "expected": [],
+  "correct": false,
+  "seconds": 1.889999999999418,
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```json\n{\"résultat\": [\"KLMJ\", \"MKLJ\"]}\n```"
+        }
+      }
+    ],
+    "created": 1796432601,
+    "model": "models/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 20,
+      "prompt_tokens": 90,
+      "total_tokens": 110,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-6r2GGVY5xZ6YX9dg8l1FJGIMwGLV4qE9",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 90,
+      "prompt_ms": 1165.083,
+      "prompt_per_token_ms": 12.945366666666668,
+      "prompt_per_second": 77.24771539881708,
+      "predicted_n": 20,
+      "predicted_ms": 718.858,
+      "predicted_per_token_ms": 37.834631578947366,
+      "predicted_per_second": 26.43081109203765
+    }
+  }
+}

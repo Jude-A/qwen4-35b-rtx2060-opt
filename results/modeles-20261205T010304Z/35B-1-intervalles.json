@@ -1,0 +1,44 @@
+{
+  "case": "intervalles",
+  "prompt": "Créneaux semi-ouverts de la forme [début,fin) : A(1,5), B(5,9), C(3,6), D(5,7), E(7,8). Combien de paires distinctes ont une intersection de durée strictement positive ?",
+  "expected": 5,
+  "correct": false,
+  "seconds": 11.93800000000192,
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```json\n{\"résultat\": 6}\n```",
+          "reasoning_content": "We have intervals: A(1,5), B(5,9), C(3,6), D(5,7), E(7,8).\n\nCount pairs with positive-length intersection.\n\nPairs:\nA-B: [1,5) ∩ [5,9) = empty. No.\nA-C: [1,5)∩[3,6) = [3,5) length 2 >0. Yes.\nA-D: [1,5)∩[5,7) = empty. No.\nA-E: empty. No.\nB-C: [5,9)∩[3,6) = [5,6) length 1 >0. Yes.\nB-D: [5,9)∩[5,7) = [5,7) length 2. Yes.\nB-E: [5,9)∩[7,8) = [7,8) length 1. Yes.\nC-D: [3,6)∩[5,7) = [5,6) length 1. Yes.\nC-E: [3,6)∩[7,8) empty. No.\nD-E: [5,7)∩[7,8) empty. No.\n\nTotal: 6."
+        }
+      }
+    ],
+    "created": 1796432651,
+    "model": "models/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 299,
+      "prompt_tokens": 99,
+      "total_tokens": 398,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-ORgE7GeHV94aWnqCqUAPscpa0ctYk7r4",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 99,
+      "prompt_ms": 1420.46,
+      "prompt_per_token_ms": 14.348080808080809,
+      "prompt_per_second": 69.6957323683877,
+      "predicted_n": 299,
+      "predicted_ms": 10519.478,
+      "predicted_per_token_ms": 35.30026174496644,
+      "predicted_per_second": 28.328401846555508
+    }
+  }
+}

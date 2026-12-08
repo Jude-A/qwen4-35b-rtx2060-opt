@@ -1,0 +1,273 @@
+{
+  "modele": "iq2xxs",
+  "score": 30,
+  "total": 33,
+  "budget": 4096,
+  "secondes_mediane": 48.6,
+  "taches": [
+    {
+      "tache": "m-div221",
+      "correct": true,
+      "detail": "182",
+      "secondes": 78.9,
+      "jetons": 2136,
+      "fin": "stop"
+    },
+    {
+      "tache": "m-chemins",
+      "correct": true,
+      "detail": "1234",
+      "secondes": 38.8,
+      "jetons": 997,
+      "fin": "stop"
+    },
+    {
+      "tache": "m-7puiss",
+      "correct": true,
+      "detail": "343",
+      "secondes": 54.6,
+      "jetons": 1556,
+      "fin": "stop"
+    },
+    {
+      "tache": "m-pavage",
+      "correct": true,
+      "detail": "2731",
+      "secondes": 104.1,
+      "jetons": 2966,
+      "fin": "stop"
+    },
+    {
+      "tache": "m-carre",
+      "correct": true,
+      "detail": "36",
+      "secondes": 37.6,
+      "jetons": 1078,
+      "fin": "stop"
+    },
+    {
+      "tache": "m-des",
+      "correct": true,
+      "detail": "271",
+      "secondes": 27.6,
+      "jetons": 777,
+      "fin": "stop"
+    },
+    {
+      "tache": "m-sousens",
+      "correct": true,
+      "detail": "535",
+      "secondes": 165.5,
+      "jetons": 4717,
+      "fin": "stop"
+    },
+    {
+      "tache": "m-oi",
+      "correct": true,
+      "detail": "65/64",
+      "secondes": 45.5,
+      "jetons": 1311,
+      "fin": "stop"
+    },
+    {
+      "tache": "m-base12",
+      "correct": true,
+      "detail": "1009",
+      "secondes": 35.4,
+      "jetons": 996,
+      "fin": "stop"
+    },
+    {
+      "tache": "m-div720",
+      "correct": true,
+      "detail": "38",
+      "secondes": 107.0,
+      "jetons": 3124,
+      "fin": "stop"
+    },
+    {
+      "tache": "m-josephus",
+      "correct": true,
+      "detail": "2005",
+      "secondes": 88.2,
+      "jetons": 2501,
+      "fin": "stop"
+    },
+    {
+      "tache": "m-crt",
+      "correct": true,
+      "detail": "4217",
+      "secondes": 44.7,
+      "jetons": 1143,
+      "fin": "stop"
+    },
+    {
+      "tache": "m-mots",
+      "correct": true,
+      "detail": "258",
+      "secondes": 140.4,
+      "jetons": 4107,
+      "fin": "stop"
+    },
+    {
+      "tache": "m-esperance",
+      "correct": true,
+      "detail": "222",
+      "secondes": 48.6,
+      "jetons": 1388,
+      "fin": "stop"
+    },
+    {
+      "tache": "m-chiffres23",
+      "correct": true,
+      "detail": "6000",
+      "secondes": 53.2,
+      "jetons": 1528,
+      "fin": "stop"
+    },
+    {
+      "tache": "m-triangles",
+      "correct": true,
+      "detail": "516",
+      "secondes": 157.6,
+      "jetons": 4579,
+      "fin": "stop"
+    },
+    {
+      "tache": "m-egyptien",
+      "correct": false,
+      "detail": "27",
+      "secondes": 21.6,
+      "jetons": 615,
+      "fin": "stop"
+    },
+    {
+      "tache": "l-chevaliers",
+      "correct": true,
+      "detail": "B",
+      "secondes": 20.7,
+      "jetons": 567,
+      "fin": "stop"
+    },
+    {
+      "tache": "l-maisons",
+      "correct": true,
+      "detail": "David",
+      "secondes": 46.3,
+      "jetons": 1335,
+      "fin": "stop"
+    },
+    {
+      "tache": "l-course",
+      "correct": true,
+      "detail": "U",
+      "secondes": 30.9,
+      "jetons": 892,
+      "fin": "stop"
+    },
+    {
+      "tache": "p-lambdas",
+      "correct": true,
+      "detail": "126",
+      "secondes": 56.4,
+      "jetons": 1517,
+      "fin": "stop"
+    },
+    {
+      "tache": "p-classe",
+      "correct": true,
+      "detail": "321",
+      "secondes": 19.6,
+      "jetons": 505,
+      "fin": "stop"
+    },
+    {
+      "tache": "p-finally",
+      "correct": true,
+      "detail": "12 110",
+      "secondes": 15.1,
+      "jetons": 394,
+      "fin": "stop"
+    },
+    {
+      "tache": "c-lru",
+      "correct": true,
+      "detail": "[]",
+      "secondes": 23.3,
+      "jetons": 609,
+      "fin": "stop"
+    },
+    {
+      "tache": "c-calcul",
+      "correct": true,
+      "detail": "[]",
+      "secondes": 73.5,
+      "jetons": 2049,
+      "fin": "stop"
+    },
+    {
+      "tache": "c-dijkstra",
+      "correct": true,
+      "detail": "[]",
+      "secondes": 70.8,
+      "jetons": 1944,
+      "fin": "stop"
+    },
+    {
+      "tache": "c-romain-strict",
+      "correct": true,
+      "detail": "[]",
+      "secondes": 82.0,
+      "jetons": 2187,
+      "fin": "stop"
+    },
+    {
+      "tache": "c-topo",
+      "correct": true,
+      "detail": "[]",
+      "secondes": 23.8,
+      "jetons": 632,
+      "fin": "stop"
+    },
+    {
+      "tache": "c-csv",
+      "correct": false,
+      "detail": "[('\\'a,b,c\\\\n1,\"deux, trois\",4\\\\n\\'', '[[], []]', \"[['a', 'b', 'c'], ['1', 'deux, trois', '4']]\"), ('\\'\"il a dit \"\"bonjour\"\"\",x\\\\n\"ligne\\\\nsuite\",y\\'', '[[], []]', '[[\\'il a dit \"bonjour\"\\', \\'x\\'], [\\'ligne\\\\nsuite\\', \\'y\\']]')]",
+      "secondes": 58.3,
+      "jetons": 1620,
+      "fin": "stop"
+    },
+    {
+      "tache": "c-vendredi13",
+      "correct": true,
+      "detail": "[]",
+      "secondes": 60.0,
+      "jetons": 1660,
+      "fin": "stop"
+    },
+    {
+      "tache": "c-planning",
+      "correct": true,
+      "detail": "[]",
+      "secondes": 40.9,
+      "jetons": 1108,
+      "fin": "stop"
+    },
+    {
+      "tache": "c-osa",
+      "correct": true,
+      "detail": "[]",
+      "secondes": 26.9,
+      "jetons": 719,
+      "fin": "stop"
+    },
+    {
+      "tache": "c-lis",
+      "correct": false,
+      "detail": "[('[3, 1, 2, 5, 4]', '[1, 2, 2]', '[1, 2, 4]'), ('[10, 9, 2, 5, 3, 7, 101, 18]', '[2, 3, 3, 3]', '[2, 3, 7, 18]')]",
+      "secondes": 213.3,
+      "jetons": 6144,
+      "fin": "length"
+    }
+  ]
+}

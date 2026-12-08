@@ -1,0 +1,47 @@
+{
+  "tache": "c-romain",
+  "correct": true,
+  "detail": "[]",
+  "secondes": 26.1,
+  "jetons": 683,
+  "fin": "stop",
+  "prompt": "Écris `romain(n)` qui convertit un entier 1 ≤ n ≤ 3999 en chiffres romains (notation soustractive standard).",
+  "attendu": "('code', 'romain', [('1994', 'MCMXCIV'), ('4', 'IV'), ('3999', 'MMMCMXCIX'), ('58', 'LVIII'), ('40', 'XL')])",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\ndef romain(n):\n    \"\"\"Convertit un entier 1 <= n <= 3999 en chiffres romains (notation soustractive).\"\"\"\n    if not 1 <= n <= 3999:\n        raise ValueError(\"n doit être compris entre 1 et 3999\")\n\n    valeurs = (\n        (1000, \"M\"),\n        (900,  \"CM\"),\n        (500,  \"D\"),\n        (400,  \"CD\"),\n        (100,  \"C\"),\n        (90,   \"XC\"),\n        (50,   \"L\"),\n        (40,   \"XL\"),\n        (10,   \"X\"),\n        (9,    \"IX\"),\n        (5,    \"V\"),\n        (4,    \"IV\"),\n        (1,    \"I\"),\n    )\n\n    resultat = []\n    for valeur, symbole in valeurs:\n        quotient, n = divmod(n, valeur)\n        if quotient:\n            resultat.append(symbole * quotient)\n    return \"\".join(resultat)\n```",
+          "reasoning_content": "The user wants a function `romain(n)` that converts an integer 1 ≤ n ≤ 3999 to Roman numerals using standard subtractive notation.\n\nStandard subtractive notation:\n- 1000 = M\n- 900 = CM\n- 500 = D\n- 400 = CD\n- 100 = C\n- 90 = XC\n- 50 = L\n- 40 = XL\n- 10 = X\n- 9 = IX\n- 5 = V\n- 4 = IV\n- 1 = I\n\nLet me write it cleanly.\n\n```python\ndef romain(n):\n    \"\"\"Convertit un entier 1 <= n <= 3999 en chiffres romains.\"\"\"\n    valeurs = (\n        (1000, \"M\"),\n        (900, \"CM\"),\n        (500, \"D\"),\n        (400, \"CD\"),\n        (100, \"C\"),\n        (90, \"XC\"),\n        (50, \"L\"),\n        (40, \"XL\"),\n        (10, \"X\"),\n        (9, \"IX\"),\n        (5, \"V\"),\n        (4, \"IV\"),\n        (1, \"I\"),\n    )\n    if not 1 <= n <= 3999:\n        raise ValueError(\"n doit être compris entre 1 et 3999\")\n    resultat = []\n    for valeur, symbole in valeurs:\n        quotient, reste = divmod(n, valeur)\n        resultat.append(symbole * quotient)\n        n = reste\n    return \"\".join(resultat)\n```\n\nThat's complete. Maybe add a small note. The user asked only for the function in a python block. I'll give just the block, maybe with a brief line. Keep it minimal."
+        }
+      }
+    ],
+    "created": 1796588883,
+    "model": "C:\\Users\\andre\\Documents\\Codex\\2026-12-04\\https-github-com-nbald-llama-cpp\\models\\UD-IQ2_XXS\\Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 683,
+      "prompt_tokens": 78,
+      "total_tokens": 761,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-evmtFnuvLZ437bihWEYLglnwmswwLZme",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 78,
+      "prompt_ms": 1297.141,
+      "prompt_per_token_ms": 16.63001282051282,
+      "prompt_per_second": 60.132244682729166,
+      "predicted_n": 683,
+      "predicted_ms": 24648.181,
+      "predicted_per_token_ms": 36.14102785923754,
+      "predicted_per_second": 27.66938460894944
+    }
+  }
+}

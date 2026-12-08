@@ -1,0 +1,47 @@
+{
+  "tache": "l-maisons",
+  "correct": true,
+  "detail": "David",
+  "secondes": 69.2,
+  "jetons": 1599,
+  "fin": "stop",
+  "prompt": "Quatre maisons alignées sont numérotées de 1 à 4 de gauche à droite. Elles sont rouge, verte, bleue et jaune ; leurs habitants sont Alice, Bruno, Chloé et David ; chacun boit une boisson différente parmi thé, café, lait et eau. La maison verte est immédiatement à gauche de la bleue. La maison jaune est à une extrémité. Alice habite la maison rouge. David n'habite pas à côté d'Alice. Le buveur de café habite la maison verte. Bruno boit du thé. Chloé habite immédiatement à droite du buveur de lait. Le buveur d'eau habite la maison jaune. La maison verte n'est pas la maison 1. Qui boit de l'eau ? Donne seulement le prénom.",
+  "attendu": "('txt', 'David')",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "## Raisonnement\n\n**Couleurs :** le vert est juste à gauche du bleu, et le vert n'est pas la maison 1 → (vert, bleu) = (2,3) ou (3,4).\n\n**Cas vert = 3, bleu = 4 :** il reste rouge et jaune pour les maisons 1 et 2 ; le jaune doit être à une extrémité → jaune = 1, rouge = 2. Alice = maison 2, donc David ne peut être ni 1 ni 3 → David = 4. Chloé ne peut pas être en 1 (pas de buveur de lait à gauche), donc Chloé = 3 et Bruno = 1. La maison verte (3) boit du café, la maison jaune (1) boit de l'eau → Bruno boirait de l'eau, contradiction avec son thé. **Impossible.**\n\n**Cas vert = 2, bleu = 3 :** rouge et jaune en 1 et 4.\n\n- *Rouge = 4, jaune = 1 :* Alice = 4. Chloé doit être à droite d'un buveur de lait : impossible (la maison 1 boit l'eau, la 2 boit du café, et Chloé ne peut pas être en 4). **Impossible.**\n- *Rouge = 1, jaune = 4 :* Alice = 1, café en 2, eau en 4. Chloé = 2 (si Chloé = 3, il faudrait du lait en 2 = café ; si Chloé = 4, David = 2 serait adjacent à Alice). Donc lait en 1 (Alice), café en 2 (Chloé). Il reste Bruno et David en 3 et 4 : Bruno boit du thé, donc David = 4 boit l'eau.\n\n**Solution unique :**\n1. rouge – Alice – lait\n2. verte – Chloé – café\n3. bleue – Bruno – thé\n4. jaune – David – eau\n\nRÉPONSE: David",
+          "reasoning_content": "We have houses 1-4, colors red, green, blue, yellow. Green immediately left of blue. Yellow at an end. Green is not house 1.\n\nGreen immediately left of blue: possible (green, blue) = (1,2),(2,3),(3,4). Green not 1, so (2,3) or (3,4).\n\nYellow at an end: house 1 or 4.\n\nCase green=2, blue=3: remaining colors red, yellow for houses 1,4. Yellow at end: house 1 or 4 both are ends. So red and yellow in some order.\n\nCase green=3, blue=4: remaining houses 1,2 get red and yellow. Yellow at end → house 1 yellow, house 2 red.\n\nAlice in red house. David not adjacent to Alice.\n\nCoffee drinker in green house. Bruno drinks tea. Chloé immediately right of milk drinker. Water drinker in yellow house.\n\nCase A: green=3, blue=4, yellow=1, red=2. Alice in house 2. David not adjacent to 2 → David in 4. Chloé and Bruno in 1,3. Milk drinker immediately left of Chloé: Chloé in 3 means milk in 2. Chloé in 1 impossible. So Chloé=3, Bruno=1. Green house 3 = Chloé drinks coffee. But Chloé... fine. Water in yellow house 1 = Bruno drinks water, but Bruno drinks tea. Contradiction. So case A fails.\n\nCase B: green=2, blue=3. Houses 1,4: red and yellow.\nSub-case B1: red=1, yellow=4. Alice in 1. David not adjacent to 1 → David in 3 or 4.\nSub-case B2: red=4, yellow=1. Alice in 4. David not adjacent to 4 → David in 1 or 2.\n\nSub-case B1: Alice=1 (red), yellow=4 → water drinker in 4. Green=2 → coffee in 2. Chloé immediately right of milk: milk in 1,2,3 with Chloé in 2,3,4. Chloé can't be in 1 (Alice). Bruno drinks tea.\nRemaining people: Bruno, Chloé, David in houses 2,3,4.\nDavid in 3 or 4.\nIf Chloé=2: milk in 1 → Alice milk. Then houses 3,4: Bruno and David. Coffee in 2 (Chloé). Water in 4. Tea for Bruno. If Bruno=3, David=4: David water, Bruno tea — ok. Check David not adjacent to Alice: David=4, Alice=1, fine. So drinks: Alice milk, Chloé coffee, Bruno tea, David water. All constraints satisfied? Green house 2 = Chloé coffee ✓. Yellow house 4 water ✓. Chloé immediately right of milk drinker (Alice in 1) ✓. Bruno tea ✓. David not adjacent to Alice ✓. Alice red ✓. Green immediately left of blue: 2 green, 3 blue ✓. Yellow at end ✓. Green not 1 ✓.\n\nHmm, but we should check uniqueness. Let's check other possibilities in B1.\nIf Chloé=3: milk in 2, but house 2 is coffee. Contradiction.\nIf Chloé=4: milk in 3. Then houses 2,3: Bruno and David. House 4 water. Coffee in 2. So house 2 is not milk, not water; it's coffee. Bruno drinks tea: Bruno in 2 or 3. If Bruno=2, coffee conflict. So Bruno=3 tea, David=2 coffee. Then house 4 = Chloé water. David=2, Alice=1 adjacent — violates David not adjacent to Alice. So fails.\n\nSub-case B2: red=4, yellow=1, green=2, blue=3. Alice=4. Water in house 1. Coffee in house 2. David in 1 or 2.\nChloé immediately right of milk: Chloé in 2,3,4 with milk in 1,2,3. House 1 is water, so milk not in 1. Chloé=2 → milk in 1? No, house 1 water. Chloé=3 → milk in 2? House 2 coffee. Chloé=4 → milk in 3. Then houses 1,2,3: Bruno, David, Alice... Alice=4. So Bruno and David in 1,2,3 minus Chloé... wait Chloé=4, Alice=4 conflict! Alice is in house 4 (red). So Chloé can't be 4. So B2 fails.\n\nThus unique: David drinks water.\n\nWait, but also check sub-case B1 with Chloé=2, Bruno=4, David=3: David=3 adjacent to Alice=1? No, 3 is not adjacent to 1. Then house 4 water = Bruno, but Bruno drinks tea. Contradiction. So unique solution: David.\n\nAnswer: David."
+        }
+      }
+    ],
+    "created": 1796594484,
+    "model": "C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\models\\GSQ-RCO\\Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 1599,
+      "prompt_tokens": 221,
+      "total_tokens": 1820,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-rT5s2pF4xyyfsoUNesNLNrjCn2eO5Ckj",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 221,
+      "prompt_ms": 2193.927,
+      "prompt_per_token_ms": 9.92727149321267,
+      "prompt_per_second": 100.73261325467983,
+      "predicted_n": 1599,
+      "predicted_ms": 67042.465,
+      "predicted_per_token_ms": 41.95398310387985,
+      "predicted_per_second": 23.835639098293896
+    }
+  }
+}

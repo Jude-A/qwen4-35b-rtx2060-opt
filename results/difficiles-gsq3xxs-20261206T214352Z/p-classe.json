@@ -1,0 +1,47 @@
+{
+  "tache": "p-classe",
+  "correct": true,
+  "detail": "321",
+  "secondes": 23.2,
+  "jetons": 476,
+  "fin": "stop",
+  "prompt": "Qu'affiche ce programme Python ?\n```python\nclass A:\n    items = []\n    n = 0\n    def add(self, x):\n        self.items.append(x)\n        self.n += 1\na, b = A(), A()\na.add(1); b.add(2); a.add(3)\nprint(len(A.items) * 100 + a.n * 10 + b.n)\n```",
+  "attendu": "('txt', '321')",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "## Analyse\n\n**Attributs de classe partagés :** `items` et `n` sont définis dans la classe, donc partagés par toutes les instances — *sauf* que `self.n += 1` crée un attribut **d'instance** (lecture de la valeur de classe `0`, puis affectation sur l'objet).\n\n**`items`** : c'est la même liste pour toutes les instances (jamais réaffectée, seulement `.append`).\n- `a.add(1)` → `[1]`\n- `b.add(2)` → `[1, 2]`\n- `a.add(3)` → `[1, 2, 3]`\n\nDonc `len(A.items) == 3`.\n\n**`n`** : chaque instance a son propre compteur.\n- `a.add(1)` : `a.n = 0 + 1 = 1` (attribut d'instance de `a`)\n- `b.add(2)` : `b.n = 0 + 1 = 1`\n- `a.add(3)` : `a.n = 1 + 1 = 2`\n\nDonc `a.n == 2` et `b.n == 1`.\n\n**Calcul :**\n```\n3 * 100 + 2 * 10 + 1 = 300 + 20 + 1 = 321\n```\n\nRÉPONSE: 321",
+          "reasoning_content": "Class attributes shared. items = [] shared list. a.add(1) appends 1 to shared list, a.n += 1 → a.n is instance attribute = 1. b.add(2) appends 2, b.n = 1. a.add(3) appends 3, a.n = 2.\n\nlen(A.items) = 3 → 300. a.n*10 = 20, b.n = 1 → 321.\n\nWait, a.n += 1: self.n reads class attribute 0, then sets instance attribute a.n = 1. Yes.\n\nSo 300 + 20 + 1 = 321."
+        }
+      }
+    ],
+    "created": 1796594570,
+    "model": "C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\models\\GSQ-RCO\\Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 476,
+      "prompt_tokens": 146,
+      "total_tokens": 622,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-zR166DlEPG05HOmx1mx6cVbkMoAZ24vx",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 146,
+      "prompt_ms": 2073.504,
+      "prompt_per_token_ms": 14.202082191780821,
+      "prompt_per_second": 70.41221044184145,
+      "predicted_n": 476,
+      "predicted_ms": 21074.808,
+      "predicted_per_token_ms": 44.36801684210526,
+      "predicted_per_second": 22.538758122968428
+    }
+  }
+}

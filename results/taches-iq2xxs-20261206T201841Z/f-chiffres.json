@@ -1,0 +1,47 @@
+{
+  "tache": "f-chiffres",
+  "correct": true,
+  "detail": "37",
+  "secondes": 11.1,
+  "jetons": 287,
+  "fin": "stop",
+  "prompt": "Quelle est la somme des chiffres de 2 puissance 30 ?",
+  "attendu": "('num', 37)",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "## Calcul\n\n**2³⁰ = 1 073 741 824**\n\nSomme des chiffres :\n\n1 + 0 + 7 + 3 + 7 + 4 + 1 + 8 + 2 + 4\n\n- 1 + 0 = 1\n- 1 + 7 = 8\n- 8 + 3 = 11\n- 11 + 7 = 18\n- 18 + 4 = 22\n- 22 + 1 = 23\n- 23 + 8 = 31\n- 31 + 2 = 33\n- 33 + 4 = **37**\n\nRÉPONSE: 37",
+          "reasoning_content": "2^30 = 1073741824.\n\nSum of digits: 1+0+7+3+7+4+1+8+2+4 = 37.\n\nLet me verify: 1+0=1, +7=8, +3=11, +7=18, +4=22, +1=23, +8=31, +2=33, +4=37.\n\nYes, 37."
+        }
+      }
+    ],
+    "created": 1796589204,
+    "model": "C:\\Users\\andre\\Documents\\Codex\\2026-12-04\\https-github-com-nbald-llama-cpp\\models\\UD-IQ2_XXS\\Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 287,
+      "prompt_tokens": 64,
+      "total_tokens": 351,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-ci9hkkqw2J6N4JIwmvfbccc1wGulC0wF",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 64,
+      "prompt_ms": 1159.21,
+      "prompt_per_token_ms": 18.11265625,
+      "prompt_per_second": 55.21001371623778,
+      "predicted_n": 287,
+      "predicted_ms": 9955.674,
+      "predicted_per_token_ms": 34.810048951048955,
+      "predicted_per_second": 28.727336793068954
+    }
+  }
+}

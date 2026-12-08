@@ -1,0 +1,47 @@
+{
+  "tache": "vitesse",
+  "correct": true,
+  "detail": "264",
+  "secondes": 15.7,
+  "jetons": 420,
+  "fin": "stop",
+  "prompt": "Un train part à 8 h 10 à 96 km/h. Un second part du même point à 8 h 55 dans la même direction à 132 km/h. À quelle distance du départ (en km) le second rattrape-t-il le premier ?",
+  "attendu": "('num', 264.0)",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "## Mise en place\n\n**Avantage de temps du premier train :**\nDe 8 h 10 à 8 h 55, il y a 45 min = 0,75 h.\n\nDistance parcourue par le premier train à ce moment :\n$$96 \\times 0{,}75 = 72 \\text{ km}$$\n\n**Vitesse relative :**\n$$132 - 96 = 36 \\text{ km/h}$$\n\n**Temps nécessaire pour rattraper les 72 km :**\n$$t = \\frac{72}{36} = 2 \\text{ h}$$\n\nLe second train rattrape le premier 2 h après son départ, soit à 10 h 55.\n\n**Distance du départ :**\n$$132 \\times 2 = 264 \\text{ km}$$\n\n*Vérification :* le premier train a roulé 2 h 45 min = 2,75 h → 96 × 2,75 = 264 km ✓\n\nRÉPONSE: 264",
+          "reasoning_content": "Train 1 departs 8:10 at 96 km/h. Train 2 departs 8:55 at 132 km/h. Head start: 45 min = 0.75 h → 96 × 0.75 = 72 km.\n\nRelative speed: 132 - 96 = 36 km/h. Time to catch: 72/36 = 2 h after 8:55, i.e., at 10:55.\n\nDistance from start: 132 × 2 = 264 km. Check: train 1 travels 2.75 h × 96 = 264 km. Yes.\n\nAnswer: 264 km."
+        }
+      }
+    ],
+    "created": 1796588473,
+    "model": "C:\\Users\\andre\\Documents\\Codex\\2026-12-04\\https-github-com-nbald-llama-cpp\\models\\UD-IQ2_XXS\\Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 420,
+      "prompt_tokens": 111,
+      "total_tokens": 531,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-fQzGpOF41TgzUmAIA0hXeM2PC9tx9pzi",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 111,
+      "prompt_ms": 1386.44,
+      "prompt_per_token_ms": 12.490450450450451,
+      "prompt_per_second": 80.06116384408989,
+      "predicted_n": 420,
+      "predicted_ms": 14336.403,
+      "predicted_per_token_ms": 34.215758949880666,
+      "predicted_per_second": 29.226298953789172
+    }
+  }
+}

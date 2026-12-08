@@ -1,0 +1,47 @@
+{
+  "tache": "stock",
+  "correct": true,
+  "detail": "13",
+  "secondes": 35.0,
+  "jetons": 728,
+  "fin": "stop",
+  "prompt": "Stock initial 18. Chaque matin on livre 7 pièces, chaque soir on en reçoit 4. Le matin du 4e jour la livraison est doublée si le stock disponible le permet, sinon elle est annulée. Combien reste-t-il après la réception du soir du 4e jour ?",
+  "attendu": "('num', 13)",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "## Mise en place\n\n- **Matin :** on livre 7 pièces → le stock **diminue** de 7\n- **Soir :** on reçoit 4 pièces → le stock **augmente** de 4\n- **Jour 4 :** la livraison du matin est doublée (14 pièces) **si** le stock le permet, sinon elle est annulée\n\n## Suivi jour par jour\n\n**Jour 1**\n- Matin : 18 − 7 = 11\n- Soir : 11 + 4 = 15\n\n**Jour 2**\n- Matin : 15 − 7 = 8\n- Soir : 8 + 4 = 12\n\n**Jour 3**\n- Matin : 12 − 7 = 5\n- Soir : 5 + 4 = 9\n\n**Jour 4**\n- Matin : livraison doublée = 14 pièces, mais le stock n'est que de 9 → **livraison annulée**, stock reste 9\n- Soir : 9 + 4 = 13\n\n## Conclusion\n\nAprès la réception du soir du 4e jour, il reste 13 pièces.\n\nRÉPONSE: 13",
+          "reasoning_content": "We start with stock 18.\n\nEach morning deliver 7 pieces (stock increases by 7), each evening receive 4 pieces (stock increases by 4).\n\nWait, \"livrer\" = deliver (out), \"recevoir\" = receive (in). Hmm. \"Chaque matin on livre 7 pièces\" — each morning we deliver 7 pieces (stock decreases by 7). \"chaque soir on en reçoit 4\" — each evening we receive 4 (stock increases by 4).\n\nHmm, but \"Le matin du 4e jour la livraison est doublée si le stock disponible le permet, sinon elle est annulée.\" — On the morning of day 4, the delivery is doubled if the available stock allows, otherwise it's cancelled.\n\nSo delivery = delivering out. Doubling delivery requires stock available: need 14 pieces.\n\nLet's compute:\nStart: 18.\nDay 1 morning: deliver 7 → 11. Evening: receive 4 → 15.\nDay 2 morning: deliver 7 → 8. Evening: +4 → 12.\nDay 3 morning: deliver 7 → 5. Evening: +4 → 9.\nDay 4 morning: doubled delivery = 14, but stock is 9 < 14, so cancelled → 9. Evening: +4 → 13.\n\nAnswer: 13.\n\nHmm, but wait — \"si le stock disponible le permet\" — stock available 9, need 14, so cancelled. Result 13.\n\nAlternatively if \"livrer\" means receive... but \"livraison\" doubled... Let's consider the alternative: morning +7, evening +4? That doesn't make sense with \"livrer\" vs \"recevoir\". Actually the puzzle likely intends: morning deliver 7 (subtract), evening receive 4 (add). Answer 13.\n\nLet me double check: could the doubling be interpreted as delivering 14 total? Yes. Stock 9 insufficient → cancelled → 9 + 4 = 13.\n\nAnswer 13."
+        }
+      }
+    ],
+    "created": 1796585837,
+    "model": "C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\models\\UD-IQ3_XXS\\Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 728,
+      "prompt_tokens": 113,
+      "total_tokens": 841,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-pcFQPIhp9hTiebaPZMGEzYS9h3i3k3wO",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 113,
+      "prompt_ms": 2002.892,
+      "prompt_per_token_ms": 17.72470796460177,
+      "prompt_per_second": 56.41841896617491,
+      "predicted_n": 728,
+      "predicted_ms": 33016.061,
+      "predicted_per_token_ms": 45.41411416781293,
+      "predicted_per_second": 22.019586164442813
+    }
+  }
+}

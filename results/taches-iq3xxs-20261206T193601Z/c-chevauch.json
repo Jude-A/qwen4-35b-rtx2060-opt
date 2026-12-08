@@ -1,0 +1,47 @@
+{
+  "tache": "c-chevauch",
+  "correct": true,
+  "detail": "[]",
+  "secondes": 35.5,
+  "jetons": 748,
+  "fin": "stop",
+  "prompt": "Écris `fusion(intervalles)` qui prend une liste de paires [début, fin] (entiers, fin > début) et renvoie la liste triée des intervalles fusionnés ; deux intervalles qui se touchent ([1,3] et [3,5]) sont fusionnés.",
+  "attendu": "('code', 'fusion', [('[[1,3],[2,6],[8,10],[15,18]]', [[1, 6], [8, 10], [15, 18]]), ('[[1,4],[4,5]]', [[1, 5]]), ('[]', []), ('[[5,6],[1,2]]', [[1, 2], [5, 6]]), ('[[1,10],[2,3],[4,5]]', [[1, 10]])])",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\ndef fusion(intervalles):\n    \"\"\"Fusionne une liste d'intervalles [début, fin] (entiers, fin > début).\n\n    Renvoie la liste triée des intervalles fusionnés ; deux intervalles qui se\n    touchent ([1, 3] et [3, 5]) sont fusionnés.\n\n    >>> fusion([[1, 3], [2, 5], [7, 9], [3, 4]])\n    [[1, 5], [7, 9]]\n    >>> fusion([[1, 3], [3, 5]])\n    [[1, 5]]\n    >>> fusion([[5, 8], [0, 2]])\n    [[0, 2], [5, 8]]\n    >>> fusion([])\n    []\n    \"\"\"\n    if not intervalles:\n        return []\n\n    tries = sorted((int(d), int(f)) for d, f in intervalles)\n\n    fusionnes = []\n    debut, fin = tries[0]\n    for d, f in tries[1:]:\n        if d <= fin:              # chevauchement ou simple contact\n            if f > fin:\n                fin = f\n        else:\n            fusionnes.append([debut, fin])\n            debut, fin = d, f\n    fusionnes.append([debut, fin])\n    return fusionnes\n```",
+          "reasoning_content": "The user wants a function `fusion(intervalles)` that takes a list of pairs [start, end] (integers, end > start) and returns the sorted list of merged intervals; touching intervals ([1,3] and [3,5]) are merged.\n\nWrite in French, provide only the function in a python block.\n\nImplementation: sort by start, then merge if next.start <= current.end.\n\nHandle empty list. Maybe handle input as list of lists or tuples.\n\nLet me write clean code with docstring.\n\n```python\ndef fusion(intervalles):\n    \"\"\"Fusionne une liste d'intervalles [début, fin] en une liste triée\n    d'intervalles fusionnés. Deux intervalles qui se touchent (ex. [1, 3]\n    et [3, 5]) sont considérés comme fusionnables.\n\n    >>> fusion([[1, 3], [2, 5], [7, 9], [3, 4]])\n    [[1, 5], [7, 9]]\n    >>> fusion([[1, 3], [3, 5]])\n    [[1, 5]]\n    >>> fusion([])\n    []\n    \"\"\"\n    if not intervalles:\n        return []\n\n    tries = sorted((int(d), int(f)) for d, f in intervalles)\n\n    fusionnes = []\n    debut, fin = tries[0]\n    for d, f in tries[1:]:\n        if d <= fin:          # chevauchement ou simple contact\n            fin = max(fin, f)\n        else:\n            fusionnes.append([debut, fin])\n            debut, fin = d, f\n    fusionnes.append([debut, fin])\n    return fusionnes\n```\n\nThat's good. Maybe mention complexity. Only function requested — provide just the block. I'll add a brief sentence maybe? \"Donne uniquement la fonction Python complète\" — so just the block. I'll give the block only."
+        }
+      }
+    ],
+    "created": 1796586512,
+    "model": "C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\models\\UD-IQ3_XXS\\Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 748,
+      "prompt_tokens": 108,
+      "total_tokens": 856,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-sa6p0lWwCkAjPe2LUs2em31DWe4tfjEm",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 108,
+      "prompt_ms": 1865.976,
+      "prompt_per_token_ms": 17.277555555555555,
+      "prompt_per_second": 57.878557923574576,
+      "predicted_n": 748,
+      "predicted_ms": 33494.5,
+      "predicted_per_token_ms": 44.83868808567604,
+      "predicted_per_second": 22.302169012823
+    }
+  }
+}

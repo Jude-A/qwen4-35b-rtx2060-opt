@@ -1,0 +1,47 @@
+{
+  "tache": "c-base",
+  "correct": true,
+  "detail": "[]",
+  "secondes": 27.9,
+  "jetons": 592,
+  "fin": "stop",
+  "prompt": "Écris `en_base(n, b)` qui renvoie l'écriture de l'entier n ≥ 0 en base 2 ≤ b ≤ 36 sous forme de chaîne, chiffres 0-9 puis lettres minuscules a-z.",
+  "attendu": "('code', 'en_base', [('255, 16', 'ff'), ('0, 2', '0'), ('10, 2', '1010'), ('35, 36', 'z'), ('36, 36', '10')])",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\ndef en_base(n, b):\n    \"\"\"Renvoie l'écriture de l'entier n >= 0 en base 2 <= b <= 36.\n\n    Les chiffres utilisés sont 0-9 puis les lettres minuscules a-z\n    (a = 10, b = 11, ..., z = 35).\n    \"\"\"\n    if isinstance(n, bool) or not isinstance(n, int):\n        raise TypeError(\"n doit être un entier\")\n    if isinstance(b, bool) or not isinstance(b, int):\n        raise TypeError(\"b doit être un entier\")\n    if n < 0:\n        raise ValueError(\"n doit être >= 0\")\n    if not 2 <= b <= 36:\n        raise ValueError(\"b doit être compris entre 2 et 36\")\n\n    chiffres = \"0123456789abcdefghijklmnopqrstuvwxyz\"\n    if n == 0:\n        return \"0\"\n\n    res = []\n    while n:\n        n, r = divmod(n, b)\n        res.append(chiffres[r])\n    return \"\".join(reversed(res))\n```",
+          "reasoning_content": "The user wants a function `en_base(n, b)` that returns the representation of integer n ≥ 0 in base 2 ≤ b ≤ 36 as a string, digits 0-9 then lowercase letters a-z.\n\nOnly the complete Python function in a python block.\n\nLet me write it with validation perhaps. Keep it simple but robust.\n\n```python\ndef en_base(n, b):\n    \"\"\"Renvoie l'écriture de l'entier n >= 0 en base 2 <= b <= 36.\"\"\"\n    if not isinstance(n, int) or isinstance(n, bool):\n        raise TypeError(\"n doit être un entier\")\n    if not isinstance(b, int) or isinstance(b, bool):\n        raise TypeError(\"b doit être un entier\")\n    if n < 0:\n        raise ValueError(\"n doit être >= 0\")\n    if not 2 <= b <= 36:\n        raise ValueError(\"b doit être dans [2, 36]\")\n    chiffres = \"0123456789abcdefghijklmnopqrstuvwxyz\"\n    if n == 0:\n        return \"0\"\n    res = []\n    while n:\n        n, r = divmod(n, b)\n        res.append(chiffres[r])\n    return \"\".join(reversed(res))\n```\n\nThat's fine. Maybe mention brief note outside the block? The user said give only the function in a python block. I'll give just the block, maybe with a tiny sentence. Better: only the block."
+        }
+      }
+    ],
+    "created": 1796586689,
+    "model": "C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\models\\UD-IQ3_XXS\\Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 592,
+      "prompt_tokens": 97,
+      "total_tokens": 689,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-Q2Z4HNExSr3jECjLbO8mXK6zoQZc4NZb",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 97,
+      "prompt_ms": 1851.318,
+      "prompt_per_token_ms": 19.08575257731959,
+      "prompt_per_second": 52.39510446071393,
+      "predicted_n": 592,
+      "predicted_ms": 25871.39,
+      "predicted_per_token_ms": 43.77561759729272,
+      "predicted_per_second": 22.84376680186105
+    }
+  }
+}

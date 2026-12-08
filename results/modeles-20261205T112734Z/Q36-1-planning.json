@@ -1,0 +1,44 @@
+{
+  "case": "planning",
+  "prompt": "Projet à t=0. A dure 7 minutes. B dure 6 et peut commencer 3 minutes après le début de A. C dure 4 et attend A et B. D dure 2 et attend A. E dure 3 et attend C et D. Ressources indépendantes. À quelle minute finit E au plus tôt ?",
+  "expected": 16,
+  "correct": false,
+  "seconds": 42.54700000000594,
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "length",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "",
+          "reasoning_content": "Here's a thinking process that leads to the solution:\n\n1.  **Understand the Goal:** The objective is to determine the earliest finish time (in minutes) for Project E, given a set of tasks with durations and dependencies. The output must be in JSON format with the key \"résultat\".\n\n2.  **Analyze the Tasks and Constraints:**\n    *   **Start Time ($t=0$):** All tasks start at or after $t=0$.\n    *   **Task A:**\n        *   Duration: 7 minutes.\n        *   Dependencies: None (starts at $t=0$).\n    *   **Task B:**\n        *   Duration: 6 minutes.\n        *   Dependencies: Can start 3 minutes after the *beginning* of A.\n    *   **Task C:**\n        *   Duration: 4 minutes.\n        *   Dependencies: Waits for A *and* B to finish.\n    *   **Task D:**\n        *   Duration: 2 minutes.\n        *   Dependencies: Waits for A to finish.\n    *   **Task E:**\n        *   Duration: 3 minutes.\n        *   Dependencies: Waits for C *and* D to finish.\n    *   **Resources:** Independent (no resource contention, meaning tasks don't block each other due to lack of resources, only due to logical dependencies).\n\n3.  **Step-by-Step Calculation:**\n\n    *   **Task A:**\n        *   Start: $t=0$.\n        *   Duration: 7.\n        *   Finish: $0 + 7 = 7$.\n\n    *   **Task B:**\n        *   Constraint: Can start 3 minutes after the beginning of A.\n        *   Start: $0 + 3 = 3$.\n        *   Duration: 6.\n        *   Finish: $3 + 6 = 9$.\n\n    *   **Task C:**\n        *   Dependencies: Must wait for A and B to finish.\n        *   Earliest Start: $\\max(\\text{Finish A}, \\text{Finish B})$.\n        *   Finish A = 7.\n        *   Finish B = 9.\n        *   Start C: $\\max(7, 9) = 9$.\n        *   Duration: 4.\n        *   Finish C: $9 + 4 = 13$.\n\n    *   **Task D:**\n        *   Dependencies: Must wait for A to finish.\n        *   Earliest Start: Finish A.\n        *   Finish A = 7.\n        *   Start D: 7.\n        *   Duration: 2.\n        *   Finish D: $7 + 2 = 9$.\n\n    *   **Task E:**\n        *   Dependencies: Must wait for C and D to finish.\n        *   Earliest Start: $\\max(\\text{Finish C}, \\text{Finish D})$.\n        *   Finish C = 13.\n        *   Finish D = 9.\n        *   Start E: $\\max(13, 9) = 13$.\n        *   Duration: 3.\n        *   Finish E: $13 + 3 = 16$.\n\n4.  **Verification:**\n    *   A: [0, 7]\n    *   B: [3, 9] (Starts at 3 because $0+3=3$)\n    *   C: Needs A(7) and B(9). Starts at 9. Ends at $9+4=13$.\n    *   D: Needs A(7). Starts at 7. Ends at $7+2=9$.\n    *   E: Needs C(13) and D(9). Starts at 13. Ends at $13+3=16$.\n\n    *Critical Path Analysis:*\n    *   Path A -> C -> E: $7 + 4 + 3 = 14$ (but B delays C).\n    *   Path B -> C -> E: $3 (\\text{delay}) + 6 + 4 + 3 = 16$.\n    *   Path A -> D -> E: $7 + 2 + 3 = 12$.\n    *   The longest path determines the finish time. The path involving B is the bottleneck.\n    *   Start B at 3. Finish B at 9.\n    *   Start C at 9 (waiting for B). Finish C at 13.\n    *   Start E at 13 (waiting for C"
+        }
+      }
+    ],
+    "created": 1796470271,
+    "model": "C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\models\\Qwen3.6-35B-A3B-UD-IQ3_S.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 1024,
+      "prompt_tokens": 94,
+      "total_tokens": 1118,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-z5MkL5jiZTGwo9XOOnvLhniJf93pJrtF",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 94,
+      "prompt_ms": 1268.025,
+      "prompt_per_token_ms": 13.489627659574468,
+      "prompt_per_second": 74.13103053961869,
+      "predicted_n": 1024,
+      "predicted_ms": 41263.62,
+      "predicted_per_token_ms": 40.33589442815249,
+      "predicted_per_second": 24.791814193713492
+    }
+  }
+}

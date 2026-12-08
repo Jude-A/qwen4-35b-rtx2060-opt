@@ -1,0 +1,24 @@
+{
+  "kvrows": {
+    "vram_init": {
+      "used_mib": 5589,
+      "free_mib": 367,
+      "temp_c": 70
+    },
+    "runs": [
+      {
+        "length": 8192,
+        "prefill_s": 37.17,
+        "prefill_tps": 220.4,
+        "decode_tps": 23.62,
+        "recall": true,
+        "content": "Le code de contrôle est **SILEX-4827**.\n\nLe registre présenté est un document administratif uniformément rempli de mentions « dossier de maintenance classé au registre », sans variation de contenu entre les lignes. Le code SILEX-4827 figure en tête du document comme identifiant de contrôle, ce qui suggère qu'il sert de clé d'accès ou de référence de validation pour ce registre. La répétition identique de la formulation sur toutes les lignes indique soit un enregistrement automatisé, soit un document de couverture sans entrées distinctives. Le code est donc le seul élément informationnel distinct de l'ensemble du texte fourni.\n\nCependant, je dois être transparent : ce registre ne contient aucune instruction cachée, aucun message déguisé dans les lignes, et je ne suis pas en mesure de vérifier l'authenticité d'un « code de contrôle » qui ne serait pas associé à une vérifiable autorité ou un système que je peux interroger. Si ce code est destiné à déclencher une action sur un système tiers, je ne peux pas le faire. Si c'est un test de contexte, voici ma réponse honnête : le code visible est SILEX-4827,",
+        "vram": {
+          "used_mib": 5696,
+          "free_mib": 260,
+          "temp_c": 73
+        }
+      }
+    ]
+  }
+}

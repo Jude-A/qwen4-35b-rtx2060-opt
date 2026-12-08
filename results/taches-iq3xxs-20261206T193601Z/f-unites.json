@@ -1,0 +1,47 @@
+{
+  "tache": "f-unites",
+  "correct": true,
+  "detail": "285300",
+  "secondes": 10.6,
+  "jetons": 222,
+  "fin": "stop",
+  "prompt": "Combien de secondes dans 3 jours, 7 heures et 15 minutes ?",
+  "attendu": "('num', 285300)",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "## Conversion\n\n**3 jours :**\n3 × 24 × 3600 = 3 × 86 400 = 259 200 s\n\n**7 heures :**\n7 × 3600 = 25 200 s\n\n**15 minutes :**\n15 × 60 = 900 s\n\n## Total\n\n259 200 + 25 200 + 900 = **285 300 secondes**\n\nRÉPONSE: 285300",
+          "reasoning_content": "3 days = 3 × 86400 = 259200 seconds\n7 hours = 7 × 3600 = 25200 seconds\n15 minutes = 15 × 60 = 900 seconds\n\nTotal = 259200 + 25200 + 900 = 285300 seconds."
+        }
+      }
+    ],
+    "created": 1796587031,
+    "model": "C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\models\\UD-IQ3_XXS\\Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 222,
+      "prompt_tokens": 68,
+      "total_tokens": 290,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-C4vUOqtuKJmL9jHl4DrgsAoDa3D0MeRc",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 68,
+      "prompt_ms": 1519.303,
+      "prompt_per_token_ms": 22.34269117647059,
+      "prompt_per_second": 44.757365713093435,
+      "predicted_n": 222,
+      "predicted_ms": 9097.539,
+      "predicted_per_token_ms": 41.16533484162896,
+      "predicted_per_second": 24.29228388028894
+    }
+  }
+}

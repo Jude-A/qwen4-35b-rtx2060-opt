@@ -1,0 +1,22 @@
+{
+  "variante": [
+    "P=%PROD",
+    "L=%PROD BIN:downloads/phase3b",
+    "LP=%PROD BIN:downloads/phase3b ENV:GGML_SCHED_PRELAUNCH=1"
+  ],
+  "ordre": [
+    "P",
+    "L",
+    "LP",
+    "LP",
+    "L",
+    "P"
+  ],
+  "modele": "gsq3xxs",
+  "jetons": 512,
+  "long": [
+    8192
+  ],
+  "nom": "prelaunch-8k",
+  "binaire": null
+}

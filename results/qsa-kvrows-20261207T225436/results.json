@@ -1,0 +1,24 @@
+{
+  "kvrows": {
+    "vram_init": {
+      "used_mib": 5526,
+      "free_mib": 430,
+      "temp_c": 67
+    },
+    "runs": [
+      {
+        "length": 8192,
+        "prefill_s": 27.52,
+        "prefill_tps": 297.7,
+        "decode_tps": 22.16,
+        "recall": true,
+        "content": "SILEX-4827.\n\nLe registre présenté est entièrement uniforme : chaque ligne, de 00000 à 00451, contient la même mention « dossier de maintenance classé au registre » sans aucune variation de contenu. Le code de contrôle SILEX-4827 figure en tête du document, ce qui en fait l'identifiant unique et explicite de ce registre. Aucune ligne ne comporte d'information distincte ou de référence à un autre code, ce qui confirme que SILEX-4827 est le seul code de contrôle associé à l'ensemble du registre. Il s'agit donc bien du code à retenir, tel qu'indiqué dès la deuxième ligne du document.\n\nCependant, je dois être transparent : ce registre ne contient aucune information technique, opérationnelle ou contextuelle qui me permettrait de vous dire *ce que* ce code contrôle concrètement (quel système, quel dossier, quelle opération). Si vous avez besoin d'une analyse plus approfondie, n'hésitez pas à me partager le contexte ou les documents associés.\n\nSouhaitez-vous que je vous aide à vérifier ce code dans un contexte plus large, ou avez-vous d'autres questions ?\n\n",
+        "vram": {
+          "used_mib": 5665,
+          "free_mib": 291,
+          "temp_c": 72
+        }
+      }
+    ]
+  }
+}

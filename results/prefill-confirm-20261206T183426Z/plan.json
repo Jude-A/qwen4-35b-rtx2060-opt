@@ -1,0 +1,21 @@
+{
+  "variante": [
+    "A=",
+    "C=-ub 1024 --moe-cache-mib 896",
+    "H=-ub 1024 -ctk q4_0 -ctv q4_0"
+  ],
+  "ordre": [
+    "A",
+    "C",
+    "H",
+    "H",
+    "C",
+    "A"
+  ],
+  "modele": "iq2xxs",
+  "jetons": 512,
+  "long": [
+    8192
+  ],
+  "nom": "prefill-confirm"
+}

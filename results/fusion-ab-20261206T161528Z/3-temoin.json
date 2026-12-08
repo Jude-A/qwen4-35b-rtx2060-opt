@@ -1,0 +1,56 @@
+{
+  "label": "3-temoin",
+  "rate": 26.881710550446602,
+  "vram": {
+    "free_mib": 271,
+    "temperature_c": 74
+  },
+  "samples": {
+    "analyse": {
+      "usage": {
+        "completion_tokens": 512,
+        "prompt_tokens": 176,
+        "total_tokens": 688,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 176,
+        "prompt_ms": 1935.663,
+        "prompt_per_token_ms": 10.998085227272727,
+        "prompt_per_second": 90.92491823215094,
+        "predicted_n": 512,
+        "predicted_ms": 19103.128,
+        "predicted_per_token_ms": 37.38381213307241,
+        "predicted_per_second": 26.749545938235872
+      },
+      "content": "",
+      "reasoning_content": "The user asks in French for a planning exercise: an association publishes a monthly newsletter with three volunteers. First writes in 4 hours, second verifies in 2 hours, third does layout in 3 hours. Verification happens after writing, and a first layout can start as soon as there's a title and a plan. The plan is finished after 1 hour of writing. A numerical error found at verification requires 1 hour of rework, but can be avoided by centralizing the numbers before writing. Deadline is Friday noon, nobody is available after 19h. Propose two coherent schedules and compare their risks. Develop assumptions, dependencies, and what to do in case of delay.\n\nLet me build a careful model.\n\nTasks:\n- R (rédaction): 4h total. Plan (titre + plan) done after 1h of writing. So writing has a milestone at 1h.\n- V (vérification): 2h, requires full text (after R complete).\n- M (mise en page): 3h. \"Une première mise en page peut commencer dès qu'il y a un titre et un plan\" — so layout can start at t=1h (after writing hour 1), presumably in parallel with writing, but there may be a constraint: layout needs the final text eventually. Let's assume layout can be done in two phases: a first pass (structure, template, images, title, plan) starting at t=1h, and a final pass integrating the verified text. But the problem says mise en page takes 3 hours total. Let's model it as: M can start at t=1h (as soon as title+plan exist), takes 3h total, but the final integration of the text requires the verified text. Hmm, we need to be careful and state assumptions.\n\nSimplest coherent model: M is a 3h task that can start at t=1h (after the plan), but the last part requires the verified text. Alternatively, treat M as fully parallelizable from t=1h, and the verification result only affects content corrections.\n\nLet me define two schedules:\n\nOption A — \"Chaîne classique\" (sequential-ish, no centralization):\n- t=0 (e.g., Thursday 14:00): R starts.\n- t=1h: plan + title ready → M can start.\n- R finishes at t=4h.\n- V starts"
+    },
+    "code": {
+      "usage": {
+        "completion_tokens": 512,
+        "prompt_tokens": 111,
+        "total_tokens": 623,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 111,
+        "prompt_ms": 1539.643,
+        "prompt_per_token_ms": 13.870657657657658,
+        "prompt_per_second": 72.09463492510926,
+        "predicted_n": 512,
+        "predicted_ms": 18989.686,
+        "predicted_per_token_ms": 37.16181213307241,
+        "predicted_per_second": 26.90934436725283
+      },
+      "content": "```python\n#!/usr/bin/env python3\n\"\"\"\nvalidate_appointments.py\n========================\n\nLit une liste de rendez-vous JSON, détecte les chevauchements,\nvalide la cohérence des créneaux et retourne un code de sortie.\n\nCodes de sortie :\n    0 – Tous les rendez-vous sont valides (pas de chevauchement).\n    1 – Erreur de validation (fin < début, JSON malformé, etc.).\n    2 – Chevauchements détectés entre des rendez-vous.\n\nUsage :\n    python validate_appointments.py rendezvous.json\n    python validate_appointments.py          # lit stdin\n\"\"\"\n\nfrom __future__ import annotations\n\nimport json\nimport sys\nfrom datetime import datetime, timezone\nfrom typing import Any, Dict, List, Optional, Tuple\n\n# ──────────────────────────────────────────────\n# Types\n# ──────────────────────────────────────────────\n\nAppointment = Dict[str, Any]\nValidationResult = Tuple[List[str], List[str]]  # (erreurs, chevauchements)\n\n\n# ──────────────────────────────────────────────\n# Parsing des dates\n# ──────────────────────────────────────────────\n\ndef parse_datetime(raw: str) -> Tuple[datetime, bool]:\n    \"\"\"\n    Analyse une chaîne ISO-8601 et retourne le datetime ainsi qu'un\n    booléen indiquant si le fuseau horaire est présent.\n\n    Gère :\n        - Formats avec fuseau horaire : 2024-06-15T10:00:00+02:00\n        - Formats sans fuseau horaire : 2024-06-15T10:00:00\n        - Séparateur d'espace à la place de 'T'\n        - Z (UTC) en suffixe\n\n    Raises:\n        ValueError: si la chaîne ne peut pas être analysée.\n    \"\"\"\n    raw = raw.strip()\n    if not raw:\n        raise ValueError(\"Chaîne de date vide.\")\n\n    # Normaliser le séparateur d'espace\n    normalized = raw.replace(\" \", \"T\", 1) if \" \" in raw and \"T\" not in raw else raw\n\n    # Détecter la présence d'un fuseau horaire AVANT le parsing\n    has_tz =",
+      "reasoning_content": null
+    }
+  }
+}

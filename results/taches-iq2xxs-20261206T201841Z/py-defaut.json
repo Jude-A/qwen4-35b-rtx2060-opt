@@ -1,0 +1,47 @@
+{
+  "tache": "py-defaut",
+  "correct": true,
+  "detail": "10",
+  "secondes": 14.3,
+  "jetons": 353,
+  "fin": "stop",
+  "prompt": "Qu'affiche ce programme Python ?\n```python\ndef f(n, acc=[]):\n    acc.append(n)\n    return sum(acc)\nprint(f(1)+f(2)+f(3))\n```",
+  "attendu": "('txt', '10')",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "## Analyse\n\nLe piège classique : l'argument par défaut `acc=[]` est évalué **une seule fois**, à la définition de la fonction. Tous les appels partagent donc **la même liste**.\n\nSuivons l'exécution :\n\n| Appel | État de `acc` avant | Après `append` | `sum(acc)` |\n|-------|--------------------|----------------|------------|\n| `f(1)` | `[]` | `[1]` | `1` |\n| `f(2)` | `[1]` | `[1, 2]` | `3` |\n| `f(3)` | `[1, 2]` | `[1, 2, 3]` | `6` |\n\nLa liste n'est jamais réinitialisée : elle s'accumule au fil des appels.\n\n**Total :** `1 + 3 + 6 = 10`\n\n## Correction possible\n\n```python\ndef f(n, acc=None):\n    if acc is None:\n        acc = []\n    acc.append(n)\n    return sum(acc)\n```\n\nAvec cette version, chaque appel est indépendant : `1 + 2 + 3 = 6`.\n\nRÉPONSE: 10",
+          "reasoning_content": "The classic mutable default argument. acc is shared list.\n\nf(1): acc = [1], sum = 1\nf(2): acc = [1,2], sum = 3\nf(3): acc = [1,2,3], sum = 6\n\nTotal = 1 + 3 + 6 = 10.\n\nLet me explain in French."
+        }
+      }
+    ],
+    "created": 1796588749,
+    "model": "C:\\Users\\andre\\Documents\\Codex\\2026-12-04\\https-github-com-nbald-llama-cpp\\models\\UD-IQ2_XXS\\Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 353,
+      "prompt_tokens": 96,
+      "total_tokens": 449,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-jq3BVsTtVT0iIoGDO9KHUhKjBnJesyur",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 96,
+      "prompt_ms": 1446.297,
+      "prompt_per_token_ms": 15.06559375,
+      "prompt_per_second": 66.37640816512791,
+      "predicted_n": 353,
+      "predicted_ms": 12873.786,
+      "predicted_per_token_ms": 36.57325568181818,
+      "predicted_per_second": 27.342383973137352
+    }
+  }
+}

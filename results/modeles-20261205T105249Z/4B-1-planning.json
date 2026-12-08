@@ -1,0 +1,44 @@
+{
+  "case": "planning",
+  "prompt": "Projet à t=0. A dure 7 minutes. B dure 6 et peut commencer 3 minutes après le début de A. C dure 4 et attend A et B. D dure 2 et attend A. E dure 3 et attend C et D. Ressources indépendantes. À quelle minute finit E au plus tôt ?",
+  "expected": 16,
+  "correct": true,
+  "seconds": 9.718999999997322,
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"résultat\": 16\n}",
+          "reasoning_content": "Thinking Process:\n\n1.  **Analyze the Request:**\n    *   Input: A project scheduling problem with tasks A, B, C, D, E and their durations and dependencies.\n    *   Constraints: Independent resources.\n    *   Goal: Find the earliest finish time of task E.\n    *   Output Format: JSON with key \"résultat\".\n    *   Language: French.\n\n2.  **Break Down the Tasks:**\n    *   **Task A:**\n        *   Duration: 7 minutes.\n        *   Start: t=0.\n        *   Finish: 0 + 7 = 7.\n    *   **Task B:**\n        *   Duration: 6 minutes.\n        *   Start Constraint: Can start 3 minutes after the start of A.\n        *   Start of A = 0. So Earliest Start of B = 0 + 3 = 3.\n        *   Finish: 3 + 6 = 9.\n    *   **Task C:**\n        *   Duration: 4 minutes.\n        *   Dependencies: Waits for A and B (A and B must finish before C starts).\n        *   Finish of A = 7.\n        *   Finish of B = 9.\n        *   Earliest Start of C = max(Finish A, Finish B) = max(7, 9) = 9.\n        *   Finish: 9 + 4 = 13.\n    *   **Task D:**\n        *   Duration: 2 minutes.\n        *   Dependencies: Waits for A.\n        *   Finish of A = 7.\n        *   Earliest Start of D = 7.\n        *   Finish: 7 + 2 = 9.\n    *   **Task E:**\n        *   Duration: 3 minutes.\n        *   Dependencies: Waits for C and D.\n        *   Finish of C = 13.\n        *   Finish of D = 9.\n        *   Earliest Start of E = max(Finish C, Finish D) = max(13, 9) = 13.\n        *   Finish: 13 + 3 = 16.\n\n3.  **Verify Dependencies and Constraints:**\n    *   A"
+        }
+      }
+    ],
+    "created": 1796468094,
+    "model": "models/Qwen3.5-4B-Q4_K_M.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 527,
+      "prompt_tokens": 94,
+      "total_tokens": 621,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-ua7oI7WXjA3T7uHdwT4u0V5oCo8McI4F",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 94,
+      "prompt_ms": 141.73,
+      "prompt_per_token_ms": 1.5077659574468083,
+      "prompt_per_second": 663.2329076412898,
+      "predicted_n": 527,
+      "predicted_ms": 9565.916,
+      "predicted_per_token_ms": 18.18615209125475,
+      "predicted_per_second": 54.986893048193195
+    }
+  }
+}

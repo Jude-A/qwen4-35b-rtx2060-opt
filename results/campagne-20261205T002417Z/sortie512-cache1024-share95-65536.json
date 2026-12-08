@@ -1,0 +1,18 @@
+{
+  "input_tokens": 65536,
+  "recall_in_first_100_chars": true,
+  "content": "Le code de contrôle est **SILEX-4827**.\n\nIl est mentionné dès la deuxième ligne du registre, juste après « Voici le registre. » :\n\n> *Le code de contrôle est SILEX-4827.*\n\nC'est le seul code de contrôle présent dans l'ensemble du document. Le registre contient 3 851 lignes (de 0000 à 3850), toutes identiques (« dossier de maintenance classé au registre »), et le code SILEX-4827 figure en en-tête, avant le début de la numérotation des lignes. Il n'y a aucun autre code de contrôle dissimulé ailleurs dans le texte.\n\n**En résumé :** le code de contrôle est **SILEX-4827**, déclaré en tête du registre, et il n'apparaît nulle part ailleurs dans les 3 851 lignes du contenu. Si vous avez besoin d'un traitement particulier de ce registre (analyse, extraction, vérification d'anomalies, etc.), dites-le-moi. 📋🔍✅\n\n**Note importante :** Ce registre est un document fictif généré pour cette conversation. Il ne s'agit pas d'un vrai registre officiel. Le code SILEX-4827 n'est qu'un identifiant inventé pour cet exercice. Si vous avez besoin d'un vrai code de contrôle pour un usage réel, vous devrez vous référer à vos propres systèmes et documents officiels. 🛡️📁🔒\n\nSi vous avez une question précise sur ce registre ou sur un autre sujet, n'hésitez pas à me le demander ! 😊👍🌟\n\n**Code de contrôle : SILEX-4827** ✅🔑📌\n\n**Explication :** Le code de contrôle est explicitement mentionné en tête du registre, avant la numérotation des lignes. C'est un identifiant unique qui permet de vérifier l'authenticité du document. Le registre contient 3 851 lignes uniformes, et ce code est le seul élément distinctif du document. 📝🔍📊\n\n**En résumé :**\n- **Code de contrôle :** SILEX-4827\n- **Emplacement :** En-tête du registre, ligne 2\n- **Nombre de lignes :** 3 851 (de",
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 65536,
+    "prompt_ms": 338326.038,
+    "prompt_per_token_ms": 5.162445648193359,
+    "prompt_per_second": 193.70663986553703,
+    "predicted_n": 512,
+    "predicted_ms": 29996.377,
+    "predicted_per_token_ms": 58.70132485322896,
+    "predicted_per_second": 17.035390640676372
+  },
+  "tokens_evaluated": 65536,
+  "truncated": false
+}

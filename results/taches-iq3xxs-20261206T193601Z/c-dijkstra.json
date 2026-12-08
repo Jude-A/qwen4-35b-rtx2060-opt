@@ -1,0 +1,47 @@
+{
+  "tache": "c-dijkstra",
+  "correct": true,
+  "detail": "[]",
+  "secondes": 40.8,
+  "jetons": 903,
+  "fin": "stop",
+  "prompt": "Écris `plus_court(graphe, depart, arrivee)` : graphe est un dict {noeud: [(voisin, poids), ...]} (poids positifs, graphe orienté). Renvoie la distance minimale, ou None si inatteignable.",
+  "attendu": "('code', 'plus_court', [(\"{'a':[('b',1),('c',4)],'b':[('c',2),('d',5)],'c':[('d',1)],'d':[]}, 'a', 'd'\", 4), (\"{'a':[('b',1)],'b':[]}, 'b', 'a'\", None), (\"{'a':[]}, 'a', 'a'\", 0)])",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\nimport heapq\n\n\ndef plus_court(graphe, depart, arrivee):\n    \"\"\"Distance minimale d'un graphe orienté à poids positifs (Dijkstra).\n\n    graphe : dict {noeud: [(voisin, poids), ...]}\n    Renvoie la distance minimale entre depart et arrivee, ou None si\n    arrivee est inatteignable depuis depart.\n    \"\"\"\n    if depart == arrivee:\n        return 0\n    if depart not in graphe:\n        return None\n\n    dist = {depart: 0}          # meilleure distance connue par noeud\n    termine = set()             # noeuds définitivement traités\n    a_traiter = [(0, depart)]   # file de priorité (distance, noeud)\n\n    while a_traiter:\n        d, noeud = heapq.heappop(a_traiter)\n        if noeud in termine:\n            continue\n        termine.add(noeud)\n\n        if noeud == arrivee:\n            return d\n\n        for voisin, poids in graphe.get(noeud, ()):\n            if poids < 0:\n                raise ValueError(\"poids négatif : Dijkstra ne s'applique pas\")\n            nouvelle = d + poids\n            if voisin not in dist or nouvelle < dist[voisin]:\n                dist[voisin] = nouvelle\n                heapq.heappush(a_traiter, (nouvelle, voisin))\n\n    return None\n```",
+          "reasoning_content": "The user wants a function `plus_court(graphe, depart, arrivee)` that computes shortest distance in a directed graph with positive weights, returning the minimum distance or None if unreachable. Standard library only — use heapq.\n\nLet me write it cleanly with docstring, handling edge cases (depart == arrivee → 0, missing nodes → None).\n\nShould I handle negative weights? They said positive weights, so Dijkstra is fine.\n\nWrite:\n\n```python\nimport heapq\n\n\ndef plus_court(graphe, depart, arrivee):\n    \"\"\"...\"\"\"\n    if depart == arrivee:\n        return 0\n    if depart not in graphe or arrivee not in graphe:\n        return None\n    dist = {depart: 0}\n    visite = set()\n    file = [(0, depart)]\n    while file:\n        d, noeud = heapq.heappop(file)\n        if noeud in visite:\n            continue\n        visite.add(noeud)\n        if noeud == arrivee:\n            return d\n        for voisin, poids in graphe.get(noeud, ()):\n            if poids < 0:\n                raise ValueError(...)\n            nouveau = d + poids\n            if voisin not in dist or nouveau < dist[voisin]:\n                dist[voisin] = nouveau\n                heapq.heappush(file, (nouveau, voisin))\n    return None\n```\n\nNote: `arrivee not in graphe` check — arrivee could be a node with no outgoing edges but still reachable; it's in the dict as a key presumably. But if arrivee is a node that only appears as a neighbor and not as a key, then it's unreachable anyway... Actually it could be reachable but not a key. Then returning None would be wrong. Better: don't check `arrivee not in graphe`; just check `depart not in graphe` → None (well, if depart == arrivee return 0 first). Actually if depart not in graphe and depart != arrivee, then depart has no outgoing edges, so unreachable → None. That's handled naturally by the algorithm anyway. So just drop the checks and let the algorithm handle it. But keep the depart==arrivee shortcut.\n\nAlso handle poids < 0: raise ValueError. Maybe just mention. I'll include a check raising ValueError for negative weights since Dijkstra requires non-negative.\n\nAlso handle None poids? Not needed.\n\nLet me write final answer with a brief note. The user asked \"Donne uniquement la fonction Python complète\" — so just the code block. I'll give the code block with import heapq inside? Better to put import at top of the block. That's fine.\n\nI'll keep it concise."
+        }
+      }
+    ],
+    "created": 1796586730,
+    "model": "C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\models\\UD-IQ3_XXS\\Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 903,
+      "prompt_tokens": 106,
+      "total_tokens": 1009,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-K0ZnYB2SWtom9VxXe07VK5X2NZBtUadT",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 106,
+      "prompt_ms": 1831.917,
+      "prompt_per_token_ms": 17.282235849056605,
+      "prompt_per_second": 57.8628835258366,
+      "predicted_n": 903,
+      "predicted_ms": 38817.879,
+      "predicted_per_token_ms": 43.035342572062085,
+      "predicted_per_second": 23.23671522599161
+    }
+  }
+}

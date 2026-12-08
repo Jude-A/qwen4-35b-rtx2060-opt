@@ -1,0 +1,24 @@
+{
+  "modele": "gsq3xxs",
+  "fenetres": 25,
+  "horloge_s": 43.605856,
+  "jetons_estimes": 922,
+  "jetons_s": 21.153239900940804,
+  "ms_par_jeton": 47.274082111436954,
+  "part_graphe_cpu_pct": 37.358468550646045,
+  "graphes_cpu_par_jeton": 38.006076444884954,
+  "ops_ms_par_jeton": {
+    "MUL_MAT_ID": 16.161,
+    "GET_ROWS": 0.241,
+    "GLU": 0.228
+  },
+  "mmid_ms_par_jeton": {
+    "iq3_s": 7.393,
+    "iq1_m": 3.818,
+    "iq2_s": 2.026,
+    "iq2_xxs": 1.22,
+    "iq2_xs": 1.056,
+    "iq3_xxs": 0.648
+  },
+  "part_mul_mat_id_pct": 34.186059780594604
+}

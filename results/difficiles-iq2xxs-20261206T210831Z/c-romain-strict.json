@@ -1,0 +1,47 @@
+{
+  "tache": "c-romain-strict",
+  "correct": true,
+  "detail": "[]",
+  "secondes": 82.0,
+  "jetons": 2187,
+  "fin": "stop",
+  "prompt": "Écris `lire_romain(s)` qui renvoie la valeur entière d'un nombre romain s'il est écrit sous la forme canonique standard (de 1 à 3999, notation soustractive usuelle : IV, IX, XL, XC, CD, CM, pas plus de trois symboles identiques consécutifs), et None pour toute chaîne qui n'est pas exactement une écriture canonique (par exemple 'IIII', 'VX', 'IC', 'MMMM', '' ou des minuscules).",
+  "attendu": "('code', 'lire_romain', [(\"'MCMXCIV'\", 1994), (\"'IIII'\", None), (\"'IV'\", 4), (\"'VX'\", None), (\"'IC'\", None), (\"'MMMCMXCIX'\", 3999), (\"'MMMM'\", None), (\"''\", None), (\"'XLIX'\", 49), (\"'IL'\", None), (\"'DCD'\", None), (\"'xiv'\", None), (\"'CMXC'\", 990), (\"'LL'\", None), (\"'XCIX'\", 99), (\"'IXI'\", None)])",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\nimport re\n\n# Valeurs des symboles et des paires soustractives\n_VALEURS = {\n    'M': 1000, 'CM': 900, 'D': 500, 'CD': 400,\n    'C': 100, 'XC': 90, 'L': 50, 'XL': 40,\n    'X': 10, 'IX': 9, 'V': 5, 'IV': 4, 'I': 1,\n}\n\n# Écriture canonique de 1 à 3999 :\n#   M jusqu'à 3 fois, puis CM/CD/D?C{0,3}, puis XC/XL/L?X{0,3}, puis IX/IV/V?I{0,3}\n_CANONIQUE = re.compile(r'^M{0,3}(?:CM|CD|D?C{0,3})(?:XC|XL|L?X{0,3})(?:IX|IV|V?I{0,3})$')\n\n_SOUSTRACTIFS = ('CM', 'CD', 'XC', 'XL', 'IX', 'IV')\n\n\ndef lire_romain(s):\n    \"\"\"Renvoie la valeur entière du nombre romain canonique `s`, ou None si\n    `s` n'est pas une écriture romaine canonique (1..3999, notation soustractive\n    usuelle, pas plus de trois symboles identiques consécutifs).\"\"\"\n    if not isinstance(s, str) or not s:\n        return None\n    if not _CANONIQUE.fullmatch(s):\n        return None\n\n    total = 0\n    i = 0\n    n = len(s)\n    while i < n:\n        for motif in _SOUSTRACTIFS:\n            if s.startswith(motif, i):\n                total += _VALEURS[motif]\n                i += 2\n                break\n        else:\n            total += _VALEURS[s[i]]\n            i += 1\n    return total\n```",
+          "reasoning_content": "The user wants a function `lire_romain(s)` that returns the integer value of a Roman numeral if it's in canonical standard form (1 to 3999, subtractive notation as usual: IV, IX, XL, XC, CD, CM, no more than three identical consecutive symbols), and None for any string that isn't exactly a canonical writing.\n\nLet me write a robust implementation.\n\nApproach: validate with a regex, then compute value.\n\nCanonical Roman numerals 1..3999:\n- M: 1000, repeated up to 3 times (MMM = 3000)\n- CM: 900, D: 500, CD: 400, C: 100 repeated up to 3 (CCC = 300)\n- XC: 90, L: 50, XL: 40, X: 10 repeated up to 3 (XXX = 30)\n- IX: 9, V: 5, IV: 4, I: 1 repeated up to 3 (III = 3)\n\nRegex:\n```\n^M{0,3}(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})$\n```\nThis is the classic regex. But careful: it allows empty string (all groups optional with 0 repetitions). So we need to check non-empty. Also need to ensure it doesn't allow e.g. \"DCCCC\" — D?C{0,3} allows DCCC which is 800, fine. But \"IC\" — the regex: M{0,3} empty, then (CM|CD|D?C{0,3}) — D?C{0,3} could match empty, then (XC|XL|L?X{0,3}) empty, then (IX|IV|V?I{0,3}) — \"IC\" doesn't match IX or IV or V?I{0,3} (V optional, then I{0,3} = \"I\", but then \"C\" remains) → fails. Good.\n\n\"IIII\": V?I{0,3} matches at most 3 I's, so \"IIII\" fails. Good.\n\n\"VX\": fails. \"MMMM\": M{0,3} fails. \"\" fails (non-empty check). Lowercase fails.\n\nAlso need to handle non-string input? The spec says \"chaîne\" — probably just strings. But maybe handle None gracefully? Let's be safe: if not isinstance(s, str): return None. Hmm, but the requirement says return None for any string that isn't canonical. Adding a type check is harmless and defensive. Actually, careful: if s is not a str, returning None is reasonable. I'll include it but keep it simple.\n\nThen compute value: use a dict mapping and sum with subtractive logic.\n\nLet me write:\n\n```python\nimport re\n\n_VALEURS = {\n    'M': 1000, 'CM': 900, 'D': 500, 'CD': 400,\n    'C': 100, 'XC': 90, 'L': 50, 'XL': 40,\n    'X': 10, 'IX': 9, 'V': 5, 'IV': 4, 'I': 1,\n}\n\n_CANONIQUE = re.compile(r'^M{0,3}(?:CM|CD|D?C{0,3})(?:XC|XL|L?X{0,3})(?:IX|IV|V?I{0,3})$')\n\ndef lire_romain(s):\n    if not isinstance(s, str) or not s:\n        return None\n    if not _CANONIQUE.fullmatch(s):\n        return None\n    total = 0\n    i = 0\n    while i < len(s):\n        for motif in ('CM', 'CD', 'XC', 'XL', 'IX', 'IV'):\n            if s.startswith(motif, i):\n                total += _VALEURS[motif]\n                i += 2\n                break\n        else:\n            total += _VALEURS[s[i]]\n            i += 1\n    return total\n```\n\nWait — the for/else with break: if a two-char motif matches, break; else fall to single char. That works.\n\nAlternatively simpler: since regex validated, we can just iterate and check two-char combos.\n\nLet me double check the regex handles all canonical forms 1-3999. The classic regex is known to be correct for 1..3999. Let me verify a few:\n- 1999: MCMXCIX → M{0,3}=\"M\", (CM|CD|D?C{0,3})=\"CM\", (XC|XL|L?X{0,3})=\"XC\", (IX|IV|V?I{0,3})=\"IX\". ✓\n- 3888: MMMDCCCLXXXVIII → M{0,3}=\"MMM\", D?C{0,3}=\"DCCC\", L?X{0,3}=\"LXXX\", V?I{0,3}=\"VIII\". ✓\n- 2999: MMDCCCXCIX? Actually 2999 = MM + CM + XC + IX = \"MMCMXCIX\". ✓\n- 4000: \"MMMM\" → M{0,3} can't match 4 M's, and no other group starts with M. Fails. ✓\n- 1000: \"M\" ✓\n- 900: \"CM\" ✓\n- 800: \"DCCC\" ✓\n- 700: \"DCC\" ✓\n- 600: \"DC\" ✓\n- 500: \"D\" ✓\n- 400: \"CD\" ✓\n- 300: \"CCC\" ✓\n- 200: \"CC\" ✓\n- 100: \"C\" ✓\n- 90: \"XC\" ✓\n- 80: \"LXXX\" ✓\n- 70: \"LXX\" ✓\n- 60: \"LX\" ✓\n- 50: \"L\" ✓\n- 40: \"XL\" ✓\n- 30: \"XXX\" ✓\n- 20: \"XX\" ✓\n- 10: \"X\" ✓\n- 9: \"IX\" ✓\n- 8: \"VIII\" ✓\n- 7: \"VII\" ✓\n- 6: \"VI\" ✓\n- 5: \"V\" ✓\n- 4: \"IV\" ✓\n- 3: \"III\" ✓\n- 2: \"II\" ✓\n- 1: \"I\" ✓\n\nGood.\n\nEdge: whitespace like \" M \" → fails. Good.\n\nAlso should I handle the case where the string contains other characters — regex handles.\n\nI'll also add a docstring and maybe a small note. The user asked for only the complete Python function in a python block. I'll give the code with imports and docstring. Maybe add a brief comment. Keep it minimal — \"Donne uniquement la fonction Python complète\" — so just the code block, no prose. I'll include a short docstring inside.\n\nLet me write final code.\n\nOne consideration: should the function also reject things like \"MCMXC\" (1990) — that's valid. Fine.\n\nAlso, what about strings with combining characters or unicode digits — regex rejects.\n\nFinal answer."
+        }
+      }
+    ],
+    "created": 1796593004,
+    "model": "C:\\Users\\andre\\Documents\\Codex\\2026-12-04\\https-github-com-nbald-llama-cpp\\models\\UD-IQ2_XXS\\Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 2187,
+      "prompt_tokens": 156,
+      "total_tokens": 2343,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-Sv2gMUfdfj7yE5NnvMWN0FSUWCSwyNER",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 156,
+      "prompt_ms": 1676.894,
+      "prompt_per_token_ms": 10.749320512820512,
+      "prompt_per_second": 93.02913600978953,
+      "predicted_n": 2187,
+      "predicted_ms": 80223.897,
+      "predicted_per_token_ms": 36.69894647758463,
+      "predicted_per_second": 27.248738614630003
+    }
+  }
+}

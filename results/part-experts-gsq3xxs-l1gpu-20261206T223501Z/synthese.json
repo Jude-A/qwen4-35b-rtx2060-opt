@@ -1,0 +1,25 @@
+{
+  "modele": "gsq3xxs",
+  "extra": "-ot blk\\.1\\.ffn_(gate|up|down)_exps=CUDA0",
+  "fenetres": 25,
+  "horloge_s": 44.246598,
+  "jetons_estimes": 918,
+  "jetons_s": 20.750619060135293,
+  "ms_par_jeton": 48.19133333333334,
+  "part_graphe_cpu_pct": 37.435393338036974,
+  "graphes_cpu_par_jeton": 38.18245128510596,
+  "ops_ms_par_jeton": {
+    "MUL_MAT_ID": 16.622,
+    "GET_ROWS": 0.225,
+    "GLU": 0.201
+  },
+  "mmid_ms_par_jeton": {
+    "iq3_s": 7.591,
+    "iq1_m": 3.926,
+    "iq2_s": 2.076,
+    "iq2_xxs": 1.239,
+    "iq2_xs": 1.106,
+    "iq3_xxs": 0.684
+  },
+  "part_mul_mat_id_pct": 34.49234221351888
+}

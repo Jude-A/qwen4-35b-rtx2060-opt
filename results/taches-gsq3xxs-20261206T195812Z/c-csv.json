@@ -1,0 +1,47 @@
+{
+  "tache": "c-csv",
+  "correct": true,
+  "detail": "[]",
+  "secondes": 66.8,
+  "jetons": 1464,
+  "fin": "stop",
+  "prompt": "Écris `somme_colonne(texte, nom)` : texte est un CSV avec en-tête, séparateur ';', décimales avec virgule, champs éventuellement entre guillemets doubles. Renvoie la somme (float) de la colonne nom, en ignorant les cellules vides.",
+  "attendu": "('code', 'somme_colonne', [(\"'a;b\\\\n1,5;x\\\\n2;y\\\\n;z', 'a'\", 3.5), ('\\'n;\"v\"\\\\n\"p;q\";\"10,25\"\\\\nr;0,75\\', \\'v\\'', 11.0)])",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\nimport csv\nimport io\n\n\ndef _vers_float(cellule):\n    \"\"\"Convertit une cellule CSV (décimales à virgule) en float.\n\n    Renvoie None si la cellule est vide.\n    \"\"\"\n    s = cellule.replace('\\u00a0', ' ').replace(' ', '').strip()\n    if not s:\n        return None\n    if ',' in s and '.' in s:\n        # « 1.234,56 » (séparateur de milliers + décimale) ou « 1,234.56 »\n        if s.rfind(',') > s.rfind('.'):\n            s = s.replace('.', '').replace(',', '.')\n        else:\n            s = s.replace(',', '')\n    elif ',' in s:\n        s = s.replace(',', '.')\n    try:\n        return float(s)\n    except ValueError:\n        raise ValueError(\"Valeur numérique invalide : {!r}\".format(cellule))\n\n\ndef somme_colonne(texte, nom):\n    \"\"\"Somme (float) de la colonne `nom` d'un CSV (texte, en-tête inclus).\n\n    - séparateur : ';'\n    - guillemets doubles pour les champs entre guillemets\n    - décimales avec virgule\n    - les cellules vides sont ignorées\n    \"\"\"\n    if isinstance(texte, (bytes, bytearray)):\n        texte = texte.decode('utf-8-sig')\n    texte = texte.lstrip('\\ufeff')\n\n    lecteur = csv.reader(io.StringIO(texte), delimiter=';', quotechar='\"')\n    try:\n        entetes = next(lecteur)\n    except StopIteration:\n        raise ValueError(\"CSV vide : aucun en-tête trouvé\")\n\n    entetes = [h.strip() for h in entetes]\n\n    if nom in entetes:\n        index = entetes.index(nom)\n    else:\n        cibles = [h for h in entetes if h.lower() == str(nom).strip().lower()]\n        if not cibles:\n            raise KeyError(\"Colonne {!r} absente (colonnes : {})\".format(nom, entetes))\n        index = entetes.index(cibles[0])\n\n    total = 0.0\n    for ligne in lecteur:\n        if not ligne:                      # ligne entièrement vide\n            continue\n        if index >= len(ligne):            # ligne plus courte que l'en-tête\n            continue\n        valeur = _vers_float(ligne[index])\n        if valeur is not None:\n            total += valeur\n    return total\n```",
+          "reasoning_content": "The user wants a Python function `somme_colonne(texte, nom)` where `texte` is a CSV string with header, separator ';', decimal comma, fields possibly quoted with double quotes. Return the sum (float) of the column named `nom`, ignoring empty cells.\n\nUse csv module with StringIO, delimiter=';', then parse numbers replacing ',' with '.'. Handle quoted fields — csv module handles that. Also handle possible whitespace, and maybe thousand separators? Keep it reasonable: strip, remove spaces (possibly non-breaking spaces), replace ',' with '.'.\n\nShould we handle the case where the header has quotes? csv handles it.\n\nAlso should handle possible BOM? Use utf-8-sig? texte is a str presumably. Could accept bytes too. Let's keep it simple but robust: if bytes, decode.\n\nEmpty cells ignored: if cell.strip() == '' skip. Also maybe skip values that fail to parse? Better to raise? The spec says ignore empty cells. I'll ignore empty and raise ValueError otherwise... Hmm, maybe safer to ignore non-numeric too? I'd raise a clear error. Actually let's ignore empty only, and raise ValueError for non-numeric — but that could be brittle. I'll do: skip empty; try float; on failure raise ValueError with message. Hmm, I think raising is more informative. But maybe the test expects ignoring garbage. I'll go with raising ValueError — no, let me think about typical usage: \"en ignorant les cellules vides\" — only empty cells mentioned. I'll raise for invalid.\n\nActually, to be safe and pragmatic, I could ignore cells that can't be parsed too... but silently ignoring data errors is bad. I'll raise ValueError.\n\nAlso handle column name not found -> KeyError with list of columns.\n\nLet me write:\n\n```python\nimport csv\nimport io\n\n\ndef _nombre(cellule):\n    s = cellule.strip().replace('\\u00a0', '').replace(' ', '')\n    if not s:\n        return None\n    s = s.replace(',', '.')\n    return float(s)\n\n\ndef somme_colonne(texte, nom):\n    if isinstance(texte, (bytes, bytearray)):\n        texte = texte.decode('utf-8-sig')\n    texte = texte.lstrip('\\ufeff')\n    lecteur = csv.reader(io.StringIO(texte), delimiter=';', quotechar='\"')\n    try:\n        entetes = next(lecteur)\n    except StopIteration:\n        raise ValueError(\"CSV vide : aucun en-tête\")\n    entetes = [h.strip().strip('\"') for h in entetes]  # hmm, csv already strips quotes\n    ...\n```\n\nCareful: csv.reader already removes surrounding quotes. But if the header is `\"nom\";valeur`, reader gives 'nom'. Fine. Don't strip quotes again — but stripping is harmless. Actually if a header legitimately contains quotes... unlikely. I'll just strip whitespace.\n\nFind index: exact match first, then case-insensitive match.\n\nThen sum:\n\n```python\n    total = 0.0\n    for ligne in lecteur:\n        if not ligne:\n            continue\n        if idx >= len(ligne):\n            continue\n        v = _nombre(ligne[idx])\n        if v is not None:\n            total += v\n    return total\n```\n\nAlso handle rows shorter than header (ragged). Fine.\n\nNote: csv.reader with StringIO handles newlines. Also should handle '\\r\\n'.\n\nAlso, what about numbers like \"1.234,56\" (French thousands separator)? Could handle: if both '.' and ',' present, remove '.' as thousands and replace ',' with decimal. Let's add that logic:\n\n```python\nif ',' in s and '.' in s:\n    if s.rfind(',') > s.rfind('.'):\n        s = s.replace('.', '').replace(',', '.')\n    else:\n        s = s.replace(',', '')\nelif ',' in s:\n    s = s.replace(',', '.')\n```\n\nThat's a nice touch. Keep it.\n\nAlso handle percent? No.\n\nWrite final code with docstring. Only standard library.\n\nAlso maybe support negative in parentheses? No.\n\nLet me finalize."
+        }
+      }
+    ],
+    "created": 1796588182,
+    "model": "C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\models\\GSQ-RCO\\Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 1464,
+      "prompt_tokens": 110,
+      "total_tokens": 1574,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-53PgJsBtmP8Fq3xXwerXGnbMWZEvwy8C",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 110,
+      "prompt_ms": 1809.006,
+      "prompt_per_token_ms": 16.44550909090909,
+      "prompt_per_second": 60.80687405127456,
+      "predicted_n": 1464,
+      "predicted_ms": 64879.764,
+      "predicted_per_token_ms": 44.34707040328093,
+      "predicted_per_second": 22.54940384801646
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "dense": {
+    "vram_init": {
+      "used_mib": 5667,
+      "free_mib": 289,
+      "temp_c": 54
+    },
+    "runs": [
+      {
+        "length": 8192,
+        "prefill_s": 25.09,
+        "prefill_tps": 326.5,
+        "decode_tps": 22.43,
+        "recall": true,
+        "content": "Le code de contrôle est **SILEX-4827**.\n\nLe registre que vous avez présenté est entièrement uniforme : chaque ligne, de 00000 à 00451, contient la même mention « dossier de maintenance classé au registre », sans aucune variation ni information distincte. Le code de contrôle SILEX-4827 est annoncé en tête du document, ce qui en fait le seul élément identifiant unique de ce registre. Aucune ligne ne comporte de donnée différente qui permettrait de dériver ou de confirmer un autre code. En résumé, le code de contrôle figure explicit",
+        "vram": {
+          "used_mib": 5797,
+          "free_mib": 159,
+          "temp_c": 61
+        }
+      },
+      {
+        "length": 65536,
+        "prefill_s": 194.82,
+        "prefill_tps": 336.4,
+        "decode_tps": 17.1,
+        "recall": true,
+        "content": "Le code de contrôle est **SILEX-4827**.\n\nLe registre que vous avez soumis est entièrement composé de lignes identiques : « dossier de maintenance classé au registre », sans aucune distinction de contenu entre les entrées. Le registre est répété plusieurs fois en boucle, avec une numérotation qui repart de 00000 à 00499 de façon cyclique, ce qui suggère un document généré automatiquement ou un enregistrement corrompu. Le code SILEX-4827 figure en tête du document comme identifiant de contrôle, mais aucune",
+        "vram": {
+          "used_mib": 5807,
+          "free_mib": 149,
+          "temp_c": 73
+        }
+      }
+    ]
+  },
+  "kvrows": {
+    "vram_init": {
+      "used_mib": 5491,
+      "free_mib": 465,
+      "temp_c": 70
+    },
+    "runs": [
+      {
+        "length": 8192,
+        "prefill_s": 27.0,
+        "prefill_tps": 303.4,
+        "decode_tps": 23.08,
+        "recall": true,
+        "content": "Le code de contrôle est **SILEX-4827**.\n\nLe registre présenté est un document de maintenance entièrement homogène, chaque ligne ne contenant que la mention générique « dossier de maintenance classé au registre » sans aucune information distincte. Le code de contrôle figure en tête du document, ce qui suggère qu'il sert de clé d'identification ou de mot de passe pour authentifier l'accès à ce registre. La répétition identique sur plus de 450 lignes indique soit un enregistrement automatisé, soit un document de couverture destiné à masquer des données plus sensibles. Le code SILE",
+        "vram": {
+          "used_mib": 5624,
+          "free_mib": 332,
+          "temp_c": 73
+        }
+      },
+      {
+        "length": 65536,
+        "prefill_s": 202.63,
+        "prefill_tps": 323.4,
+        "decode_tps": 25.11,
+        "recall": true,
+        "content": "Le code de contrôle est **SILEX-4827**.\n\nLe registre que vous avez soumis est entièrement uniforme : chaque ligne porte la mention identique « dossier de maintenance classé au registre », sans aucune variation de contenu. Le bloc de lignes 00000 à 00499 est répété plusieurs fois de manière identique, ce qui suggère un document généré automatiquement ou un enregistrement de maintenance standardisé. Le code SILEX-4827 figure en tête du document comme identifiant unique de ce registre, mais il n'apparaît nulle part ailleurs dans",
+        "vram": {
+          "used_mib": 5624,
+          "free_mib": 332,
+          "temp_c": 73
+        }
+      }
+    ]
+  }
+}

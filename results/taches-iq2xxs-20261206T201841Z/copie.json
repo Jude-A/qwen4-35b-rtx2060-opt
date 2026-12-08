@@ -1,0 +1,47 @@
+{
+  "tache": "copie",
+  "correct": true,
+  "detail": "245",
+  "secondes": 18.4,
+  "jetons": 407,
+  "fin": "stop",
+  "prompt": "On transfère 18 Go décimaux (18 000 Mo). Source 80 Mo/s, destination 150 Mo/s. Après chaque tranche complète de 3 Go, sauf la dernière, pause de 4 secondes. Durée totale en secondes ?",
+  "attendu": "('num', 245.0)",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "## Analyse\n\n**Débit effectif**\nLe flux est limité par le maillon le plus lent : la source à 80 Mo/s (la destination à 150 Mo/s n'est pas le goulot d'étranglement).\n\n**Nombre de tranches**\n18 000 Mo ÷ 3 000 Mo = 6 tranches complètes.\n\n**Temps de transfert**\n18 000 ÷ 80 = 225 s\n(équivalent : 6 × 3 000/80 = 6 × 37,5 = 225 s)\n\n**Pauses**\nUne pause de 4 s après chaque tranche complète **sauf la dernière** → 6 − 1 = 5 pauses.\n5 × 4 = 20 s\n\n**Durée totale**\n225 + 20 = 245 s\n\nRÉPONSE: 245",
+          "reasoning_content": "We need to transfer 18 GB decimal = 18000 MB. Source 80 MB/s, destination 150 MB/s. Transfer rate limited by source: 80 MB/s.\n\nTotal time for data: 18000/80 = 225 s.\n\nPauses: after each complete chunk of 3 GB, except the last. 18000/3000 = 6 chunks. Pauses after chunks 1-5 = 5 pauses × 4 s = 20 s.\n\nTotal = 225 + 20 = 245 s.\n\nWait — but should we consider that transfer time per chunk is 3000/80 = 37.5 s, 6 chunks = 225 s. Yes.\n\nAnswer: 245 s."
+        }
+      }
+    ],
+    "created": 1796588348,
+    "model": "C:\\Users\\andre\\Documents\\Codex\\2026-12-04\\https-github-com-nbald-llama-cpp\\models\\UD-IQ2_XXS\\Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 407,
+      "prompt_tokens": 109,
+      "total_tokens": 516,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-71QAvHXDQyZmoS8RZ7ki90tRofMDpw27",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 109,
+      "prompt_ms": 3303.569,
+      "prompt_per_token_ms": 30.30797247706422,
+      "prompt_per_second": 32.994618850098185,
+      "predicted_n": 407,
+      "predicted_ms": 15120.945,
+      "predicted_per_token_ms": 37.24370689655172,
+      "predicted_per_second": 26.8501737159946
+    }
+  }
+}

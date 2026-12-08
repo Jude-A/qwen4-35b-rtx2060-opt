@@ -1,0 +1,47 @@
+{
+  "tache": "remise",
+  "correct": true,
+  "detail": "64.80",
+  "secondes": 13.1,
+  "jetons": 273,
+  "fin": "stop",
+  "prompt": "Un article coûte 80 €. On applique une remise de 25 %, puis une hausse de 20 % sur le nouveau prix, puis une remise de 10 %. Prix final en euros ?",
+  "attendu": "('num', 64.8)",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "**Étape 1 — Remise de 25 %**\n80 × (1 − 0,25) = 80 × 0,75 = **60 €**\n\n**Étape 2 — Hausse de 20 %**\n60 × (1 + 0,20) = 60 × 1,20 = **72 €**\n\n**Étape 3 — Remise de 10 %**\n72 × (1 − 0,10) = 72 × 0,90 = **64,80 €**\n\n*Vérification par coefficient global :* 0,75 × 1,20 × 0,90 = 0,81, donc 80 × 0,81 = 64,80 €. Le prix final représente 81 % du prix initial (soit une baisse totale de 19 %).\n\nRÉPONSE: 64.80",
+          "reasoning_content": "80 × 0.75 = 60; 60 × 1.20 = 72; 72 × 0.90 = 64.80.\n\nFinal: 64.80 €."
+        }
+      }
+    ],
+    "created": 1796587303,
+    "model": "C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\models\\GSQ-RCO\\Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 273,
+      "prompt_tokens": 93,
+      "total_tokens": 366,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-Bw4mq1NDE8Pnx5zUgR48wEXdkBGF7nFB",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 93,
+      "prompt_ms": 1707.576,
+      "prompt_per_token_ms": 18.361032258064515,
+      "prompt_per_second": 54.46316884285092,
+      "predicted_n": 273,
+      "predicted_ms": 11423.904,
+      "predicted_per_token_ms": 41.999647058823534,
+      "predicted_per_second": 23.80972389123718
+    }
+  }
+}

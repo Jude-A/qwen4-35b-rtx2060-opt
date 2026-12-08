@@ -1,0 +1,25 @@
+{
+  "variante": [
+    "A=",
+    "B=-ub 512",
+    "C=-ub 1024",
+    "D=-ub 2048 --moe-cache-mib 768",
+    "E=-lm none",
+    "F=-lm none -ub 1024"
+  ],
+  "ordre": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "A"
+  ],
+  "modele": "iq2xxs",
+  "jetons": 256,
+  "long": [
+    8192
+  ],
+  "nom": "prefill-tri"
+}

@@ -1,0 +1,47 @@
+{
+  "tache": "melange",
+  "correct": true,
+  "detail": "25",
+  "secondes": 12.6,
+  "jetons": 267,
+  "fin": "stop",
+  "prompt": "On mélange 3 L de sirop à 40 % de sucre avec 5 L à 16 %. Quel pourcentage de sucre ?",
+  "attendu": "('num', 25.0)",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "## Résolution\n\n**Calcul de la quantité de sucre dans chaque mélange :**\n\n- Sirop 1 : 3 L × 40 % = 3 × 0,40 = **1,2 L de sucre**\n- Sirop 2 : 5 L × 16 % = 5 × 0,16 = **0,8 L de sucre**\n\n**Totaux :**\n\n- Sucre total : 1,2 + 0,8 = **2 L de sucre**\n- Volume total : 3 + 5 = **8 L de mélange**\n\n**Pourcentage de sucre :**\n\n$$\\frac{2}{8} = 0,25 = 25\\,\\%$$\n\n*Vérification :* le résultat (25 %) est bien compris entre 16 % et 40 %, plus proche de 16 % puisque le sirop le moins concentré est le plus abondant. ✓\n\nRÉPONSE: 25",
+          "reasoning_content": "Sugar: 3*0.40 = 1.2 L; 5*0.16 = 0.8 L; total sugar = 2.0 L; total volume = 8 L; percentage = 25%."
+        }
+      }
+    ],
+    "created": 1796586079,
+    "model": "C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\models\\UD-IQ3_XXS\\Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 267,
+      "prompt_tokens": 80,
+      "total_tokens": 347,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-BxCGBU3ZERZMhOkGhCNxqL4nzFJNP3Ej",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 80,
+      "prompt_ms": 1583.145,
+      "prompt_per_token_ms": 19.7893125,
+      "prompt_per_second": 50.53232647672829,
+      "predicted_n": 267,
+      "predicted_ms": 10967.212,
+      "predicted_per_token_ms": 41.23012030075188,
+      "predicted_per_second": 24.254113078146023
+    }
+  }
+}

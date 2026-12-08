@@ -1,0 +1,47 @@
+{
+  "tache": "horloge",
+  "correct": true,
+  "detail": "156",
+  "secondes": 13.1,
+  "jetons": 331,
+  "fin": "stop",
+  "prompt": "Quel est le plus petit angle, en degrés, entre les aiguilles d'une horloge à 14 h 48 ?",
+  "attendu": "('num', 156.0)",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "## Calcul\n\n**Position de l'aiguille des heures** à 14 h 48 :\n- L'aiguille des heures avance de 30° par heure et de 0,5° par minute.\n- Position = 2 × 30° + 48 × 0,5° = 60° + 24° = **84°**\n\n**Position de l'aiguille des minutes** à 48 min :\n- L'aiguille des minutes avance de 6° par minute.\n- Position = 48 × 6° = **288°**\n\n**Écart entre les deux aiguilles :**\n- 288° − 84° = 204°\n\nComme 204° > 180°, l'angle plus petit est :\n- 360° − 204° = **156°**\n\nRÉPONSE: 156",
+          "reasoning_content": "At 14:48, hour hand: 14 hours = 2 PM. Hour hand position = 2*30 + 48*0.5 = 60 + 24 = 84 degrees.\nMinute hand: 48 * 6 = 288 degrees.\nDifference: 288 - 84 = 204 degrees. Smaller angle: 360 - 204 = 156 degrees.\n\nSo 156 degrees."
+        }
+      }
+    ],
+    "created": 1796588688,
+    "model": "C:\\Users\\andre\\Documents\\Codex\\2026-12-04\\https-github-com-nbald-llama-cpp\\models\\UD-IQ2_XXS\\Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 331,
+      "prompt_tokens": 78,
+      "total_tokens": 409,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-cL9nEVo0Z6YvoBXClRln2fxuB2oQeZbi",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 78,
+      "prompt_ms": 1270.279,
+      "prompt_per_token_ms": 16.285628205128205,
+      "prompt_per_second": 61.40383333110285,
+      "predicted_n": 331,
+      "predicted_ms": 11814.748,
+      "predicted_per_token_ms": 35.80226666666667,
+      "predicted_per_second": 27.931192438467583
+    }
+  }
+}

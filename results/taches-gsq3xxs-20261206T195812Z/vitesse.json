@@ -1,0 +1,47 @@
+{
+  "tache": "vitesse",
+  "correct": true,
+  "detail": "264",
+  "secondes": 17.3,
+  "jetons": 375,
+  "fin": "stop",
+  "prompt": "Un train part à 8 h 10 à 96 km/h. Un second part du même point à 8 h 55 dans la même direction à 132 km/h. À quelle distance du départ (en km) le second rattrape-t-il le premier ?",
+  "attendu": "('num', 264.0)",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "## Mise en place\n\n**Avance du premier train**\n\nLe premier part à 8 h 10, le second à 8 h 55 : écart de 45 min = 0,75 h.\n\nDistance parcourue d'avance : 96 × 0,75 = **72 km**\n\n**Vitesse de rattrapage**\n\n132 − 96 = 36 km/h\n\n**Temps de rattrapage (après le départ du second)**\n\nt = 72 / 36 = 2 h\n\n**Distance au départ**\n\nLe second : 132 × 2 = 264 km\n\nVérification avec le premier : il a roulé 2 + 0,75 = 2,75 h → 96 × 2,75 = 264 km ✓\n\n(Le rattrapage a lieu à 10 h 55.)\n\nRÉPONSE: 264",
+          "reasoning_content": "First train: departs 8:10 at 96 km/h. Second departs 8:55 at 132 km/h. Head start: 45 minutes = 0.75 h → 96 × 0.75 = 72 km.\n\nRelative speed: 132 - 96 = 36 km/h. Time to catch: 72/36 = 2 h. Distance from start: 132 × 2 = 264 km.\n\nCheck: first train travels 2h + 0.75h = 2.75 h × 96 = 264 km. Yes."
+        }
+      }
+    ],
+    "created": 1796587290,
+    "model": "C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\models\\GSQ-RCO\\Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 375,
+      "prompt_tokens": 111,
+      "total_tokens": 486,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-8zutDLd2RDhesd02IXtsf905MDE0EWTZ",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 111,
+      "prompt_ms": 1784.5,
+      "prompt_per_token_ms": 16.076576576576578,
+      "prompt_per_second": 62.202297562342395,
+      "predicted_n": 375,
+      "predicted_ms": 15494.679,
+      "predicted_per_token_ms": 41.429622994652405,
+      "predicted_per_second": 24.13731836587257
+    }
+  }
+}

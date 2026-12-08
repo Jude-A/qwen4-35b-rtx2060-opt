@@ -1,0 +1,44 @@
+{
+  "case": "stock",
+  "prompt": "Stock initial 18. Chaque matin on livre 7 pièces, chaque soir on en reçoit 4. Le matin du 4e jour la livraison est doublée si le stock disponible le permet, sinon elle est annulée. Combien reste-t-il après la réception du soir du 4e jour ?",
+  "expected": 13,
+  "correct": false,
+  "seconds": 9.577999999994063,
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"résultat\": 15\n}",
+          "reasoning_content": "Thinking Process:\n\n1.  **Analyze the Request:**\n    *   Initial stock: 18 pieces.\n    *   Daily delivery (morning): 7 pieces.\n    *   Daily receipt (evening): 4 pieces.\n    *   Condition for morning delivery on the 4th day: Doubled (14 pieces) if stock allows, otherwise cancelled (0 pieces).\n    *   \"Stock allows\" condition: Usually means stock + delivery <= some limit? Or does it mean stock doesn't go negative? Or does it mean there's a capacity limit?\n    *   Let's re-read carefully: \"Le matin du 4e jour la livraison est doublée si le stock disponible le permet, sinon elle est annulée.\" (On the morning of the 4th day, the delivery is doubled if the available stock allows it, otherwise it is cancelled.)\n    *   This phrasing is slightly ambiguous. \"Si le stock disponible le permet\" (if the available stock allows it).\n    *   Interpretation A: There is a maximum stock capacity. If current stock + 14 <= Capacity, then deliver 14.\n    *   Interpretation B: There is a minimum stock requirement? Unlikely.\n    *   Interpretation C: It refers to the stock *after* the delivery? No, that doesn't make sense for \"allows\".\n    *   Interpretation D: It refers to the stock *before* the delivery? If stock is sufficient to support the doubled delivery?\n    *   Interpretation E (Most likely in logic puzzles): There is a constraint on the stock level itself. Often, \"stock allows\" implies a capacity limit. However, no capacity limit is given.\n    *   Interpretation F (Alternative): Maybe it means if the stock *after* the delivery doesn't exceed a certain threshold?\n    *   Interpretation G (Literal): \"Si le stock disponible le permet\" might mean if the stock is high enough to *receive* the goods? No.\n    *   Interpretation H (Common puzzle logic): Often implies a maximum stock limit is implied or the stock must not go negative. But doubling delivery usually implies a constraint.\n    *   Wait, let's look at the stock evolution first.\n    *   Day 1:\n        *   Start: 18\n        *   Morning: -7 (Delivery out? \"livre"
+        }
+      }
+    ],
+    "created": 1796468136,
+    "model": "models/Qwen3.5-4B-Q4_K_M.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 527,
+      "prompt_tokens": 86,
+      "total_tokens": 613,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-fRL1dhieKnC6PkdkX9eXycEBZh7q8QtC",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 86,
+      "prompt_ms": 129.075,
+      "prompt_per_token_ms": 1.5008720930232557,
+      "prompt_per_second": 666.2792949835367,
+      "predicted_n": 527,
+      "predicted_ms": 9445.563,
+      "predicted_per_token_ms": 17.95734410646388,
+      "predicted_per_second": 55.687522278979024
+    }
+  }
+}

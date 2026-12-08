@@ -1,0 +1,14 @@
+{
+  "P": {
+    "surcharges": "%PROD",
+    "court_mediane": 21.480510632013683,
+    "prefill8192_s_mediane": 19.852835,
+    "decode8192_mediane": 20.700290419808372
+  },
+  "M1": {
+    "surcharges": "%PROD --spec-type draft-mtp --spec-draft-n-max 1 -ot 'blk\\.40\\.ffn_(gate|up|down)_exps=CPU'",
+    "court_mediane": 4.830539303484915,
+    "prefill8192_s_mediane": 166.265549,
+    "decode8192_mediane": 0.9369618863780682
+  }
+}

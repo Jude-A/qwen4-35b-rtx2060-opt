@@ -1,0 +1,47 @@
+{
+  "tache": "c-matrice",
+  "correct": true,
+  "detail": "[]",
+  "secondes": 56.1,
+  "jetons": 1257,
+  "fin": "stop",
+  "prompt": "Écris `spirale(m)` qui renvoie la liste des éléments d'une matrice (liste de listes, rectangulaire, éventuellement vide) parcourue en spirale dans le sens horaire depuis le coin haut gauche.",
+  "attendu": "('code', 'spirale', [('[[1,2,3],[4,5,6],[7,8,9]]', [1, 2, 3, 6, 9, 8, 7, 4, 5]), ('[]', []), ('[[1,2,3,4]]', [1, 2, 3, 4]), ('[[1],[2],[3]]', [1, 2, 3]), ('[[1,2],[3,4],[5,6]]', [1, 2, 4, 6, 5, 3])])",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\ndef spirale(m):\n    \"\"\"Renvoie les éléments de la matrice m (liste de listes) parcourue\n    en spirale, dans le sens horaire, à partir du coin haut gauche.\"\"\"\n    if not m or not m[0]:\n        return []\n\n    haut, bas = 0, len(m) - 1\n    gauche, droite = 0, len(m[0]) - 1\n    resultat = []\n\n    while haut <= bas and gauche <= droite:\n        for colonne in range(gauche, droite + 1):\n            resultat.append(m[haut][colonne])\n        haut += 1\n\n        for ligne in range(haut, bas + 1):\n            resultat.append(m[ligne][droite])\n        droite -= 1\n\n        if haut <= bas:\n            for colonne in range(droite, gauche - 1, -1):\n                resultat.append(m[bas][colonne])\n            bas -= 1\n\n        if gauche <= droite:\n            for ligne in range(bas, haut - 1, -1):\n                resultat.append(m[ligne][gauche])\n            gauche += 1\n\n    return resultat\n```",
+          "reasoning_content": "The user wants a function `spirale(m)` that returns the list of elements of a matrix (list of lists, rectangular, possibly empty) traversed in spiral order clockwise from the top-left corner.\n\nOnly standard library. Give only the complete Python function in a ```python block.\n\nLet me write it carefully handling empty matrix (empty list, or list of empty lists).\n\n```python\ndef spirale(m):\n    \"\"\"Renvoie les éléments de la matrice m parcourue en spirale horaire.\"\"\"\n    if not m or not m[0]:\n        return []\n    haut, bas = 0, len(m) - 1\n    gauche, droite = 0, len(m[0]) - 1\n    resultat = []\n    while haut <= bas and gauche <= droite:\n        for colonne in range(gauche, droite + 1):\n            resultat.append(m[haut][colonne])\n        haut += 1\n        for ligne in range(haut, bas + 1):\n            resultat.append(m[ligne][droite])\n        droite -= 1\n        if haut <= bas:\n            for colonne in range(droite, gauche - 1, -1):\n                resultat.append(m[bas][colonne])\n            bas -= 1\n        if gauche <= droite:\n            for ligne in range(bas, haut - 1, -1):\n                resultat.append(m[ligne][gauche])\n            gauche += 1\n    return resultat\n```\n\nThat's correct. Should I add a docstring? Fine. Only the function in a block.\n\nMaybe handle non-rectangular? Not needed. Keep it simple.\n\nLet me verify with a 3x3:\nm = [[1,2,3],[4,5,6],[7,8,9]]\nhaut=0,bas=2,g=0,d=2\ntop row: 1,2,3; haut=1\nright col rows 1..2: m[1][2]=6, m[2][2]=9; droite=1\nhaut<=bas (1<=2): bottom row cols 1..0: m[2][1]=8, m[2][0]=7; bas=1\ngauche<=droite (0<=1): left col rows 1..1: m[1][0]=4; gauche=1\nNext iteration: haut=1<=bas=1, gauche=1<=droite=1: top row cols 1..1: m[1][1]=5; haut=2. right col rows 2..1: none; droite=0. haut<=bas? 2<=1 no. gauche<=droite? 1<=0 no. Loop ends.\nResult: 1,2,3,6,9,8,7,4,5 ✓\n\nSingle row: [[1,2,3]]: haut=0,bas=0,g=0,d=2. top: 1,2,3; haut=1. right col range(1,1): none; droite=1. haut<=bas? 1<=0 no. gauche<=droite 0<=1 yes: left col range(bas=0, haut-1=0, -1): empty; gauche=1. Loop: haut=1<=bas=0 false. Result 1,2,3 ✓\n\nSingle column [[1],[2],[3]]: haut=0,bas=2,g=0,d=0. top: m[0][0]=1; haut=1. right col rows 1..2: m[1][0]=2, m[2][0]=3; droite=-1. haut<=bas: 1<=2 yes: bottom row range(-1, -1, -1): empty; bas=1. gauche<=droite: 0<=-1 no. Loop: haut=1<=bas=1, gauche=0<=droite=-1 false. Result 1,2,3 ✓\n\n2x2: [[1,2],[3,4]]: top 1,2; haut=1; right col rows 1..1: 4; droite=0; haut<=bas 1<=1: bottom row range(0,-1,-1): m[1][0]=3; bas=0; gauche<=droite 0<=0: left col range(bas=0, haut-1=0,-1): empty; gauche=1. Loop: haut=1<=bas=0 false. Result 1,2,4,3 ✓\n\nGood."
+        }
+      }
+    ],
+    "created": 1796586913,
+    "model": "C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\models\\UD-IQ3_XXS\\Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 1257,
+      "prompt_tokens": 93,
+      "total_tokens": 1350,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-iQhqGUwX9Woy0ZtK2OwsUI6WvlM6pS3K",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 93,
+      "prompt_ms": 1815.999,
+      "prompt_per_token_ms": 19.526870967741935,
+      "prompt_per_second": 51.211481944648646,
+      "predicted_n": 1257,
+      "predicted_ms": 54120.824,
+      "predicted_per_token_ms": 43.08982802547771,
+      "predicted_per_second": 23.20733328080888
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "case": "ordre",
+  "prompt": "Quatre colis J,K,L,M forment une file. K précède J. L est immédiatement après M. Il y a exactement un colis entre K et J. Donne toutes les files possibles sous forme de liste de chaînes sans espaces, en ordre alphabétique.",
+  "expected": [],
+  "correct": false,
+  "seconds": 10.156000000002678,
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```json\n{\n  \"résultat\": [\n    \"KMLJ\",\n    \"KJML\"\n  ]\n}\n```",
+          "reasoning_content": "Thinking Process:\n\n1.  **Analyze the Request:**\n    *   Items: Four packages J, K, L, M.\n    *   Constraint 1: K precedes J (K ... J).\n    *   Constraint 2: L is immediately after M (M L).\n    *   Constraint 3: There is exactly one package between K and J (K ... X ... J).\n    *   Output format: JSON with key \"résultat\".\n    *   Output content: List of possible files (permutations) as spaceless strings, sorted alphabetically.\n    *   Language: French.\n\n2.  **Determine the Permutations:**\n    *   Total items: 4 (J, K, L, M).\n    *   Positions: 1, 2, 3, 4.\n\n    *   Constraint 2: \"L est immédiatement après M\" means the sequence \"ML\" must appear together. Let's treat \"ML\" as a single block.\n    *   Items to arrange: K, J, (ML).\n    *   Constraint 3: \"Il y a exactement un colis entre K et J\". This means the distance between K and J is 2 positions.\n        *   Pattern: K _ J or J _ K.\n        *   Since K precedes J (Constraint 1), it must be K _ J.\n        *   So, K is at position $i$, J is at position $i+2$.\n        *   Possible positions for K: 1 or 2.\n            *   If K is at 1, J is at 3.\n            *   If K is at 2, J is at 4.\n\n    *   Let's check the \"ML\" block placement.\n    *   Case 1: K at 1, J at 3.\n        *   Positions: [1:K, 2:?, 3:J, 4:?]\n        *   Remaining items: M, L.\n        *   We need \"ML\" block.\n        *   Can \"ML\" fit in positions 2 and 4? No, they must be adjacent.\n        *   Can \"ML\" fit in positions 2 and 3? No, 3 is J.\n        *   Can \"ML\" fit in positions 3 and "
+        }
+      }
+    ],
+    "created": 1796468126,
+    "model": "models/Qwen3.5-4B-Q4_K_M.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 547,
+      "prompt_tokens": 77,
+      "total_tokens": 624,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-VEV7JOmLfYrXfxSBFmO2VyA4WYsfKDB5",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 77,
+      "prompt_ms": 128.225,
+      "prompt_per_token_ms": 1.6652597402597402,
+      "prompt_per_second": 600.5069214271788,
+      "predicted_n": 547,
+      "predicted_ms": 10014.278,
+      "predicted_per_token_ms": 18.3411684981685,
+      "predicted_per_second": 54.52215326956171
+    }
+  }
+}

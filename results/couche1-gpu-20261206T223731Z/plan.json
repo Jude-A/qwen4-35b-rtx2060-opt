@@ -1,0 +1,18 @@
+{
+  "variante": [
+    "T=-ub 1024 -ctk q4_0 -ctv q4_0 -ncmoe 37",
+    "C1=-ub 1024 -ctk q4_0 -ctv q4_0 -ncmoe - -ot 'blk\\.(0|[2-9]|[12][0-9]|3[0-6])\\.ffn_(gate|up|down)_exps=CPU'"
+  ],
+  "ordre": [
+    "T",
+    "C1",
+    "C1",
+    "T"
+  ],
+  "modele": "gsq3xxs",
+  "jetons": 512,
+  "long": [
+    8192
+  ],
+  "nom": "couche1-gpu"
+}

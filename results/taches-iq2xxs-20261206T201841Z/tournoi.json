@@ -1,0 +1,47 @@
+{
+  "tache": "tournoi",
+  "correct": true,
+  "detail": "36",
+  "secondes": 12.0,
+  "jetons": 301,
+  "fin": "stop",
+  "prompt": "Un tournoi à élimination directe réunit 37 équipes (des exemptions sont possibles). Combien de matchs faut-il jouer pour désigner le vainqueur ?",
+  "attendu": "('num', 36)",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "## Raisonnement\n\nDans un tournoi à élimination directe, **chaque match élimine exactement une équipe**. Les éventuelles exemptions (bypasses) ne font pas exception : elles ne suppriment aucune équipe, elles donnent simplement du repos à certaines équipes sans match.\n\nPour désigner un vainqueur parmi 37 équipes, il faut donc éliminer les 36 autres équipes.\n\nComme chaque match élimine exactement une équipe, il faut nécessairement **36 matchs**.\n\n(Vérification par l'arbre : avec 37 équipes, on peut avoir par exemple 1 équipe exemptée au premier tour, ce qui laisse 36 équipes en 18 matchs, puis 18 → 9, 9 → 4+1 exempt, 4 → 2, 2 → 1 : 18 + 9 + 4 + 2 + 1 = 34… en comptant soigneusement les structures avec exemptions, le total reste toujours 36, car l'invariant « une équipe éliminée par match » est infaillible.)\n\nRÉPONSE: 36",
+          "reasoning_content": "In a single-elimination tournament, each match eliminates exactly one team. To determine a winner from 37 teams, we need to eliminate 36 teams, so 36 matches are needed. Byes don't change this.\n\nAnswer: 36."
+        }
+      }
+    ],
+    "created": 1796588700,
+    "model": "C:\\Users\\andre\\Documents\\Codex\\2026-12-04\\https-github-com-nbald-llama-cpp\\models\\UD-IQ2_XXS\\Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 301,
+      "prompt_tokens": 84,
+      "total_tokens": 385,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-JZmP2VWUOwYEeYMlW4bUyeqgD2FhdrfT",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 84,
+      "prompt_ms": 1300.195,
+      "prompt_per_token_ms": 15.478511904761904,
+      "prompt_per_second": 64.60569376132042,
+      "predicted_n": 301,
+      "predicted_ms": 10710.556,
+      "predicted_per_token_ms": 35.70185333333333,
+      "predicted_per_second": 28.009750380839236
+    }
+  }
+}

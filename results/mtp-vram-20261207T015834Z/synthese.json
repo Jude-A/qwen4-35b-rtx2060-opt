@@ -1,0 +1,14 @@
+{
+  "P": {
+    "surcharges": "%PROD",
+    "court_mediane": 24.127431100810036,
+    "prefill8192_s_mediane": 19.462434000000002,
+    "decode8192_mediane": 23.32402289460527
+  },
+  "M2": {
+    "surcharges": "-ub 1024 -ctk q4_0 -ctv q4_0 -ncmoe - -ot 'blk\\.(0|[2-9]|[12][0-9]|3[0-6]|40)\\.ffn_(gate|up|down)_exps=CPU' --spec-type draft-mtp --spec-draft-n-max 1 --spec-draft-n-ubatch 256 -ctkd q4_0 -ctvd q4_0",
+    "court_mediane": 25.29978953490512,
+    "prefill8192_s_mediane": 43.382932000000004,
+    "decode8192_mediane": 23.215909594794695
+  }
+}

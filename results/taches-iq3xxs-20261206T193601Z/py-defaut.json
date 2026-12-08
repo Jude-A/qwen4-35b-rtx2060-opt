@@ -1,0 +1,47 @@
+{
+  "tache": "py-defaut",
+  "correct": false,
+  "detail": "13",
+  "secondes": 17.5,
+  "jetons": 356,
+  "fin": "stop",
+  "prompt": "Qu'affiche ce programme Python ?\n```python\ndef f(n, acc=[]):\n    acc.append(n)\n    return sum(acc)\nprint(f(1)+f(2)+f(3))\n```",
+  "attendu": "('txt', '10')",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "## Analyse\n\nLe piège classique : l'argument par défaut `acc=[]` est évalué **une seule fois**, à la définition de la fonction. Tous les appels partagent donc **la même liste**.\n\nSuivons les appels :\n\n| Appel | État de `acc` avant | Après `append` | `sum(acc)` |\n|-------|--------------------|----------------|------------|\n| `f(1)` | `[]` | `[1]` | `1` |\n| `f(2)` | `[1]` | `[1, 2]` | `3` |\n| `f(3)` | `[1, 2]` | `[1, 2, 3, 3]` | `9` |\n\nAu troisième appel, `3` est ajouté à une liste qui contient déjà un `3` (issu de l'appel précédent), d'où `[1, 2, 3, 3]` et non `[1, 2, 3]`.\n\nTotal : `1 + 3 + 9 = 13`\n\n*(Pour éviter ce défaut, on utilise `acc=None` puis `if acc is None: acc = []`.)*\n\nRÉPONSE: 13",
+          "reasoning_content": "Classic mutable default argument.\n\nf(1): acc=[], append 1 → [1], sum=1\nf(2): acc=[1], append 2 → [1,2], sum=3\nf(3): acc=[1,2,3], append 3 → [1,2,3,3], sum=9\n\nTotal = 1+3+9 = 13."
+        }
+      }
+    ],
+    "created": 1796586368,
+    "model": "C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\models\\UD-IQ3_XXS\\Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 356,
+      "prompt_tokens": 96,
+      "total_tokens": 452,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-QpOfwHSV6OgF7TxY71JrxtL9y3ZP37vk",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 96,
+      "prompt_ms": 1821.966,
+      "prompt_per_token_ms": 18.9788125,
+      "prompt_per_second": 52.690335604506345,
+      "predicted_n": 356,
+      "predicted_ms": 15633.925,
+      "predicted_per_token_ms": 44.03922535211267,
+      "predicted_per_second": 22.707029744609876
+    }
+  }
+}

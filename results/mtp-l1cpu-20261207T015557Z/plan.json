@@ -1,0 +1,15 @@
+{
+  "variante": [
+    "M1C=-ub 1024 -ctk q4_0 -ctv q4_0 -ncmoe - -ot 'blk\\.([0-9]|[12][0-9]|3[0-6]|40)\\.ffn_(gate|up|down)_exps=CPU' --spec-type draft-mtp --spec-draft-n-max 1"
+  ],
+  "ordre": [
+    "M1C"
+  ],
+  "modele": "gsq3xxs",
+  "jetons": 512,
+  "long": [
+    8192
+  ],
+  "nom": "mtp-l1cpu",
+  "binaire": null
+}

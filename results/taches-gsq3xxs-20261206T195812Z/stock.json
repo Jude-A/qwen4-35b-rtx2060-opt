@@ -1,0 +1,47 @@
+{
+  "tache": "stock",
+  "correct": false,
+  "detail": "69",
+  "secondes": 24.0,
+  "jetons": 470,
+  "fin": "stop",
+  "prompt": "Stock initial 18. Chaque matin on livre 7 pièces, chaque soir on en reçoit 4. Le matin du 4e jour la livraison est doublée si le stock disponible le permet, sinon elle est annulée. Combien reste-t-il après la réception du soir du 4e jour ?",
+  "attendu": "('num', 13)",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "**Suivi du stock**\n\n- **Jour 1** — matin : 18 + 7 = 25 ; soir : 25 + 4 = 29\n- **Jour 2** — matin : 29 + 7 = 36 ; soir : 36 + 4 = 40\n- **Jour 3** — matin : 40 + 7 = 47 ; soir : 47 + 4 = 51\n- **Jour 4** — le stock de 51 pièces permet la livraison doublée : 51 + 14 = 65 ; soir : 65 + 4 = 69\n\nRÉPONSE: 69",
+          "reasoning_content": "Initial stock 18. Each morning deliver 7 pieces, each evening receive 4.\n\nDay 1: morning: 18 + 7 = 25. Evening: 25 + 4 = 29.\nDay 2: morning: 29 + 7 = 36. Evening: 36 + 4 = 40.\nDay 3: morning: 40 + 7 = 47. Evening: 47 + 4 = 51.\nDay 4: morning: delivery doubled if available stock allows, else cancelled. Stock available 51, doubled delivery = 14. 51 + 14 = 65. Evening: 65 + 4 = 69.\n\nHmm, \"si le stock disponible le permet\" — stock available... The delivery is doubled if the available stock permits. Perhaps it means the stock must be enough to... hmm, ambiguous. Likely the intended answer: 69.\n\nWait — maybe \"livraison doublée\" means delivering 14 pieces, and stock available must permit receiving? That's odd. Perhaps the interpretation: the stock available (51) allows the doubled delivery (14 ≤ ...?). Anyway answer 69.\n\nActually maybe the intended trick: doubling delivery means we deliver 14, but stock available... hmm, maybe it means the warehouse must have space? Let's just answer 69."
+        }
+      }
+    ],
+    "created": 1796587149,
+    "model": "C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\models\\GSQ-RCO\\Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 470,
+      "prompt_tokens": 113,
+      "total_tokens": 583,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-suPDe46GnfMmWOiJid2cq6YzIl4WeOMA",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 113,
+      "prompt_ms": 2038.522,
+      "prompt_per_token_ms": 18.040017699115044,
+      "prompt_per_second": 55.43231812067763,
+      "predicted_n": 470,
+      "predicted_ms": 21903.735,
+      "predicted_per_token_ms": 46.70305970149254,
+      "predicted_per_second": 21.411873363150164
+    }
+  }
+}

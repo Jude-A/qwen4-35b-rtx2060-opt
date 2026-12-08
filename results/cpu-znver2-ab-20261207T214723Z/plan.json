@@ -1,0 +1,19 @@
+{
+  "variante": [
+    "QSA=BIN:downloads/opt-qsa %PROD",
+    "FULL=BIN:downloads/opt-full %PROD"
+  ],
+  "ordre": [
+    "QSA",
+    "FULL",
+    "FULL",
+    "QSA"
+  ],
+  "modele": "gsq3xxs",
+  "jetons": 512,
+  "long": [
+    8192
+  ],
+  "nom": "cpu-znver2-ab",
+  "binaire": null
+}

@@ -1,0 +1,47 @@
+{
+  "tache": "robinets",
+  "correct": true,
+  "detail": "3",
+  "secondes": 17.5,
+  "jetons": 364,
+  "fin": "stop",
+  "prompt": "Un robinet A remplit une cuve en 6 h, un robinet B en 4 h, une fuite C la vide en 12 h. Tout est ouvert en même temps sur une cuve vide. En combien d'heures est-elle pleine ?",
+  "attendu": "('num', 3.0)",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "## Mise en équation\n\nOn prend la contenance de la cuve comme unité.\n\n**Débits horaires :**\n- Robinet A : remplit en 6 h → débit = +1/6\n- Robinet B : remplit en 4 h → débit = +1/4\n- Fuite C : vide en 12 h → débit = −1/12\n\n**Débit combiné :**\n\n$$\\frac{1}{6} + \\frac{1}{4} - \\frac{1}{12} = \\frac{2}{12} + \\frac{3}{12} - \\frac{1}{12} = \\frac{4}{12} = \\frac{1}{3}$$\n\nLa cuve se remplit donc de 1/3 de sa contenance par heure.\n\n**Temps de remplissage :**\n\n$$t = \\frac{1}{1/3} = 3 \\text{ heures}$$\n\n**Vérification :** en 3 h, A verse 3/6 = 1/2 de la cuve, B verse 3/4, la fuite enlève 3/12 = 1/4. Total : 1/2 + 3/4 − 1/4 = 1. ✓\n\nLa cuve est pleine au bout de 3 heures.\n\nRÉPONSE: 3",
+          "reasoning_content": "Rate A = 1/6, B = 1/4, C = -1/12. Sum = 2/12 + 3/12 - 1/12 = 4/12 = 1/3. Time = 3 hours."
+        }
+      }
+    ],
+    "created": 1796585956,
+    "model": "C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\models\\UD-IQ3_XXS\\Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 364,
+      "prompt_tokens": 107,
+      "total_tokens": 471,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-m6E3UN4oHDoRzo2UowVanbKmbts9rxA5",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 107,
+      "prompt_ms": 1916.684,
+      "prompt_per_token_ms": 17.912934579439252,
+      "prompt_per_second": 55.825582099083626,
+      "predicted_n": 364,
+      "predicted_ms": 15615.273,
+      "predicted_per_token_ms": 43.01728099173553,
+      "predicted_per_second": 23.246471579459417
+    }
+  }
+}

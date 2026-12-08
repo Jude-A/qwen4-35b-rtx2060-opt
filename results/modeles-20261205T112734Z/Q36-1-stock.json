@@ -1,0 +1,44 @@
+{
+  "case": "stock",
+  "prompt": "Stock initial 18. Chaque matin on livre 7 pièces, chaque soir on en reçoit 4. Le matin du 4e jour la livraison est doublée si le stock disponible le permet, sinon elle est annulée. Combien reste-t-il après la réception du soir du 4e jour ?",
+  "expected": 13,
+  "correct": false,
+  "seconds": 43.046000000002095,
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "length",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "",
+          "reasoning_content": "Here's a thinking process:\n\n1.  **Understand the User's Problem:**\n   - Initial stock: 18 pieces.\n   - Every morning: deliver 7 pieces (stock decreases by 7).\n   - Every evening: receive 4 pieces (stock increases by 4).\n   - Special rule: On the morning of the 4th day, the delivery is doubled (i.e., deliver 14 pieces) *if* the available stock allows it. Otherwise, the delivery is cancelled.\n   - Question: How many pieces remain after the evening reception of the 4th day?\n   - Output format: JSON with key \"résultat\".\n\n2.  **Define the Process Day by Day:**\n   Let $S_d$ be the stock at the end of day $d$ (after evening reception).\n   Let $S_{d,m}$ be the stock in the morning of day $d$ (before delivery).\n   Let $S_{d,e}$ be the stock in the evening of day $d$ (after reception).\n\n   Initial: $S_0 = 18$ (end of day 0 / start of day 1 morning).\n\n   **Day 1:**\n   - Morning: Deliver 7. Check if stock $\\ge 7$. $18 \\ge 7$, so deliver 7. Stock becomes $18 - 7 = 11$.\n   - Evening: Receive 4. Stock becomes $11 + 4 = 15$.\n   - End of Day 1: $S_1 = 15$.\n\n   **Day 2:**\n   - Morning: Deliver 7. Check if stock $\\ge 7$. $15 \\ge 7$, so deliver 7. Stock becomes $15 - 7 = 8$.\n   - Evening: Receive 4. Stock becomes $8 + 4 = 12$.\n   - End of Day 2: $S_2 = 12$.\n\n   **Day 3:**\n   - Morning: Deliver 7. Check if stock $\\ge 7$. $12 \\ge 7$, so deliver 7. Stock becomes $12 - 7 = 5$.\n   - Evening: Receive 4. Stock becomes $5 + 4 = 9$.\n   - End of Day 3: $S_3 = 9$.\n\n   **Day 4:**\n   - Morning: Special rule applies. Delivery is doubled (14) *if* stock allows.\n   - Stock at start of Day 4 morning: $S_3 = 9$.\n   - Check if $9 \\ge 14$. No, $9 < 14$.\n   - Therefore, the delivery is cancelled. Stock remains 9.\n   - Evening: Receive 4. Stock becomes $9 + 4 = 13$.\n   - End of Day 4: $S_4 = 13$.\n\n3.  **Verify the Logic:**\n   - Initial: 18\n   - Day 1: -7 +4 = -3 net. 18 - 3 = 15. Correct.\n   - Day 2: -7 +4 = -3 net. 15 - 3 = 12. Correct.\n   - Day 3: -7 +4 = -3 net. 12 - 3 = 9. Correct.\n   - Day 4 morning: Normally -7, but doubled to -14. Check stock: 9. 9 < 14, so cancelled. Stock stays 9.\n   - Day 4 evening: +4. 9 + 4 = 13.\n   - Result: 13.\n\n   Wait, let's double-check the exact wording: \"Le matin du 4e jour la livraison est doublée si le stock disponible le permet, sinon elle est annulée.\"\n   \"stock disponible\" means the stock at that moment (morning of day 4). It's 9.\n   Doubled delivery = 14.\n   9 < 14, so cancelled.\n   Evening reception: +4.\n   Final: 13.\n\n   Is there any ambiguity? \"Chaque matin on livre 7 pièces\" -> stock decreases by 7.\n   \"chaque soir on en reçoit 4\" -> stock increases by 4.\n   \"Le matin du 4e jour la livraison est doublée si le stock disponible le permet, sinon elle est annulée.\" -> If stock >= 14, deliver 14. Else, deliver 0.\n   All steps are clear.\n\n   Let's simulate carefully:\n   Start: "
+        }
+      }
+    ],
+    "created": 1796470446,
+    "model": "C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\models\\Qwen3.6-35B-A3B-UD-IQ3_S.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 1024,
+      "prompt_tokens": 86,
+      "total_tokens": 1110,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-NEZfew3aMKRGiSeLSdnMIdJFSroAVeZE",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 86,
+      "prompt_ms": 1279.217,
+      "prompt_per_token_ms": 14.874616279069768,
+      "prompt_per_second": 67.2286250104556,
+      "predicted_n": 1024,
+      "predicted_ms": 41751.162,
+      "predicted_per_token_ms": 40.81247507331378,
+      "predicted_per_second": 24.50231205541058
+    }
+  }
+}

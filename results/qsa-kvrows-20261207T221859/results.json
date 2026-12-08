@@ -1,0 +1,24 @@
+{
+  "kvrows": {
+    "vram_init": {
+      "used_mib": 5767,
+      "free_mib": 189,
+      "temp_c": 64
+    },
+    "runs": [
+      {
+        "length": 8192,
+        "prefill_s": 72.33,
+        "prefill_tps": 113.3,
+        "decode_tps": 22.2,
+        "recall": true,
+        "content": "Le code de contrôle est **SILEX-4827**.\n\nLe registre présenté est un document de maintenance entièrement homogène, chaque ligne ne contenant que la mention générique « dossier de maintenance classé au registre ». Le code de contrôle figure en tête du document, en dehors de la numérotation des lignes, ce qui suggère qu'il sert de clé d'authentification ou d'identifiant unique pour l'ensemble du registre. La numérotation va de 00000 à 00451 (et au-delà, le texte étant tronqué), ce qui indique un volume",
+        "vram": {
+          "used_mib": 5847,
+          "free_mib": 109,
+          "temp_c": 70
+        }
+      }
+    ]
+  }
+}

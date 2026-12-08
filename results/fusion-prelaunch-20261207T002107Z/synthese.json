@@ -1,0 +1,26 @@
+{
+  "P": {
+    "surcharges": "%PROD",
+    "court_mediane": 23.48936418536814,
+    "prefill8192_s_mediane": 20.03407,
+    "decode8192_mediane": 23.524295146554962
+  },
+  "B": {
+    "surcharges": "%PROD BIN:downloads/mix-b",
+    "court_mediane": 24.084054861507003,
+    "prefill8192_s_mediane": 19.4912705,
+    "decode8192_mediane": 23.12900858011148
+  },
+  "D": {
+    "surcharges": "%PROD BIN:downloads/mix-d",
+    "court_mediane": 24.089387401524576,
+    "prefill8192_s_mediane": 19.41218,
+    "decode8192_mediane": 23.105851485851815
+  },
+  "DP": {
+    "surcharges": "%PROD BIN:downloads/mix-d ENV:GGML_SCHED_PRELAUNCH=1",
+    "court_mediane": 24.372589735585414,
+    "prefill8192_s_mediane": 19.456729,
+    "decode8192_mediane": 23.434516679387123
+  }
+}

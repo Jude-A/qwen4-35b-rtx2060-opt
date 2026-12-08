@@ -1,0 +1,47 @@
+{
+  "tache": "proba",
+  "correct": true,
+  "detail": "7/11",
+  "secondes": 14.3,
+  "jetons": 374,
+  "fin": "stop",
+  "prompt": "On lance deux dés équilibrés. Sachant qu'au moins un dé montre 6, quelle est la probabilité que la somme soit au moins 9 ? Donne une fraction irréductible a/b.",
+  "attendu": "('txt', '7/11')",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "## Mise en place\n\n**Événement A : au moins un dé montre 6.**\n\nNombre de cas : $6 + 6 - 1 = 11$ issues sur 36 (6 sur le premier dé, 6 sur le second, moins le cas (6,6) compté deux fois).\n\n**Événement B : la somme est au moins 9.**\n\nOn ne garde que les issues de A dont la somme vaut 9, 10, 11 ou 12 :\n\n- $(6,3), (6,4), (6,5), (6,6)$\n- $(3,6), (4,6), (5,6)$\n\nsoit **7** issues.\n\n## Calcul\n\n$$P(B \\mid A) = \\frac{7/36}{11/36} = \\frac{7}{11}$$\n\nLa fraction est déjà irréductible (7 est premier et ne divise pas 11).\n\nRÉPONSE: 7/11",
+          "reasoning_content": "Two dice, at least one shows 6: 11 outcomes out of 36. Sum at least 9 among those: (6,3),(6,4),(6,5),(6,6),(3,6),(4,6),(5,6) = 7 outcomes. So 7/11.\n\nWait, sum at least 9: 6+3=9, 6+4=10, 6+5=11, 6+6=12, 3+6=9, 4+6=10, 5+6=11. That's 7. So 7/11."
+        }
+      }
+    ],
+    "created": 1796588634,
+    "model": "C:\\Users\\andre\\Documents\\Codex\\2026-12-04\\https-github-com-nbald-llama-cpp\\models\\UD-IQ2_XXS\\Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 374,
+      "prompt_tokens": 93,
+      "total_tokens": 467,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-6xsb4uKilOLkAqRlxuo1VbhOPsCyixvi",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 93,
+      "prompt_ms": 1337.078,
+      "prompt_per_token_ms": 14.377182795698925,
+      "prompt_per_second": 69.55465574932802,
+      "predicted_n": 374,
+      "predicted_ms": 13002.269,
+      "predicted_per_token_ms": 34.85863002680965,
+      "predicted_per_second": 28.68730065498568
+    }
+  }
+}

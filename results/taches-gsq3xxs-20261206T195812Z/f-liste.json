@@ -1,0 +1,47 @@
+{
+  "tache": "f-liste",
+  "correct": true,
+  "detail": "53,59,61,67,71",
+  "secondes": 15.4,
+  "jetons": 307,
+  "fin": "stop",
+  "prompt": "Donne les cinq premiers nombres premiers supérieurs à 50, séparés par des virgules sans espace, par ordre croissant.",
+  "attendu": "('txt', '53,59,61,67,71')",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Les cinq premiers nombres premiers strictement supérieurs à 50 sont :\n\n- 53 (51 = 3×17, 52 pair)\n- 59 (54, 55 = 5×11, 56, 57 = 3×19, 58 pair)\n- 61 (60, 62, 63 = 7×9, 64, 65 = 5×13, 66)\n- 67 (68, 69 = 3×23, 70)\n- 71\n\nRÉPONSE: 53,59,61,67,71",
+          "reasoning_content": "Primes greater than 50: 53, 59, 61, 67, 71.\n\nCheck: 51=3*17, 52 even, 53 prime, 54,55,56,57=3*19,58 even,59 prime,60,61 prime,62,63,64,65=5*13,66,67 prime,68,69=3*23,70,71 prime.\n\nSo 53,59,61,67,71."
+        }
+      }
+    ],
+    "created": 1796588197,
+    "model": "C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\models\\GSQ-RCO\\Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 307,
+      "prompt_tokens": 79,
+      "total_tokens": 386,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-j7m49stSiBXx6BRv73N51B8tAiLnUX5V",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 79,
+      "prompt_ms": 1631.096,
+      "prompt_per_token_ms": 20.646784810126583,
+      "prompt_per_second": 48.43369121130823,
+      "predicted_n": 307,
+      "predicted_ms": 13737.948,
+      "predicted_per_token_ms": 44.89525490196078,
+      "predicted_per_second": 22.27406887840891
+    }
+  }
+}

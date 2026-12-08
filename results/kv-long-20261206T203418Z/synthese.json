@@ -1,0 +1,14 @@
+{
+  "A": {
+    "surcharges": "-ub 1024",
+    "court_mediane": 25.402651878089497,
+    "prefill32768_s_mediane": 82.34252099999999,
+    "decode32768_mediane": 20.729229970766916
+  },
+  "H": {
+    "surcharges": "-ub 1024 -ctk q4_0 -ctv q4_0",
+    "court_mediane": 25.801548798439004,
+    "prefill32768_s_mediane": 74.774287,
+    "decode32768_mediane": 20.91620081730362
+  }
+}

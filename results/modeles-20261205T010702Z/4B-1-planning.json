@@ -1,0 +1,44 @@
+{
+  "case": "planning",
+  "prompt": "Projet à t=0. A dure 7 minutes. B dure 6 et peut commencer 3 minutes après le début de A. C dure 4 et attend A et B. D dure 2 et attend A. E dure 3 et attend C et D. Ressources indépendantes. À quelle minute finit E au plus tôt ?",
+  "expected": 16,
+  "correct": true,
+  "seconds": 36.54699999999866,
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"résultat\": 16\n}",
+          "reasoning_content": "Thinking Process:\n\n1.  **Analyze the Request:**\n    *   Input: A project scheduling problem with tasks A, B, C, D, E and their durations and dependencies.\n    *   Constraints: Independent resources.\n    *   Goal: Find the earliest finish time of task E.\n    *   Output Format: JSON with key \"résultat\".\n    *   Language: French.\n\n2.  **Break Down the Tasks:**\n    *   **Task A:**\n        *   Duration: 7 minutes.\n        *   Start: t=0.\n        *   Finish: 0 + 7 = 7.\n    *   **Task B:**\n        *   Duration: 6 minutes.\n        *   Start Constraint: Can start 3 minutes after the start of A.\n        *   Start of A = 0. So Earliest Start of B = 0 + 3 = 3.\n        *   Finish: 3 + 6 = 9.\n    *   **Task C:**\n        *   Duration: 4 minutes.\n        *   Dependencies: Waits for A and B (A and B must finish before C starts).\n        *   Finish of A = 7.\n        *   Finish of B = 9.\n        *   Earliest Start of C = max(Finish A, Finish B) = max(7, 9) = 9.\n        *   Finish: 9 + 4 = 13.\n    *   **Task D:**\n        *   Duration: 2 minutes.\n        *   Dependencies: Waits for A.\n        *   Finish of A = 7.\n        *   Earliest Start of D = 7.\n        *   Finish: 7 + 2 = 9.\n    *   **Task E:**\n        *   Duration: 3 minutes.\n        *   Dependencies: Waits for C and D.\n        *   Finish of C = 13.\n        *   Finish of D = 9.\n        *   Earliest Start of E = max(Finish C, Finish D) = max(13, 9) = 13.\n        *   Finish: 13 + 3 = 16.\n\n3.  **Verify Dependencies and Constraints:**\n    *   A: Starts 0, Ends 7.\n    *   B: Starts max(0+3, 0) = 3, Ends 3+6=9.\n    *   C: Starts max(7, 9) = 9, Ends 9+4=13.\n    *   D: Starts max(7) = 7, Ends 7+2=9.\n    *   E: Starts max(13, 9) = 13, Ends 13+3=16.\n\n4.  **Check for Resource Constraints:**\n    *   \"Ressources indépendantes\" (Independent resources). This means no resource contention. Tasks can run in parallel if dependencies allow.\n    *   A runs 0-7.\n    *   B runs 3-9 (parallel with A).\n    *   C runs 9-13 (waits for A and B).\n    *   D runs 7-9 (parallel with B).\n    *   E runs 13-16 (waits for C and D).\n    *   No conflicts.\n\n5.  **Calculate Final Result:**\n    *   Earliest finish of E = 16.\n\n6.  **Format Output:**\n    *   JSON format.\n    *   Key: \"résultat\".\n    *   Value: 16 (integer or string? Usually integer for time). Let's use integer.\n\n7.  **Draft JSON:**\n    ```json\n    {\n      \"résultat\": 16\n    }\n    ```\n\n8.  **Final Review:**\n    *   A: 0-7.\n    *   B: Start >= 3. 3-9.\n    *   C: Start >= A_end (7) AND B_end (9). Start = 9. 9-13.\n    *   D: Start >= A_end (7). Start = 7. 7-9.\n    *   E: Start >= C_end (13) AND D_end (9). Start = 13. 13-16.\n    *   Result: 16.\n    *   Constraint: \"Réponds uniquement en JSON avec la clé 'résultat'\". (Respond only in JSON with key 'résultat').\n\n    Wait, check the phrasing \"À quelle minute finit E au plus tôt ?\" (At what minute does E finish earliest?).\n    Start of E is 13. Duration 3. Finish is 16.\n    So the answer is 16.\n\n    Double check B constraint: \"peut commencer 3 minutes après le début de A\".\n    Start of A = 0.\n    Start of B >= 3.\n    Duration B = 6.\n    End of B = 3 + 6 = 9.\n    Correct.\n\n    Double check C constraint: \"attend A et B\".\n    Start C >= End A (7) AND End B (9).\n    Start C = 9.\n    Duration C = 4.\n    End C = 13.\n    Correct.\n\n    Double check D constraint: \"attend A\".\n    Start D >= End A (7).\n    Start D = 7.\n    Duration D = 2.\n    End D = 9.\n    Correct.\n\n    Double check E constraint: \"attend C et D\".\n    Start E >= End C (13) AND End D (9).\n    Start E = 13.\n    Duration E = 3.\n    End E = 16.\n    Correct.\n\n    Output format check: \"uniquement en JSON\". No markdown code blocks? Usually, it's safer to provide raw JSON text or within a code block if the prompt implies a structured response. The prompt says \"Réponds uniquement en JSON\". I will output just the JSON string.\n\n    Wait, looking at similar instructions, usually, it's best to output the JSON object directly.\n    Example: `{\"résultat\": 16}`\n\n    Let's ensure no extra text.\n\n    One more check: \"À quelle minute finit E\".\n    If E starts at 13 and lasts 3 minutes, it finishes at minute 16.\n    Is it 16 or 13? \"Finit\" means finish. So 16.\n\n    Ready.\n\n    Wait, one detail in the prompt: \"Projet à t=0\".\n    A starts at 0.\n    B starts at 3.\n    C starts at 9.\n    D starts at 7.\n    E starts at 13.\n    E finishes at 16.\n\n    Okay.\n\n    Constraint check: \"Réponds uniquement en JSON avec la clé 'résultat'\".\n    So I must not include explanations.\n\n    Final check on JSON syntax.\n    {\"résultat\": 16}\n    Valid.\n\n    Wait, should I use a string or number? Usually time points are numbers. I'll use a number.\n\n    Wait, is there any ambiguity about \"3 minutes after the start of A\"?\n    Start of A = 0.\n    Start of B >= 3.\n    Yes.\n\n    Is there any ambiguity about \"attend A et B\"?\n    Means Finish A and Finish B must be done.\n    Yes.\n\n    Is there any ambiguity about \"attend C et D\"?\n    Means Finish C and Finish D must be done.\n    Yes.\n\n    Calculation:\n    A_end = 7\n    B_start = 3\n    B_end = 3 + 6 = 9\n    C_start = max(7, 9) = 9\n    C_end = 9 + 4 = 13\n    D_start = 7\n    D_end = 7 + 2 = 9\n    E_start = max(13, 9) = 13\n    E_end = 13 + 3 = 16\n\n    Result 16.\n\n    One minor thing: \"Réponds uniquement en JSON\".\n    I will output exactly that.\n\n    Wait, I need to make sure I don't add markdown ticks like ```json ... ``` if it violates \"uniquement en JSON\". However, usually, a code block is considered formatting, not text. But strict \"uniquement en JSON\" might mean raw text. I will provide the raw JSON text to be safe, or just the JSON object. Most LLM interfaces render markdown. I will output the JSON string directly. Actually, standard practice for \"Respond only in JSON\" is to output the JSON object, often wrapped in markdown for clarity, but sometimes raw. I'll output raw JSON to be strictly compliant.\n    Actually, looking at previous interactions, usually ```json is acceptable as long as the content is JSON. But \"uniquement en JSON\" suggests no conversational filler. I will output the JSON object.\n\n    Wait, I should check if the user wants the value as"
+        }
+      }
+    ],
+    "created": 1796432899,
+    "model": "models/Qwen3.5-4B-Q4_K_M.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 2063,
+      "prompt_tokens": 94,
+      "total_tokens": 2157,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-ktv5hXgpNl2Gb5UtnBjmmbUXvMJVZBGZ",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 94,
+      "prompt_ms": 140.379,
+      "prompt_per_token_ms": 1.4933936170212765,
+      "prompt_per_second": 669.6158257289196,
+      "predicted_n": 2063,
+      "predicted_ms": 36402.791,
+      "predicted_per_token_ms": 17.654117846750726,
+      "predicted_per_second": 56.64400842232124
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "tache": "c-dijkstra",
+  "correct": true,
+  "detail": "[]",
+  "secondes": 23.1,
+  "jetons": 606,
+  "fin": "stop",
+  "prompt": "Écris `plus_court(graphe, depart, arrivee)` : graphe est un dict {noeud: [(voisin, poids), ...]} (poids positifs, graphe orienté). Renvoie la distance minimale, ou None si inatteignable.",
+  "attendu": "('code', 'plus_court', [(\"{'a':[('b',1),('c',4)],'b':[('c',2),('d',5)],'c':[('d',1)],'d':[]}, 'a', 'd'\", 4), (\"{'a':[('b',1)],'b':[]}, 'b', 'a'\", None), (\"{'a':[]}, 'a', 'a'\", 0)])",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\nimport heapq\n\n\ndef plus_court(graphe, depart, arrivee):\n    \"\"\"\n    Renvoie la distance minimale de `depart` à `arrivee` dans le graphe orienté\n    `graphe` = {noeud: [(voisin, poids), ...]} (poids positifs), ou None si\n    `arrivee` n'est pas atteignable depuis `depart`.\n    \"\"\"\n    if depart not in graphe or arrivee not in graphe:\n        return None\n\n    dist = {depart: 0}\n    a_explorer = [(0, depart)]  # (distance, noeud)\n\n    while a_explorer:\n        d, noeud = heapq.heappop(a_explorer)\n\n        # entrée obsolète : on a déjà trouvé mieux pour ce noeud\n        if d > dist.get(noeud, float(\"inf\")):\n            continue\n\n        if noeud == arrivee:\n            return d\n\n        for voisin, poids in graphe.get(noeud, ()):\n            nouvelle = d + poids\n            if nouvelle < dist.get(voisin, float(\"inf\")):\n                dist[voisin] = nouvelle\n                heapq.heappush(a_explorer, (nouvelle, voisin))\n\n    return None\n```",
+          "reasoning_content": "The user wants a Dijkstra implementation. Provide only the function in a python block.\n\nLet me write it cleanly with heapq.\n\n```python\nimport heapq\n\n\ndef plus_court(graphe, depart, arrivee):\n    \"\"\"Distance minimale de `depart` à `arrivee` (Dijkstra), ou None si inatteignable.\"\"\"\n    if depart not in graphe or arrivee not in graphe:\n        return None\n    dist = {depart: 0}\n    file = [(0, depart)]\n    while file:\n        d, noeud = heapq.heappop(file)\n        if d > dist.get(noeud, float(\"inf\")):\n            continue\n        if noeud == arrivee:\n            return d\n        for voisin, poids in graphe.get(noeud, ()):\n            nd = d + poids\n            if nd < dist.get(voisin, float(\"inf\")):\n                dist[voisin] = nd\n                heapq.heappush(file, (nd, voisin))\n    return None\n```\n\nNote: if depart == arrivee, returns 0. Good.\n\nShould I include the import? \"bibliothèque standard seulement\" — yes, include heapq import. The instruction says give only the complete Python function; including the import is fine.\n\nMaybe handle negative weights? Not needed.\n\nI'll give the code block only, maybe with a brief note. The user said \"Donne uniquement la fonction Python complète\" — so just the block."
+        }
+      }
+    ],
+    "created": 1796589001,
+    "model": "C:\\Users\\andre\\Documents\\Codex\\2026-12-04\\https-github-com-nbald-llama-cpp\\models\\UD-IQ2_XXS\\Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 606,
+      "prompt_tokens": 106,
+      "total_tokens": 712,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-vVciyrsQUpOvxYqq6ROdEjt6xaHJULlr",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 106,
+      "prompt_ms": 1413.539,
+      "prompt_per_token_ms": 13.33527358490566,
+      "prompt_per_second": 74.98908767285515,
+      "predicted_n": 606,
+      "predicted_ms": 21553.757,
+      "predicted_per_token_ms": 35.62604462809917,
+      "predicted_per_second": 28.06935236395214
+    }
+  }
+}

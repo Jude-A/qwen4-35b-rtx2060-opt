@@ -1,0 +1,44 @@
+{
+  "case": "intervalles",
+  "prompt": "Créneaux semi-ouverts de la forme [début,fin) : A(1,5), B(5,9), C(3,6), D(5,7), E(7,8). Combien de paires distinctes ont une intersection de durée strictement positive ?",
+  "expected": 5,
+  "correct": false,
+  "seconds": 17.937000000005355,
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "length",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "",
+          "reasoning_content": "Thinking Process:\n\n1.  **Analyze the Request:**\n    *   Input: A set of time intervals (créneaux) defined as semi-open intervals $[start, end)$.\n    *   Intervals:\n        *   A: $[1, 5)$\n        *   B: $[5, 9)$\n        *   C: $[3, 6)$\n        *   D: $[5, 7)$\n        *   E: $[7, 8)$\n    *   Task: Count the number of distinct pairs of intervals that have a strictly positive intersection duration.\n    *   Output Format: JSON with the key \"résultat\".\n    *   Language: French.\n\n2.  **Define Intersection Condition:**\n    *   Two intervals $[a, b)$ and $[c, d)$ intersect with strictly positive duration if $\\max(a, c) < \\min(b, d)$.\n    *   If $\\max(a, c) = \\min(b, d)$, the intersection is a single point (duration 0), which is not \"strictement positive\".\n    *   If $\\max(a, c) \\ge \\min(b, d)$, the intersection is empty or a point (duration $\\le 0$).\n\n3.  **List the Intervals:**\n    *   A: $[1, 5)$\n    *   B: $[5, 9)$\n    *   C: $[3, 6)$\n    *   D: $[5, 7)$\n    *   E: $[7, 8)$\n\n4.  **Check All Pairs:**\n    *   Total pairs = $\\binom{5}{2} = 10$.\n    *   Pairs: (A,B), (A,C), (A,D), (A,E), (B,C), (B,D), (B,E), (C,D), (C,E), (D,E).\n\n    *   **Pair (A, B):** $[1, 5)$ and $[5, 9)$.\n        *   Intersection: $\\max(1, 5) = 5$, $\\min(5, 9) = 5$.\n        *   Intersection: $[5, 5)$. Duration = 0.\n        *   Result: No.\n\n    *   **Pair (A, C):** $[1, 5)$ and $[3, 6)$.\n        *   Intersection: $\\max(1, 3) = 3$, $\\min(5, 6) = 5$.\n        *   Intersection: $[3, 5)$. Duration = $5 - 3 = 2 > 0$.\n        *   Result: Yes.\n\n    *   **Pair (A, D):** $[1, 5)$ and $[5, 7)$.\n        *   Intersection: $\\max(1, 5) = 5$, $\\min(5, 7) = 5$.\n        *   Intersection: $[5, 5)$. Duration = 0.\n        *   Result: No.\n\n    *   **Pair (A, E):** $[1, 5)$ and $[7, 8)$.\n        *   Intersection: $\\max(1, 7) = 7$, $\\min(5, 8) = 5$.\n        *   $7 \\ge 5$, no intersection.\n        *   Result: No.\n\n    *   **Pair (B, C):** $[5, 9)$ and $[3, 6)$.\n        *   Intersection: $\\max(5, 3) = 5$, $\\min(9, 6) = 6$.\n        *   Intersection: $[5, 6)$. Duration = $6 - 5 = 1 > 0$.\n        *   Result: Yes.\n\n    *   **Pair (B, D):** $[5, 9)$ and $[5, 7)$.\n        *   Intersection: $\\max(5, 5) = 5$, $\\min(9, 7) = 7$.\n        *   Intersection: $[5, 7)$. Duration = $7 - 5 = 2 > 0$.\n        *   Result: Yes.\n\n    *   **Pair (B, E):** $[5, 9)$ and $[7, 8)$.\n        *   Intersection: $\\max(5, 7) = 7$, $\\min(9, 8) = 8$.\n        *   Intersection: $[7"
+        }
+      }
+    ],
+    "created": 1796432784,
+    "model": "models/Qwen3.5-4B-Q4_K_M.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 1024,
+      "prompt_tokens": 87,
+      "total_tokens": 1111,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-9EwXOjsSvA7YqKL4glqT8E6Zg6lxo5qn",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 87,
+      "prompt_ms": 135.633,
+      "prompt_per_token_ms": 1.5590000000000002,
+      "prompt_per_second": 641.4368184733803,
+      "predicted_n": 1024,
+      "predicted_ms": 17800.893,
+      "predicted_per_token_ms": 17.40067741935484,
+      "predicted_per_second": 57.46902697521973
+    }
+  }
+}

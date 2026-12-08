@@ -1,0 +1,63 @@
+{
+  "config": {
+    "cases": [
+      "cuda:none:73728"
+    ],
+    "cache": "q8_0",
+    "threads": 8,
+    "margin": 512,
+    "ubatch": 256,
+    "draft": 3,
+    "tokens": 160,
+    "context": 73728,
+    "backend": "cuda",
+    "speculation": "none"
+  },
+  "tokens_per_second": 19.99913378751783,
+  "samples": {
+    "analyse": {
+      "usage": {
+        "completion_tokens": 160,
+        "prompt_tokens": 176,
+        "total_tokens": 336,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 176,
+        "prompt_ms": 1965.914,
+        "prompt_per_token_ms": 11.169965909090909,
+        "prompt_per_second": 89.52578800496869,
+        "predicted_n": 160,
+        "predicted_ms": 7982.114,
+        "predicted_per_token_ms": 50.20197484276729,
+        "predicted_per_second": 19.919535100601173
+      },
+      "finish": "length"
+    },
+    "code": {
+      "usage": {
+        "completion_tokens": 160,
+        "prompt_tokens": 111,
+        "total_tokens": 271,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 111,
+        "prompt_ms": 1458.945,
+        "prompt_per_token_ms": 13.143648648648648,
+        "prompt_per_second": 76.08237459259945,
+        "predicted_n": 160,
+        "predicted_ms": 8018.579,
+        "predicted_per_token_ms": 50.4313144654088,
+        "predicted_per_second": 19.82894974284097
+      },
+      "finish": "length"
+    }
+  }
+}

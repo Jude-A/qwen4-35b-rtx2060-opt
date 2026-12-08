@@ -1,0 +1,14 @@
+{
+  "P": {
+    "surcharges": "%PROD",
+    "court_mediane": 22.96082378951221,
+    "prefill8192_s_mediane": 23.55838,
+    "decode8192_mediane": 23.406068492752247
+  },
+  "L1C": {
+    "surcharges": "-ub 1024 -ctk q4_0 -ctv q4_0 -ncmoe - -ot 'blk\\.(0|[2-9]|[1-3][0-9])\\.ffn_(gate|up|down)_exps=CPU' --moe-cache-mib 2048",
+    "court_mediane": 24.16438255436355,
+    "prefill8192_s_mediane": 23.968778999999998,
+    "decode8192_mediane": 24.839621597773903
+  }
+}

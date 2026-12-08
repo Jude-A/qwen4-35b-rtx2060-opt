@@ -1,0 +1,47 @@
+{
+  "tache": "chemins",
+  "correct": true,
+  "detail": "66",
+  "secondes": 12.4,
+  "jetons": 327,
+  "fin": "stop",
+  "prompt": "Sur une grille, on part de (0,0) pour aller en (5,4) en ne faisant que des pas +1 en x ou +1 en y. Le point (2,2) est interdit. Combien de chemins ?",
+  "attendu": "('num', 66)",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "## Mise en place\n\n**Nombre total de chemins** de (0,0) à (5,4) : il faut 5 pas vers la droite et 4 pas vers le haut, soit 9 pas au total :\n\n$$\\binom{9}{4} = 126$$\n\n**Nombre de chemins passant par (2,2)** : on décompose en deux segments.\n\n- De (0,0) à (2,2) : 2 pas à droite, 2 pas vers le haut → $\\binom{4}{2} = 6$\n- De (2,2) à (5,4) : 3 pas à droite, 2 pas vers le haut → $\\binom{5}{2} = 10$\n\nDonc les chemins interdits sont au nombre de :\n\n$$6 \\times 10 = 60$$\n\n## Conclusion\n\n$$126 - 60 = 66$$\n\nRÉPONSE: 66",
+          "reasoning_content": "Total paths from (0,0) to (5,4): C(9,4) = 126. Paths through (2,2): C(4,2)=6 times C(5,2)=10 → 60. So 126-60=66.\n\nWait: from (2,2) to (5,4): steps +3 x, +2 y → C(5,2)=10. Yes.\n\nAnswer 66."
+        }
+      }
+    ],
+    "created": 1796588647,
+    "model": "C:\\Users\\andre\\Documents\\Codex\\2026-12-04\\https-github-com-nbald-llama-cpp\\models\\UD-IQ2_XXS\\Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 327,
+      "prompt_tokens": 102,
+      "total_tokens": 429,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-uA1ZJ0SzhfvIwur7P1ReXMiWCkS08p73",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 102,
+      "prompt_ms": 1352.641,
+      "prompt_per_token_ms": 13.261186274509805,
+      "prompt_per_second": 75.40803509578669,
+      "predicted_n": 327,
+      "predicted_ms": 11060.245,
+      "predicted_per_token_ms": 33.9271319018405,
+      "predicted_per_second": 29.474934777665414
+    }
+  }
+}

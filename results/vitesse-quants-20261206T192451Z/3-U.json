@@ -1,0 +1,337 @@
+{
+  "label": "3-U",
+  "model": "iq3xxs",
+  "flags": [
+    "-c",
+    "73728",
+    "-ctk",
+    "q4_0",
+    "-ctv",
+    "q4_0",
+    "-ub",
+    "1024",
+    "--lazy-mode",
+    "on",
+    "--cache-ram",
+    "0",
+    "--reasoning-budget",
+    "2048",
+    "-t",
+    "12",
+    "-np",
+    "1",
+    "-fa",
+    "on",
+    "--fit",
+    "off",
+    "-ngl",
+    "99",
+    "-ncmoe",
+    "37",
+    "--moe-cache-mib",
+    "1024",
+    "--moe-cache-cpu-share",
+    "0.95"
+  ],
+  "vram_apres_chargement": {
+    "free_mib": 229,
+    "temperature_c": 72
+  },
+  "court": {
+    "jetons_s": 22.142799824267474,
+    "samples": {
+      "analyse": {
+        "usage": {
+          "completion_tokens": 512,
+          "prompt_tokens": 176,
+          "total_tokens": 688,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 176,
+          "prompt_ms": 2853.32,
+          "prompt_per_token_ms": 16.212045454545457,
+          "prompt_per_second": 61.68253122678143,
+          "predicted_n": 512,
+          "predicted_ms": 23402.322,
+          "predicted_per_token_ms": 45.79710763209393,
+          "predicted_per_second": 21.835440090090206
+        },
+        "finish": "length"
+      },
+      "code": {
+        "usage": {
+          "completion_tokens": 512,
+          "prompt_tokens": 111,
+          "total_tokens": 623,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 111,
+          "prompt_ms": 1985.923,
+          "prompt_per_token_ms": 17.891198198198197,
+          "prompt_per_second": 55.89340573627477,
+          "predicted_n": 512,
+          "predicted_ms": 22842.959,
+          "predicted_per_token_ms": 44.702463796477495,
+          "predicted_per_second": 22.370131645379217
+        },
+        "finish": "length"
+      }
+    },
+    "memoire": {
+      "ram_dispo_min_mo": 2529.0,
+      "pages_lues_total": 3857,
+      "pages_lues_max_s": 830
+    },
+    "vram": {
+      "free_mib": 115,
+      "temperature_c": 75
+    }
+  },
+  "long8192": {
+    "prefill_s": 20.651242999999997,
+    "prefill_jetons_s": 396.68314396377986,
+    "decode_jetons_s": 21.038437513535,
+    "rappel": true,
+    "tokens_evaluated": 8192,
+    "contenu_debut": "Le code de contrôle est **SILEX-4827**.\n\nCe code est explicitement mentionné au début du texte que vous avez fourni, dans la phrase : « Le code de contrôle est SILEX-4827. »\n\nLe reste du document est ",
+    "memoire": {
+      "ram_dispo_min_mo": 1495.0,
+      "pages_lues_total": 54689,
+      "pages_lues_max_s": 19083
+    },
+    "echantillons": [
+      {
+        "ram_dispo_mo": 2707.0,
+        "pages_lues_s": 237.6030839488479,
+        "t": 1.0
+      },
+      {
+        "ram_dispo_mo": 2442.0,
+        "pages_lues_s": 31.537738748073984,
+        "t": 2.0
+      },
+      {
+        "ram_dispo_mo": 2214.0,
+        "pages_lues_s": 47.61273231913585,
+        "t": 3.0
+      },
+      {
+        "ram_dispo_mo": 2177.0,
+        "pages_lues_s": 0.0,
+        "t": 4.0
+      },
+      {
+        "ram_dispo_mo": 2102.0,
+        "pages_lues_s": 2824.0660367711234,
+        "t": 5.0
+      },
+      {
+        "ram_dispo_mo": 2063.0,
+        "pages_lues_s": 188.7257788742537,
+        "t": 6.1
+      },
+      {
+        "ram_dispo_mo": 2046.0,
+        "pages_lues_s": 31.76106468647015,
+        "t": 7.1
+      },
+      {
+        "ram_dispo_mo": 2014.0,
+        "pages_lues_s": 50.62674420301444,
+        "t": 8.1
+      },
+      {
+        "ram_dispo_mo": 1998.0,
+        "pages_lues_s": 102.28944636085433,
+        "t": 9.1
+      },
+      {
+        "ram_dispo_mo": 1974.0,
+        "pages_lues_s": 15.860263151503675,
+        "t": 10.1
+      },
+      {
+        "ram_dispo_mo": 1956.0,
+        "pages_lues_s": 35.68466531798457,
+        "t": 11.1
+      },
+      {
+        "ram_dispo_mo": 1945.0,
+        "pages_lues_s": 15.928698367497569,
+        "t": 12.1
+      },
+      {
+        "ram_dispo_mo": 1929.0,
+        "pages_lues_s": 163.96495482616436,
+        "t": 13.1
+      },
+      {
+        "ram_dispo_mo": 1922.0,
+        "pages_lues_s": 0.0,
+        "t": 14.1
+      },
+      {
+        "ram_dispo_mo": 1910.0,
+        "pages_lues_s": 114.11426787560315,
+        "t": 15.1
+      },
+      {
+        "ram_dispo_mo": 1898.0,
+        "pages_lues_s": 0.0,
+        "t": 16.1
+      },
+      {
+        "ram_dispo_mo": 1889.0,
+        "pages_lues_s": 322.726360517518,
+        "t": 17.1
+      },
+      {
+        "ram_dispo_mo": 1819.0,
+        "pages_lues_s": 29.692069485776905,
+        "t": 18.2
+      },
+      {
+        "ram_dispo_mo": 1815.0,
+        "pages_lues_s": 0.0,
+        "t": 19.2
+      },
+      {
+        "ram_dispo_mo": 1808.0,
+        "pages_lues_s": 31.817352488042395,
+        "t": 20.2
+      },
+      {
+        "ram_dispo_mo": 1740.0,
+        "pages_lues_s": 147.65933514788034,
+        "t": 21.2
+      },
+      {
+        "ram_dispo_mo": 1732.0,
+        "pages_lues_s": 15.892973537603075,
+        "t": 22.2
+      },
+      {
+        "ram_dispo_mo": 1731.0,
+        "pages_lues_s": 14.9126862221692,
+        "t": 23.2
+      },
+      {
+        "ram_dispo_mo": 1730.0,
+        "pages_lues_s": 85.67075017293539,
+        "t": 24.2
+      },
+      {
+        "ram_dispo_mo": 1712.0,
+        "pages_lues_s": 558.4467392047798,
+        "t": 25.2
+      },
+      {
+        "ram_dispo_mo": 1655.0,
+        "pages_lues_s": 8357.54948431508,
+        "t": 26.2
+      },
+      {
+        "ram_dispo_mo": 1589.0,
+        "pages_lues_s": 19082.797562409305,
+        "t": 27.2
+      },
+      {
+        "ram_dispo_mo": 1574.0,
+        "pages_lues_s": 10529.139053581042,
+        "t": 28.2
+      },
+      {
+        "ram_dispo_mo": 1551.0,
+        "pages_lues_s": 7533.824164983812,
+        "t": 29.2
+      },
+      {
+        "ram_dispo_mo": 1548.0,
+        "pages_lues_s": 47.49309668050958,
+        "t": 30.2
+      },
+      {
+        "ram_dispo_mo": 1546.0,
+        "pages_lues_s": 88.63606033625932,
+        "t": 31.2
+      },
+      {
+        "ram_dispo_mo": 1546.0,
+        "pages_lues_s": 502.75319596722244,
+        "t": 32.2
+      },
+      {
+        "ram_dispo_mo": 1541.0,
+        "pages_lues_s": 109.60098723829803,
+        "t": 33.3
+      },
+      {
+        "ram_dispo_mo": 1541.0,
+        "pages_lues_s": 88.93008316861282,
+        "t": 34.3
+      },
+      {
+        "ram_dispo_mo": 1540.0,
+        "pages_lues_s": 342.98755482084414,
+        "t": 35.3
+      },
+      {
+        "ram_dispo_mo": 1539.0,
+        "pages_lues_s": 234.6070208139174,
+        "t": 36.3
+      },
+      {
+        "ram_dispo_mo": 1537.0,
+        "pages_lues_s": 77.59135735734183,
+        "t": 37.3
+      },
+      {
+        "ram_dispo_mo": 1536.0,
+        "pages_lues_s": 639.5871952475419,
+        "t": 38.3
+      },
+      {
+        "ram_dispo_mo": 1516.0,
+        "pages_lues_s": 776.2535973788272,
+        "t": 39.3
+      },
+      {
+        "ram_dispo_mo": 1517.0,
+        "pages_lues_s": 128.78075532092362,
+        "t": 40.3
+      },
+      {
+        "ram_dispo_mo": 1519.0,
+        "pages_lues_s": 67.89762396258921,
+        "t": 41.3
+      },
+      {
+        "ram_dispo_mo": 1517.0,
+        "pages_lues_s": 21.913714748179046,
+        "t": 42.3
+      },
+      {
+        "ram_dispo_mo": 1514.0,
+        "pages_lues_s": 590.0071267695868,
+        "t": 43.3
+      },
+      {
+        "ram_dispo_mo": 1495.0,
+        "pages_lues_s": 402.480908179334,
+        "t": 44.3
+      }
+    ],
+    "vram": {
+      "free_mib": 97,
+      "temperature_c": 75
+    }
+  }
+}

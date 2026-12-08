@@ -1,0 +1,307 @@
+{
+  "label": "4-C",
+  "model": "iq2xxs",
+  "flags": [
+    "-c",
+    "73728",
+    "-ctk",
+    "q8_0",
+    "-ctv",
+    "q8_0",
+    "-ub",
+    "1024",
+    "--lazy-mode",
+    "on",
+    "--cache-ram",
+    "0",
+    "--reasoning-budget",
+    "2048",
+    "-t",
+    "12",
+    "-np",
+    "1",
+    "-fa",
+    "on",
+    "--fit",
+    "off",
+    "-ngl",
+    "99",
+    "-ncmoe",
+    "36",
+    "--moe-cache-mib",
+    "896",
+    "--moe-cache-cpu-share",
+    "0.95"
+  ],
+  "vram_apres_chargement": {
+    "free_mib": 285,
+    "temperature_c": 76
+  },
+  "court": {
+    "jetons_s": 26.978457543574557,
+    "samples": {
+      "analyse": {
+        "usage": {
+          "completion_tokens": 512,
+          "prompt_tokens": 176,
+          "total_tokens": 688,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 176,
+          "prompt_ms": 1996.411,
+          "prompt_per_token_ms": 11.343244318181819,
+          "prompt_per_second": 88.15819988970206,
+          "predicted_n": 512,
+          "predicted_ms": 19142.384,
+          "predicted_per_token_ms": 37.46063405088062,
+          "predicted_per_second": 26.694689647851597
+        },
+        "finish": "length"
+      },
+      "code": {
+        "usage": {
+          "completion_tokens": 512,
+          "prompt_tokens": 111,
+          "total_tokens": 623,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 111,
+          "prompt_ms": 1532.116,
+          "prompt_per_token_ms": 13.802846846846847,
+          "prompt_per_second": 72.44882241292434,
+          "predicted_n": 512,
+          "predicted_ms": 18813.826,
+          "predicted_per_token_ms": 36.81766340508806,
+          "predicted_per_second": 27.16087626195756
+        },
+        "finish": "length"
+      }
+    },
+    "memoire": {
+      "ram_dispo_min_mo": 4987.0,
+      "pages_lues_total": 204,
+      "pages_lues_max_s": 146
+    },
+    "vram": {
+      "free_mib": 219,
+      "temperature_c": 78
+    }
+  },
+  "long8192": {
+    "prefill_s": 18.698331999999997,
+    "prefill_jetons_s": 438.11394513692454,
+    "decode_jetons_s": 26.069892309917453,
+    "rappel": true,
+    "tokens_evaluated": 8192,
+    "contenu_debut": "Le code de contrôle est **SILEX-4827**.\n\nIl est mentionné explicitement dès la deuxième ligne du registre, juste après « Voici le registre. ». Le reste du document est constitué de lignes de maintenan",
+    "memoire": {
+      "ram_dispo_min_mo": 4314.0,
+      "pages_lues_total": 214,
+      "pages_lues_max_s": 130
+    },
+    "echantillons": [
+      {
+        "ram_dispo_mo": 5000.0,
+        "pages_lues_s": 0.0,
+        "t": 1.0
+      },
+      {
+        "ram_dispo_mo": 4799.0,
+        "pages_lues_s": 0.9910168288531774,
+        "t": 2.0
+      },
+      {
+        "ram_dispo_mo": 4682.0,
+        "pages_lues_s": 0.0,
+        "t": 3.0
+      },
+      {
+        "ram_dispo_mo": 4649.0,
+        "pages_lues_s": 0.0,
+        "t": 4.0
+      },
+      {
+        "ram_dispo_mo": 4622.0,
+        "pages_lues_s": 0.0,
+        "t": 5.0
+      },
+      {
+        "ram_dispo_mo": 4614.0,
+        "pages_lues_s": 0.0,
+        "t": 6.1
+      },
+      {
+        "ram_dispo_mo": 4587.0,
+        "pages_lues_s": 0.0,
+        "t": 7.1
+      },
+      {
+        "ram_dispo_mo": 4575.0,
+        "pages_lues_s": 41.480998048615334,
+        "t": 8.1
+      },
+      {
+        "ram_dispo_mo": 4563.0,
+        "pages_lues_s": 0.0,
+        "t": 9.1
+      },
+      {
+        "ram_dispo_mo": 4549.0,
+        "pages_lues_s": 0.0,
+        "t": 10.1
+      },
+      {
+        "ram_dispo_mo": 4536.0,
+        "pages_lues_s": 0.0,
+        "t": 11.1
+      },
+      {
+        "ram_dispo_mo": 4530.0,
+        "pages_lues_s": 0.0,
+        "t": 12.1
+      },
+      {
+        "ram_dispo_mo": 4523.0,
+        "pages_lues_s": 0.0,
+        "t": 13.1
+      },
+      {
+        "ram_dispo_mo": 4512.0,
+        "pages_lues_s": 0.0,
+        "t": 14.1
+      },
+      {
+        "ram_dispo_mo": 4512.0,
+        "pages_lues_s": 0.0,
+        "t": 15.1
+      },
+      {
+        "ram_dispo_mo": 4496.0,
+        "pages_lues_s": 0.0,
+        "t": 16.2
+      },
+      {
+        "ram_dispo_mo": 4429.0,
+        "pages_lues_s": 0.0,
+        "t": 17.2
+      },
+      {
+        "ram_dispo_mo": 4430.0,
+        "pages_lues_s": 130.2865119744742,
+        "t": 18.2
+      },
+      {
+        "ram_dispo_mo": 4366.0,
+        "pages_lues_s": 0.0,
+        "t": 19.2
+      },
+      {
+        "ram_dispo_mo": 4363.0,
+        "pages_lues_s": 0.0,
+        "t": 20.2
+      },
+      {
+        "ram_dispo_mo": 4359.0,
+        "pages_lues_s": 0.0,
+        "t": 21.2
+      },
+      {
+        "ram_dispo_mo": 4355.0,
+        "pages_lues_s": 0.0,
+        "t": 22.2
+      },
+      {
+        "ram_dispo_mo": 4355.0,
+        "pages_lues_s": 31.773707654087588,
+        "t": 23.2
+      },
+      {
+        "ram_dispo_mo": 4349.0,
+        "pages_lues_s": 0.0,
+        "t": 24.2
+      },
+      {
+        "ram_dispo_mo": 4344.0,
+        "pages_lues_s": 0.0,
+        "t": 25.2
+      },
+      {
+        "ram_dispo_mo": 4341.0,
+        "pages_lues_s": 0.0,
+        "t": 26.2
+      },
+      {
+        "ram_dispo_mo": 4341.0,
+        "pages_lues_s": 0.0,
+        "t": 27.2
+      },
+      {
+        "ram_dispo_mo": 4334.0,
+        "pages_lues_s": 0.0,
+        "t": 28.3
+      },
+      {
+        "ram_dispo_mo": 4331.0,
+        "pages_lues_s": 5.966116633801651,
+        "t": 29.3
+      },
+      {
+        "ram_dispo_mo": 4328.0,
+        "pages_lues_s": 0.0,
+        "t": 30.3
+      },
+      {
+        "ram_dispo_mo": 4324.0,
+        "pages_lues_s": 0.0,
+        "t": 31.3
+      },
+      {
+        "ram_dispo_mo": 4322.0,
+        "pages_lues_s": 0.0,
+        "t": 32.3
+      },
+      {
+        "ram_dispo_mo": 4321.0,
+        "pages_lues_s": 0.0,
+        "t": 33.3
+      },
+      {
+        "ram_dispo_mo": 4319.0,
+        "pages_lues_s": 0.0,
+        "t": 34.3
+      },
+      {
+        "ram_dispo_mo": 4317.0,
+        "pages_lues_s": 0.0,
+        "t": 35.3
+      },
+      {
+        "ram_dispo_mo": 4316.0,
+        "pages_lues_s": 0.0,
+        "t": 36.3
+      },
+      {
+        "ram_dispo_mo": 4316.0,
+        "pages_lues_s": 0.0,
+        "t": 37.3
+      },
+      {
+        "ram_dispo_mo": 4314.0,
+        "pages_lues_s": 3.9791282784410935,
+        "t": 38.3
+      }
+    ],
+    "vram": {
+      "free_mib": 203,
+      "temperature_c": 79
+    }
+  }
+}

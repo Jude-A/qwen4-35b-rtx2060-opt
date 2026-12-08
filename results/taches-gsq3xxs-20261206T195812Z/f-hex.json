@@ -1,0 +1,47 @@
+{
+  "tache": "f-hex",
+  "correct": true,
+  "detail": "BEEF",
+  "secondes": 17.5,
+  "jetons": 370,
+  "fin": "stop",
+  "prompt": "Convertis le nombre décimal 48879 en hexadécimal majuscule, sans préfixe.",
+  "attendu": "('txt', 'BEEF')",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "**Conversion de 48879 en hexadécimal**\n\nDivisions successives par 16 :\n\n- 48879 ÷ 16 = 3054, reste **15** → F\n- 3054 ÷ 16 = 190, reste **14** → E\n- 190 ÷ 16 = 11, reste **14** → E\n- 11 ÷ 16 = 0, reste **11** → B\n\nEn lisant les restes de bas en haut : **BEEF**\n\nVérification : 11×4096 + 14×256 + 14×16 + 15 = 45056 + 3584 + 224 + 15 = 48879 ✓\n\nRÉPONSE: BEEF",
+          "reasoning_content": "48879 to hex.\n\n48879 / 16 = 3054 remainder 15 (F)\n3054 / 16 = 190 remainder 14 (E)\n190 / 16 = 11 remainder 14 (E)\n11 = B\n\nSo BEEF. Check: B=11, 11*4096 = 45056; E=14*256=3584 → 48640; E=14*16=224 → 48864; F=15 → 48879. Yes."
+        }
+      }
+    ],
+    "created": 1796588253,
+    "model": "C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\models\\GSQ-RCO\\Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 370,
+      "prompt_tokens": 76,
+      "total_tokens": 446,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-bgAy0vJdM2jbnF2m4HYoHWNIYz5An9uP",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 76,
+      "prompt_ms": 1586.034,
+      "prompt_per_token_ms": 20.868868421052632,
+      "prompt_per_second": 47.91826656931692,
+      "predicted_n": 370,
+      "predicted_ms": 15967.435,
+      "predicted_per_token_ms": 43.272181571815715,
+      "predicted_per_second": 23.10953512571055
+    }
+  }
+}

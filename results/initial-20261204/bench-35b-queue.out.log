@@ -1,0 +1,20 @@
+Waiting for both verified Qwen4 model shards.
+Both shards are ready. Waiting for the 4B chat to release VRAM.
+Running llama-cuda\llama-bench.exe -m models/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf -dev CUDA0 -t 8 -fa on -o json -fitt 768 -fitc 4096 -p 128,512 -n 64,128 -r 3
+
+n_prompt n_gen n_gpu_layers tokens/s stddev
+-------- ----- ------------ -------- ------
+     128     0           -1   109,47  22,34
+     512     0           -1   290,96  16,00
+       0    64           -1    17,67   1,94
+       0   128           -1    18,60   0,22
+
+Running llama-vulkan\llama-bench.exe -m models/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf -dev none -t 8 -fa on -o json -ngl 0 -p 128,512 -n 64,128 -r 3
+
+n_prompt n_gen n_gpu_layers tokens/s stddev
+-------- ----- ------------ -------- ------
+     128     0            0    32,05   0,89
+     512     0            0    36,76   0,97
+       0    64            0     8,46   0,13
+       0   128            0     8,44   0,15
+

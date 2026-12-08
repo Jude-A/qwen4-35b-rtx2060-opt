@@ -1,0 +1,10 @@
+{
+  "L": {
+    "surcharges": "%PROD BIN:downloads/phase3b",
+    "court_mediane": 21.947266975857364
+  },
+  "LP": {
+    "surcharges": "%PROD BIN:downloads/phase3b ENV:GGML_SCHED_PRELAUNCH=1",
+    "court_mediane": 22.643011736377144
+  }
+}

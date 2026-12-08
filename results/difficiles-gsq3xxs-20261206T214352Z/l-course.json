@@ -1,0 +1,47 @@
+{
+  "tache": "l-course",
+  "correct": true,
+  "detail": "U",
+  "secondes": 14.2,
+  "jetons": 305,
+  "fin": "stop",
+  "prompt": "Six coureurs P, Q, R, S, T et U terminent une course sans ex æquo. P arrive après R mais avant Q. S arrive juste derrière T. T arrive avant R. U n'est ni premier ni dernier. U arrive juste devant P. R n'est pas premier. Qui arrive quatrième ? Donne seulement la lettre.",
+  "attendu": "('txt', 'U')",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "RÉPONSE: U",
+          "reasoning_content": "Constraints:\n- P after R, P before Q: R < P < Q (position order, earlier = smaller number)\n- S just behind T: S = T+1\n- T before R: T < R\n- U neither first nor last\n- U just before P: U = P - 1\n- R not first\n\nSo chain: T, S=T+1, ..., R, U=P-1, P, Q.\n\nT < R, S = T+1. U = P-1, R < P so R ≤ P-1 = U. R ≠ U so R < U = P-1, so R ≤ P-2.\n\nOrder: T < S = T+1 < R ≤ P-2 < U = P-1 < P < Q.\n\nSo we have positions: T, S, R, U, P, Q — that's 6 distinct entities, and T < S < R < U < P < Q with S = T+1, U = P-1.\n\nPositions 1..6: T=1, S=2, then R, U, P, Q must be 3,4,5,6 with U=P-1: R=3, U=4, P=5, Q=6. Check U not first or last: U=4 ✓. R not first ✓.\n\nFourth is U."
+        }
+      }
+    ],
+    "created": 1796594498,
+    "model": "C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\models\\GSQ-RCO\\Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 305,
+      "prompt_tokens": 122,
+      "total_tokens": 427,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-eFIfvdiHJT5j3CabZggr9r0D2Hq28fI7",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 122,
+      "prompt_ms": 1812.189,
+      "prompt_per_token_ms": 14.854008196721312,
+      "prompt_per_second": 67.32189633641966,
+      "predicted_n": 305,
+      "predicted_ms": 12408.328,
+      "predicted_per_token_ms": 40.81686842105263,
+      "predicted_per_second": 24.499674734581486
+    }
+  }
+}

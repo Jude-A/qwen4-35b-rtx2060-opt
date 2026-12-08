@@ -1,0 +1,21 @@
+{
+  "variante": [
+    "P=@iq2xxs -ub 1024 -ctk q4_0 -ctv q4_0",
+    "G=@gsq3xxs -ub 1024 -ctk q4_0 -ctv q4_0 -ncmoe 37",
+    "U=@iq3xxs -ub 1024 -ctk q4_0 -ctv q4_0 -ncmoe 37"
+  ],
+  "ordre": [
+    "P",
+    "G",
+    "U",
+    "U",
+    "G",
+    "P"
+  ],
+  "modele": "iq2xxs",
+  "jetons": 512,
+  "long": [
+    8192
+  ],
+  "nom": "vitesse-quants"
+}

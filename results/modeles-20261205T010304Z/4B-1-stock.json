@@ -1,0 +1,44 @@
+{
+  "case": "stock",
+  "prompt": "Stock initial 18. Chaque matin on livre 7 pièces, chaque soir on en reçoit 4. Le matin du 4e jour la livraison est doublée si le stock disponible le permet, sinon elle est annulée. Combien reste-t-il après la réception du soir du 4e jour ?",
+  "expected": 13,
+  "correct": false,
+  "seconds": 18.0309999999954,
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "length",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "",
+          "reasoning_content": "Thinking Process:\n\n1.  **Analyze the Request:**\n    *   Initial stock: 18 pieces.\n    *   Daily delivery (morning): 7 pieces.\n    *   Daily receipt (evening): 4 pieces.\n    *   Condition for morning delivery on the 4th day: Doubled (14 pieces) if stock allows, otherwise cancelled (0 pieces).\n    *   \"Stock allows\" condition: Usually means stock + delivery <= some limit? Or does it mean stock doesn't go negative? Or does it mean there's a capacity limit?\n    *   Let's re-read carefully: \"Le matin du 4e jour la livraison est doublée si le stock disponible le permet, sinon elle est annulée.\" (On the morning of the 4th day, the delivery is doubled if the available stock allows it, otherwise it is cancelled.)\n    *   This phrasing is slightly ambiguous. \"Si le stock disponible le permet\" (if the available stock allows it).\n    *   Interpretation A: There is a maximum stock capacity. If current stock + 14 <= Capacity, then deliver 14.\n    *   Interpretation B: There is a minimum stock requirement? Unlikely.\n    *   Interpretation C: It refers to the stock *after* the delivery? No, that doesn't make sense for \"allows\".\n    *   Interpretation D: It refers to the stock *before* the delivery? If stock is sufficient to support the doubled delivery?\n    *   Interpretation E (Most likely in logic puzzles): There is a constraint on the stock level itself. Often, \"stock allows\" implies a capacity limit. However, no capacity limit is given.\n    *   Interpretation F (Alternative): Maybe it means if the stock *after* the delivery doesn't exceed a certain threshold?\n    *   Interpretation G (Literal): \"Si le stock disponible le permet\" might mean if the stock is high enough to *receive* the goods? No.\n    *   Interpretation H (Common puzzle logic): Often implies a maximum stock limit is implied or the stock must not go negative. But doubling delivery usually implies a constraint.\n    *   Wait, let's look at the stock evolution first.\n    *   Day 1:\n        *   Start: 18\n        *   Morning: -7 (Delivery out? \"livre\" usually means delivers/sends out). \"Chaque matin on livre 7 pièces\" -> We deliver 7 pieces. Stock decreases.\n        *   Evening: +4 (Receipt). Stock increases.\n    *   Day 2:\n        *   Start: Previous End\n        *   Morning: -7\n        *   Evening: +4\n    *   Day 3:\n        *   Start: Previous End\n        *   Morning: -7\n        *   Evening: +4\n    *   Day 4:\n        *   Start: Previous End\n        *   Morning: Delivery is doubled (14) IF stock allows. Else 0.\n        *   Evening: +4.\n    *   Question: \"Combien reste-t-il après la réception du soir du 4e jour ?\" (How much remains after the evening receipt of the 4th day?)\n\n    *   Let's calculate the stock flow assuming \"livre\" means stock decreases (delivery to customer).\n    *   Initial: 18.\n    *   Day 1 Morning: 18 - 7 = 11.\n    *   Day 1 Evening: 11 + 4 = 15.\n    *   Day 2 Morning: 15 - 7 = 8.\n    *   Day 2 Evening: 8 + 4 = 12.\n    *   Day 3 Morning: 12 - 7 = 5.\n    *   Day 3 Evening: 5 + 4 = 9.\n    *   Day 4 Morning:\n        *   Standard delivery: 7.\n        *   Condition: \"Livraison est doublée si le stock disponible le permet\" (Delivery is doubled if available stock allows).\n        *   If \"stock allows\" means stock >= 14? Or stock >= 7?\n        *   Usually, in these types of riddles, if there's no explicit capacity limit mentioned, \"stock allows\" might refer to the stock not going negative (which is always true if we start with 18 and subtract 7 three times, we have 5 left).\n        *   However, if the stock is 5, can we deliver 14? No, stock would go negative (-9).\n        *   So, \"stock allows\" likely means \"Current Stock >= Delivery"
+        }
+      }
+    ],
+    "created": 1796432820,
+    "model": "models/Qwen3.5-4B-Q4_K_M.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 1024,
+      "prompt_tokens": 86,
+      "total_tokens": 1110,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-5C0L4vgk0uJALFWeUfSdRL5Hz9uwLB17",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 86,
+      "prompt_ms": 137.429,
+      "prompt_per_token_ms": 1.5980116279069767,
+      "prompt_per_second": 625.777674289997,
+      "predicted_n": 1024,
+      "predicted_ms": 17884.933,
+      "predicted_per_token_ms": 17.482827956989247,
+      "predicted_per_second": 57.19898419524412
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "tache": "f-sigma",
+  "correct": true,
+  "detail": "22140",
+  "secondes": 16.1,
+  "jetons": 339,
+  "fin": "stop",
+  "prompt": "Calcule la somme des k² pour k allant de 1 à 40.",
+  "attendu": "('num', 22140)",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "## Calcul\n\nOn utilise la formule classique :\n\n$$\\sum_{k=1}^{n} k^2 = \\frac{n(n+1)(2n+1)}{6}$$\n\nAvec $n = 40$ :\n\n$$\\sum_{k=1}^{40} k^2 = \\frac{40 \\cdot 41 \\cdot 81}{6}$$\n\n- $40 \\cdot 41 = 1640$\n- $1640 \\cdot 81 = 132\\,840$\n- $132\\,840 / 6 = 22\\,140$\n\n**Vérification rapide :** $40 \\cdot 41 \\cdot 81 = 132840$, et $6 \\cdot 22140 = 132840$ ✓\n\nLa somme des carrés de 1 à 40 vaut donc **22 140**.\n\nRÉPONSE: 22140",
+          "reasoning_content": "Sum of k² from 1 to n = n(n+1)(2n+1)/6 = 40·41·81/6.\n\n40·41 = 1640. 1640·81 = 132840. Divide by 6: 22140.\n\nLet me verify: 132840/6 = 22140. Yes."
+        }
+      }
+    ],
+    "created": 1796588298,
+    "model": "C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\models\\GSQ-RCO\\Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 339,
+      "prompt_tokens": 68,
+      "total_tokens": 407,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-o1IkoZFZkJiThWmVy7tUJJcBeyek0Jmu",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 68,
+      "prompt_ms": 1530.358,
+      "prompt_per_token_ms": 22.505264705882354,
+      "prompt_per_second": 44.43404745817645,
+      "predicted_n": 339,
+      "predicted_ms": 14560.213,
+      "predicted_per_token_ms": 43.077553254437866,
+      "predicted_per_second": 23.213946114661923
+    }
+  }
+}

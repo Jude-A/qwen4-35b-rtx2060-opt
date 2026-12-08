@@ -1,0 +1,21 @@
+{
+  "variante": [
+    "P=%PROD",
+    "M1=%PROD --spec-type draft-mtp --spec-draft-n-max 1 -ot 'blk\\.40\\.ffn_(gate|up|down)_exps=CPU'"
+  ],
+  "ordre": [
+    "P",
+    "M1",
+    "M1",
+    "P",
+    "P",
+    "M1"
+  ],
+  "modele": "gsq3xxs",
+  "jetons": 512,
+  "long": [
+    8192
+  ],
+  "nom": "mtp",
+  "binaire": null
+}

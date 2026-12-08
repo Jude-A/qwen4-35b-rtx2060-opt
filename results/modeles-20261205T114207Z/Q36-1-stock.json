@@ -1,0 +1,44 @@
+{
+  "case": "stock",
+  "prompt": "Stock initial 18. Chaque matin on livre 7 pièces, chaque soir on en reçoit 4. Le matin du 4e jour la livraison est doublée si le stock disponible le permet, sinon elle est annulée. Combien reste-t-il après la réception du soir du 4e jour ?",
+  "expected": 13,
+  "correct": true,
+  "seconds": 90.45299999999406,
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"résultat\": 13}",
+          "reasoning_content": "Here's a thinking process:\n\n1.  **Understand the User's Problem:**\n   - Initial stock: 18 pieces.\n   - Every morning: deliver 7 pieces (stock decreases by 7).\n   - Every evening: receive 4 pieces (stock increases by 4).\n   - Special rule: On the morning of the 4th day, the delivery is doubled (i.e., 14 pieces) if the available stock allows it, otherwise it's cancelled.\n   - Question: How many pieces remain after the evening reception of the 4th day?\n   - Output format: JSON with key \"résultat\".\n\n2.  **Define the Timeline & Operations:**\n   Let's track the stock day by day.\n   - Day 1 Morning: Start with 18. Deliver 7. Stock = 18 - 7 = 11.\n   - Day 1 Evening: Receive 4. Stock = 11 + 4 = 15.\n   - Day 2 Morning: Deliver 7. Stock = 15 - 7 = 8.\n   - Day 2 Evening: Receive 4. Stock = 8 + 4 = 12.\n   - Day 3 Morning: Deliver 7. Stock = 12 - 7 = 5.\n   - Day 3 Evening: Receive 4. Stock = 5 + 4 = 9.\n   - Day 4 Morning: Special rule applies. Normally deliver 7, but doubled to 14. Check if stock >= 14. Current stock is 9. 9 < 14, so delivery is cancelled. Stock remains 9.\n   - Day 4 Evening: Receive 4. Stock = 9 + 4 = 13.\n\n   Wait, let's double-check the interpretation of \"livraison est doublée si le stock disponible le permet, sinon elle est annulée.\"\n   - \"livraison\" refers to the morning delivery.\n   - Normally 7, doubled means 14.\n   - \"si le stock disponible le permet\" means if stock >= 14.\n   - On Day 4 morning, stock is 9. So 9 < 14, delivery cancelled. Stock stays 9.\n   - Evening: receive 4. Stock becomes 13.\n\n   Let's re-read carefully: \"Chaque matin on livre 7 pièces, chaque soir on en reçoit 4. Le matin du 4e jour la livraison est doublée si le stock disponible le permet, sinon elle est annulée.\"\n   This implies:\n   Day 1: M: -7, E: +4\n   Day 2: M: -7, E: +4\n   Day 3: M: -7, E: +4\n   Day 4: M: -14 (if possible), E: +4\n   Initial: 18\n\n   Let's simulate step-by-step:\n   Start: 18\n   D1M: 18 - 7 = 11\n   D1E: 11 + 4 = 15\n   D2M: 15 - 7 = 8\n   D2E: 8 + 4 = 12\n   D3M: 12 - 7 = 5\n   D3E: 5 + 4 = 9\n   D4M: Check stock (9) vs required (14). 9 < 14, so cancelled. Stock = 9.\n   D4E: 9 + 4 = 13.\n\n   Result: 13.\n\n   Let's consider alternative interpretations:\n   - Could \"livraison est doublée\" mean the *net* change is doubled? Unlikely. It says \"livraison\" (delivery), which is the morning event.\n   - Could \"stock disponible\" refer to the stock *before* the morning delivery? Yes, that's standard.\n   - Could the doubling apply to the *evening* receipt? No, \"livraison\" is morning.\n   - What if \"livraison est doublée\" means instead of -7, it's -14? Yes.\n   - What if the condition \"si le stock disponible le permet\" means if stock >= 7? No, it says \"doublée\", so it implies checking for 14.\n   - Could it mean that if stock >= 7, it delivers 14? That's what I did.\n   - Let's check if stock ever drops below 0. It doesn't.\n   - Is there any trick with \"4e jour\"? Day 1, 2, 3 are normal. Day 4 is special.\n   - Calculation seems solid.\n\n   Let's quickly verify with a different approach:\n   Net change per day normally: -7 + 4 = -3.\n   After 3 days: 18 + 3*(-3) = 18 - 9 = 9. Matches.\n   Day 4 morning: try to deliver 14. Stock is 9. Fails. Stock remains 9.\n   Day 4 evening: +4. Stock = 13.\n   Result: 13.\n\n   What if \"livraison est doublée\" means the *amount delivered* becomes 14, but if stock < 14, it delivers whatever is available? The problem says \"sinon elle est annulée\" (otherwise it is cancelled), so it's all or nothing.\n   So 13 is correct.\n\n   Let's consider if \"livraison\" could refer to the evening receipt? No, \"livre\" is morning, \"reçoit\" is evening.\n   Could \"stock disponible\" mean stock after the morning delivery? No, that wouldn't make sense for a condition.\n   Could the doubling apply to the *net* flow? Unlikely.\n   Could \"4e jour\" mean after 4 full days? The question says \"Le matin du 4e jour\", so it's clear.\n\n   One minor point: Sometimes these puzzles imply that if the stock is insufficient for the doubled amount, maybe it delivers the normal amount? But it explicitly says \"sinon elle est annulée\", so it's cancelled entirely.\n\n   Let's double check the exact wording: \"Le matin du 4e jour la livraison est doublée si le stock disponible le permet, sinon elle est annulée.\"\n   This is unambiguous.\n\n   Calculation:\n   Start: 18\n   J1M: 11\n   J1S: 15\n   J2M: 8\n   J2S: 12\n   J3M: 5\n   J3S: 9\n   J4M: 9 < 14 -> annulée -> 9\n   J4S: 9 + 4 = 13\n\n   Result is 13.\n\n   Format: JSON with key \"résultat\".\n   {\"résultat\": 13}\n\n   Wait, is there any chance \"livraison\" refers to the evening receipt? \"Chaque matin on livre 7 pièces, chaque soir on en reçoit 4.\" So livraison = morning. Correct.\n   Could \"stock disponible\" mean the stock *after* the morning delivery? No.\n   Could it be a trick question where \"livraison est doublée\" means the *evening* receipt is doubled? No.\n   Could it be that the doubling applies to the *total* daily change? No.\n\n   Let's consider if \"livraison\" means the *outflow*, and doubling it means -14. Yes.\n   What if the stock is exactly 14? It would proceed. Here it's 9.\n   All good.\n\n   Final check of the math:\n   18 - 7 = 11\n   11 + 4 = 15\n   15 - 7 = 8\n   8 + 4 = 12\n   12 - 7 = 5\n   5 + 4 = 9\n   9 - 14 (cancelled) = 9\n   9 + 4 = 13.\n\n   Result: 13.\n   JSON: {\"résultat\": 13}\n   I will output exactly that.\n   One thing: sometimes these problems come from a known source or have a specific trick. But the logic is straightforward.\n   Could \"livraison est doublée\" mean that instead of delivering 7, they deliver 14, but if stock < 14, they deliver 7? The text says \"sinon elle est annulée\", so no.\n   Could \"stock disponible\" refer to the stock *before* the morning of day 4? Yes, that's 9.\n   All consistent.\n\n   I'll produce the JSON.\n   One minor consideration: JSON requires numbers to be unquoted. So `{\"résultat\": 13}`.\n   The prompt says \"Réponds uniquement en JSON avec la clé \"résultat\".\"\n   I will strictly follow that.\n   Done. \n   Self-Correction/Verification during thought:\n   Let's re-read carefully: \"Chaque matin on livre 7 pièces, chaque soir on en reçoit 4.\"\n   Day 1: M: -"
+        }
+      }
+    ],
+    "created": 1796471499,
+    "model": "C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\models\\Qwen3.6-35B-A3B-UD-IQ3_S.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 2059,
+      "prompt_tokens": 86,
+      "total_tokens": 2145,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-bXK93KMDrbjxX0EIiF6ch8ff6RFk9Em8",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 86,
+      "prompt_ms": 1324.877,
+      "prompt_per_token_ms": 15.405546511627906,
+      "prompt_per_second": 64.9116861414305,
+      "predicted_n": 2059,
+      "predicted_ms": 89133.245,
+      "predicted_per_token_ms": 43.310614674441204,
+      "predicted_per_second": 23.089028117398847
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "tache": "cr-solde",
+  "correct": true,
+  "detail": "4380",
+  "secondes": 5.3,
+  "jetons": 90,
+  "fin": "stop",
+  "prompt": "Compte rendu de la réunion du 14 mars. Présents : Mme Ferrand (présidente), M. Okafor (trésorier), Mme Lindqvist, M. Barre. Le trésorier annonce un solde de 4 380 € au 1er mars, après paiement de la salle (650 €). La subvention municipale de 1 200 € est attendue pour avril mais n'est pas encore versée. Mme Lindqvist propose d'acheter un vidéoprojecteur à 540 € ; la décision est reportée à la prochaine réunion faute de quorum sur ce point, M. Barre ayant dû partir à 19 h 40. La date de la fête annuelle est fixée au samedi 21 juin ; Mme Ferrand se charge de la déclaration en mairie. Prochaine réunion : le 11 avril à 18 h 30.\n\nQuel était le solde en euros au 1er mars, selon le trésorier ?",
+  "attendu": "('num', 4380)",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Le trésorier, M. Okafor, a annoncé un solde de **4 380 €** au 1er mars, après paiement de la salle (650 €). La subvention municipale de 1 200 €, attendue en avril, n'était pas encore versée à cette date.\n\nRÉPONSE: 4380",
+          "reasoning_content": "The answer: 4380 €."
+        }
+      }
+    ],
+    "created": 1796588817,
+    "model": "C:\\Users\\andre\\Documents\\Codex\\2026-12-04\\https-github-com-nbald-llama-cpp\\models\\UD-IQ2_XXS\\Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 90,
+      "prompt_tokens": 270,
+      "total_tokens": 360,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-4TGX2nxPi7BoeLhdHO5mbjGHTKWwms8G",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 270,
+      "prompt_ms": 1945.163,
+      "prompt_per_token_ms": 7.204307407407407,
+      "prompt_per_second": 138.80584814743034,
+      "predicted_n": 90,
+      "predicted_ms": 3373.984,
+      "predicted_per_token_ms": 37.90993258426966,
+      "predicted_per_second": 26.378311219021786
+    }
+  }
+}

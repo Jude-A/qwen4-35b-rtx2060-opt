@@ -1,0 +1,47 @@
+{
+  "tache": "c-planning",
+  "correct": true,
+  "detail": "[]",
+  "secondes": 40.9,
+  "jetons": 1108,
+  "fin": "stop",
+  "prompt": "Écris `planning(intervalles)` : chaque intervalle est un tuple (debut, fin, poids) d'entiers représentant [debut, fin) avec debut < fin et poids > 0. Deux intervalles sont compatibles s'ils ne se chevauchent pas (ils peuvent se toucher : [1,3) et [3,5) sont compatibles). Renvoie le poids total maximal d'un ensemble d'intervalles deux à deux compatibles (0 pour une liste vide).",
+  "attendu": "('code', 'planning', [('[(1, 3, 5), (2, 5, 6), (4, 6, 5), (6, 7, 4), (5, 8, 11), (7, 9, 2)]', 17), ('[]', 0), ('[(0, 10, 3), (0, 5, 2), (5, 10, 2)]', 4), ('[(1, 2, 1), (1, 2, 5), (2, 3, 1)]', 6), ('[(3, 8, 9), (0, 4, 4), (7, 12, 6), (11, 13, 2), (4, 7, 3), (8, 11, 4)]', 15)])",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\nfrom bisect import bisect_right\n\n\ndef planning(intervalles):\n    \"\"\"\n    Renvoie le poids total maximal d'un ensemble d'intervalles deux à deux\n    compatibles.\n\n    Chaque intervalle est un tuple (debut, fin, poids) representant [debut, fin)\n    avec debut < fin et poids > 0. Deux intervalles sont compatibles s'ils ne\n    se chevauchent pas (ils peuvent se toucher). Renvoie 0 pour une liste vide.\n\n    Complexite : O(n log n).\n    \"\"\"\n    if not intervalles:\n        return 0\n\n    # Tri par fin croissante (et par debut en cas d'ex aequo) :\n    # le choix glouton \"on traite les intervalles par ordre de fin\" est optimal.\n    intervals = sorted(intervalles, key=lambda iv: (iv[1], iv[0]))\n    n = len(intervals)\n    ends = [iv[1] for iv in intervals]\n\n    # dp[i] = poids maximal atteignable en ne considerant que les i premiers\n    # intervalles (tries par fin).\n    dp = [0] * (n + 1)\n\n    for i in range(1, n + 1):\n        debut, _, poids = intervals[i - 1]\n        # Nombre d'intervalles parmi les i-1 premiers qui finissent <= debut,\n        # c'est-a-dire les intervalles compatibles avec le courant.\n        j = bisect_right(ends, debut, 0, i - 1)\n        dp[i] = max(dp[i - 1], dp[j] + poids)\n\n    return dp[n]\n```",
+          "reasoning_content": "The user wants a function `planning(intervalles)` that computes the maximum total weight of a set of pairwise compatible intervals (weighted interval scheduling). Standard DP: sort by end, then dp over sorted intervals.\n\nImplementation: sort intervals by end (or by end then start). Then dp[i] = max(dp[i-1], weight_i + dp[j]) where j is the last interval with end <= start_i. Use binary search.\n\nLet me write:\n\n```python\ndef planning(intervalles):\n    if not intervalles:\n        return 0\n    intervals = sorted(intervalles, key=lambda t: (t[1], t[0]))\n    ends = [t[1] for t in intervals]\n    n = len(intervals)\n    dp = [0] * (n + 1)\n    for i in range(1, n + 1):\n        debut, fin, poids = intervals[i - 1]\n        # find last index j (1-based) with ends[j-1] <= debut\n        j = bisect_right(ends, debut, 0, i - 1)\n        dp[i] = max(dp[i - 1], dp[j] + poids)\n    return dp[n]\n```\n\nWait, bisect_right(ends, debut, hi=i-1) gives number of ends among first i-1 that are <= debut. Since intervals sorted by end, ends[0..i-2] are the ends of previous intervals. bisect_right returns count of elements <= debut, which is j (1-based count). dp[j] is max weight using first j intervals. Correct.\n\nNote: intervals sorted by (end, start) — but for the bisect we need ends sorted, which they are.\n\nEdge: duplicates fine.\n\nAlso handle possible non-tuple? Just tuples.\n\nLet me also consider that intervals might be given as lists; use indexing.\n\nWrite final code with docstring.\n\nAlso maybe handle the case where the input contains intervals with debut >= fin? Spec says debut < fin, so no need.\n\nLet me write it cleanly.\n\n```python\nfrom bisect import bisect_right\n\n\ndef planning(intervalles):\n    \"\"\"Retourne le poids total maximal d'un ensemble d'intervalles\n    deux à deux compatibles (intervalles = tuples (debut, fin, poids),\n    intervalle = [debut, fin)).\"\"\"\n    if not intervalles:\n        return 0\n\n    intervals = sorted(intervalles, key=lambda iv: (iv[1], iv[0]))\n    n = len(intervals)\n    ends = [iv[1] for iv in intervals]\n    dp = [0] * (n + 1)\n\n    for i in range(1, n + 1):\n        debut, _, poids = intervals[i - 1]\n        j = bisect_right(ends, debut, 0, i - 1)  # nb d'intervalles finissant <= debut\n        dp[i] = max(dp[i - 1], dp[j] + poids)\n\n    return dp[n]\n```\n\nThat's O(n log n). Good.\n\nMaybe add a small test example in comment? The user asked only for the function. I'll give just the code block, maybe with brief note. They said \"Donne uniquement la fonction Python complète ... dans un bloc ```python.\" So just the block."
+        }
+      }
+    ],
+    "created": 1796593187,
+    "model": "C:\\Users\\andre\\Documents\\Codex\\2026-12-04\\https-github-com-nbald-llama-cpp\\models\\UD-IQ2_XXS\\Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 1108,
+      "prompt_tokens": 148,
+      "total_tokens": 1256,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-UpTjKaER7sn2XAWl8SHqrZv5OIYkHiq4",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 148,
+      "prompt_ms": 1605.088,
+      "prompt_per_token_ms": 10.845189189189188,
+      "prompt_per_second": 92.20678243186667,
+      "predicted_n": 1108,
+      "predicted_ms": 39179.774,
+      "predicted_per_token_ms": 35.39274977416441,
+      "predicted_per_second": 28.254374310581785
+    }
+  }
+}

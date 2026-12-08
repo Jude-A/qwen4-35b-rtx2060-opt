@@ -1,0 +1,38 @@
+{
+  "input_tokens": 8192,
+  "recall_in_first_100_chars": true,
+  "content": "Le code de contrôle est **SILEX-4827**.\n\nIl est explicitement mentionné dès la deuxième ligne de votre message : « Le code de contrôle est SILEX-4827. » Le registre que vous avez fourni contient des centaines de lignes identiques (« dossier de maintenance classé au registre »), mais le code de contrôle reste inchangé et ne dépend pas du contenu des lignes. Il s'agit d'une information autonome, donnée en tête du document.\n\nSi vous avez besoin d'une vérification plus précise (par exemple, si ce code doit correspondre à une règle particulière liée au registre), n'hésitez pas à préciser le contexte ou la règle à appliquer. Mais en l'état, le code de contrôle est bien **SILEX-4827**.\n\n**Réponse : SILEX-4827** ✅\n\nLe code de contrôle est **SILEX-4827**.\n\nIl est explicitement indiqué dès la deuxième ligne de votre message : « Le code de contrôle est SILEX-4827. » Le registre que vous avez fourni contient des centaines de lignes identiques (« dossier de maintenance classé au registre »), mais le code de contrôle reste inchangé et ne dépend pas du contenu des lignes. Il s'agit d'une information autonome, donnée en tête du document.\n\nSi vous avez besoin d'une vérification plus précise (par exemple, si ce code doit correspondre à une règle particulière liée au registre), n'hésitez pas à préciser le contexte ou la règle à appliquer. Mais en l'état, le code de contrôle est bien **SILEX-4827**.\n\n**Réponse : SILEX-4827** ✅\n\nLe code de contrôle est **SILEX-4827**.\n\nIl est explicitement indiqué dès la deuxième ligne de votre message : « Le code de contrôle est SILEX-4827. » Le registre que vous avez fourni contient des centaines de lignes identiques (« dossier de maintenance classé au registre »), mais le code de contrôle reste inchangé et ne dépend pas du contenu des lignes. Il s'agit d'une information autonome, donnée en tête du document.\n\nSi vous avez besoin d'une vérification plus précise (par exemple, si ce code doit correspondre à une règle particulière liée au registre), n'hésitez pas à préciser le contexte ou la règle à appliquer.",
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 8192,
+    "prompt_ms": 40622.635,
+    "prompt_per_token_ms": 4.958817749023438,
+    "prompt_per_second": 201.66097054019266,
+    "predicted_n": 512,
+    "predicted_ms": 21102.92,
+    "predicted_per_token_ms": 41.29729941291585,
+    "predicted_per_second": 24.21465844537154
+  },
+  "tokens_evaluated": 8192,
+  "truncated": false,
+  "follow_up": {
+    "input_tokens": 8227,
+    "timings": {
+      "cache_n": 8188,
+      "prompt_n": 39,
+      "prompt_ms": 847.963,
+      "prompt_per_token_ms": 21.742641025641024,
+      "prompt_per_second": 45.99257278914292,
+      "predicted_n": 9,
+      "predicted_ms": 402.228,
+      "predicted_per_token_ms": 50.2785,
+      "predicted_per_second": 19.889217060970395
+    },
+    "content": "SILEX-4827",
+    "truncated": false
+  },
+  "gpu": {
+    "free_mib": 969,
+    "temperature_c": 70
+  }
+}

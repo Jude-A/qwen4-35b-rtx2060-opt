@@ -1,0 +1,101 @@
+{
+  "label": "2-C32",
+  "model": "gsq3xxs",
+  "flags": [
+    "-c",
+    "73728",
+    "-ctk",
+    "q4_0",
+    "-ctv",
+    "q4_0",
+    "-ub",
+    "1024",
+    "--lazy-mode",
+    "on",
+    "--cache-ram",
+    "0",
+    "--reasoning-budget",
+    "2048",
+    "-t",
+    "12",
+    "-np",
+    "1",
+    "-fa",
+    "on",
+    "--fit",
+    "off",
+    "-ngl",
+    "99",
+    "--moe-cache-mib",
+    "1024",
+    "--moe-cache-cpu-share",
+    "0.95",
+    "-ot",
+    "blk\\.(0|[2-9]|[12][0-9]|3[0-6])\\.ffn_(gate|up|down)_exps=CPU"
+  ],
+  "env": {
+    "GGML_CUDA_GRAPH_CHUNK_SIZE": "32"
+  },
+  "vram_apres_chargement": {
+    "free_mib": 508,
+    "temperature_c": 71
+  },
+  "court": {
+    "jetons_s": 24.497664504149686,
+    "samples": {
+      "analyse": {
+        "usage": {
+          "completion_tokens": 512,
+          "prompt_tokens": 176,
+          "total_tokens": 688,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 176,
+          "prompt_ms": 2494.067,
+          "prompt_per_token_ms": 14.170835227272727,
+          "prompt_per_second": 70.5674707215163,
+          "predicted_n": 512,
+          "predicted_ms": 20951.964,
+          "predicted_per_token_ms": 41.00188649706458,
+          "predicted_per_second": 24.389121707158335
+        },
+        "finish": "length"
+      },
+      "code": {
+        "usage": {
+          "completion_tokens": 512,
+          "prompt_tokens": 111,
+          "total_tokens": 623,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 111,
+          "prompt_ms": 1833.904,
+          "prompt_per_token_ms": 16.52165765765766,
+          "prompt_per_second": 60.526614261160894,
+          "predicted_n": 512,
+          "predicted_ms": 20847.939,
+          "predicted_per_token_ms": 40.798315068493146,
+          "predicted_per_second": 24.510816153097917
+        },
+        "finish": "length"
+      }
+    },
+    "memoire": {
+      "ram_dispo_min_mo": 3419.0,
+      "pages_lues_total": 107,
+      "pages_lues_max_s": 24
+    },
+    "vram": {
+      "free_mib": 320,
+      "temperature_c": 74
+    }
+  }
+}

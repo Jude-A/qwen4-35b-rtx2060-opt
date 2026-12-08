@@ -1,0 +1,24 @@
+{
+  "kvrows": {
+    "vram_init": {
+      "used_mib": 5512,
+      "free_mib": 444,
+      "temp_c": 66
+    },
+    "runs": [
+      {
+        "length": 250000,
+        "prefill_s": 818.37,
+        "prefill_tps": 305.5,
+        "decode_tps": 18.87,
+        "recall": true,
+        "content": "Le code de contrôle est **SILEX-4827**.\n\nLe registre que vous avez soumis est entièrement uniforme : chaque ligne contient la mention identique « dossier de maintenance classé au registre », sans aucune variation de contenu, de date, de référence ou de signature. Le document est également structuré de manière répétitive, les numéros de ligne recommençant cycliquement de 00000 à 00499, ce qui suggère un fichier généré automatiquement ou un enregistrement en boucle. Le code de contrôle SILEX-4827 figure en tête du document, ce qui en fait le seul élément distinctif et identifiable de l'ensemble. Sans instruction complémentaire de votre part, je ne peux pas déterminer quelle action spécifique vous souhaitez accomplir avec ce registre — n'hésitez pas à préciser votre demande.\n\n**Résumé des actions possibles :**\n- **Vérification** : confirmer la présence et la forme du code de contrôle (SILEX-4827 est bien présent en en-tête).\n- **Analyse structurelle** : le registre est uniformément répétitif, sans données différenciantes entre les lignes.\n- **Recherche d'an",
+        "vram": {
+          "used_mib": 5680,
+          "free_mib": 276,
+          "temp_c": 75
+        }
+      }
+    ]
+  }
+}

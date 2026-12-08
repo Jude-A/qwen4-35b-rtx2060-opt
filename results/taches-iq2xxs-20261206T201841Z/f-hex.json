@@ -1,0 +1,47 @@
+{
+  "tache": "f-hex",
+  "correct": true,
+  "detail": "BEEF",
+  "secondes": 12.5,
+  "jetons": 322,
+  "fin": "stop",
+  "prompt": "Convertis le nombre décimal 48879 en hexadécimal majuscule, sans préfixe.",
+  "attendu": "('txt', 'BEEF')",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "48879 ÷ 16 = 3054 reste 15 → F\n3054 ÷ 16 = 190 reste 14 → E\n190 ÷ 16 = 11 reste 14 → E\n11 ÷ 16 = 0 reste 11 → B\n\nVérification : B×4096 + E×256 + E×16 + F = 45056 + 3584 + 224 + 15 = 48879 ✓\n\nRÉPONSE: BEEF",
+          "reasoning_content": "We need to convert 48879 to hexadecimal uppercase.\n\n48879 / 16 = 3054 remainder 15 (F)\n3054 / 16 = 190 remainder 14 (E)\n190 / 16 = 11 remainder 14 (E)\n11 / 16 = 0 remainder 11 (B)\n\nSo BEEF.\n\nCheck: B=11, 11*4096 = 45056; E=14*256=3584 → 48640; E=14*16=224 → 48864; F=15 → 48879. Correct."
+        }
+      }
+    ],
+    "created": 1796589184,
+    "model": "C:\\Users\\andre\\Documents\\Codex\\2026-12-04\\https-github-com-nbald-llama-cpp\\models\\UD-IQ2_XXS\\Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 322,
+      "prompt_tokens": 76,
+      "total_tokens": 398,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-BUOf9PiL3KtkGASSbfkXgoh6hiJbiPpp",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 76,
+      "prompt_ms": 1224.218,
+      "prompt_per_token_ms": 16.10813157894737,
+      "prompt_per_second": 62.08044645643177,
+      "predicted_n": 322,
+      "predicted_ms": 11240.394,
+      "predicted_per_token_ms": 35.016803738317755,
+      "predicted_per_second": 28.557717816653042
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "case": "planning",
+  "prompt": "Projet à t=0. A dure 7 minutes. B dure 6 et peut commencer 3 minutes après le début de A. C dure 4 et attend A et B. D dure 2 et attend A. E dure 3 et attend C et D. Ressources indépendantes. À quelle minute finit E au plus tôt ?",
+  "expected": 16,
+  "correct": true,
+  "seconds": 76.90600000000268,
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```json\n{\n  \"résultat\": 16\n}\n```",
+          "reasoning_content": "Here's a thinking process that leads to the solution:\n\n1.  **Understand the Goal:** The objective is to determine the earliest finish time (in minutes) for Project E, given a set of tasks with durations and dependencies. The output must be in JSON format with the key \"résultat\".\n\n2.  **Analyze the Tasks and Constraints:**\n    *   **Start Time ($t=0$):** All independent tasks can start at 0 unless constrained.\n    *   **Task A:**\n        *   Duration: 7 minutes.\n        *   Dependencies: None (starts at $t=0$).\n    *   **Task B:**\n        *   Duration: 6 minutes.\n        *   Dependencies: Can start 3 minutes after the *beginning* of A.\n    *   **Task C:**\n        *   Duration: 4 minutes.\n        *   Dependencies: Must wait for A *and* B to finish.\n    *   **Task D:**\n        *   Duration: 2 minutes.\n        *   Dependencies: Must wait for A to finish.\n    *   **Task E:**\n        *   Duration: 3 minutes.\n        *   Dependencies: Must wait for C *and* D to finish.\n    *   **Resources:** Independent (no resource contention, only logical dependencies matter).\n\n3.  **Step-by-Step Calculation:**\n\n    *   **Task A:**\n        *   Start: $t=0$.\n        *   Duration: 7.\n        *   Finish: $0 + 7 = 7$.\n\n    *   **Task B:**\n        *   Constraint: Can start 3 minutes after the beginning of A.\n        *   Beginning of A: $t=0$.\n        *   Earliest Start: $0 + 3 = 3$.\n        *   Duration: 6.\n        *   Finish: $3 + 6 = 9$.\n\n    *   **Task C:**\n        *   Dependencies: Finish of A ($t=7$) AND Finish of B ($t=9$).\n        *   Earliest Start: $\\max(7, 9) = 9$.\n        *   Duration: 4.\n        *   Finish: $9 + 4 = 13$.\n\n    *   **Task D:**\n        *   Dependencies: Finish of A ($t=7$).\n        *   Earliest Start: 7.\n        *   Duration: 2.\n        *   Finish: $7 + 2 = 9$.\n\n    *   **Task E:**\n        *   Dependencies: Finish of C ($t=13$) AND Finish of D ($t=9$).\n        *   Earliest Start: $\\max(13, 9) = 13$.\n        *   Duration: 3.\n        *   Finish: $13 + 3 = 16$.\n\n4.  **Verification:**\n    *   Path 1 (A -> C -> E): $0 \\to 7 \\to 9 \\to 13 \\to 16$.\n    *   Path 2 (A -> D -> E): $0 \\to 7 \\to 9 \\to 13 \\to 16$.\n    *   Path 3 (B -> C -> E): $3 \\to 9 \\to 13 \\to 16$.\n\n    Wait, let's re-read the dependency for B carefully. \"B ... peut commencer 3 minutes après le début de A\".\n    Start of A = 0.\n    Start of B = 3.\n    Finish of B = 3 + 6 = 9.\n    Correct.\n\n    Dependency for C: \"attend A et B\".\n    Finish A = 7.\n    Finish B = 9.\n    Start C = 9.\n    Finish C = 9 + 4 = 13.\n    Correct.\n\n    Dependency for D: \"attend A\".\n    Finish A = 7.\n    Start D = 7.\n    Finish D = 7 + 2 = 9.\n    Correct.\n\n    Dependency for E: \"attend C et D\".\n    Finish C = 13.\n    Finish D = 9.\n    Start E = 13.\n    Finish E = 13 + 3 = 16.\n    Correct.\n\n5.  **Final Result:** 16.\n\n6.  **Formatting:**\n    The user requested JSON with the key \"résultat\".\n\n    ```json\n    {\n      \"résultat\": 16\n    }\n    ```\n\n7.  **Final Check of the Prompt:**\n    *   \"Projet à t=0\" -> Start at 0.\n    *   \"A dure 7\" -> A finishes at 7.\n    *   \"B dure 6 et peut commencer 3 minutes après le début de A\" -> B starts at 3, finishes at 9.\n    *   \"C dure 4 et attend A et B\" -> C starts at max(7, 9) = 9, finishes at 13.\n    *   \"D dure 2 et attend A\" -> D starts at 7, finishes at 9.\n    *   \"E dure 3 et attend C et D\" -> E starts at max(13, 9) = 13, finishes at 16.\n    *   \"Ressources indépendantes\" -> No resource conflicts.\n    *   \"À quelle minute finit E au plus tôt ?\" -> 16.\n    *   \"Réponds uniquement en JSON avec la clé \"résultat\".\" -> Output format check.\n\n    Everything looks solid.\n\n8.  **Construct Output:**\n    ```json\n    {\n      \"résultat\": 16\n    }\n    ```"
+        }
+      }
+    ],
+    "created": 1796471124,
+    "model": "C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\models\\Qwen3.6-35B-A3B-UD-IQ3_S.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 1319,
+      "prompt_tokens": 94,
+      "total_tokens": 1413,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-2yguWyK4StzgFx5a7C844fKo3XeLm7HN",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 94,
+      "prompt_ms": 1554.23,
+      "prompt_per_token_ms": 16.53436170212766,
+      "prompt_per_second": 60.480109121558584,
+      "predicted_n": 1319,
+      "predicted_ms": 75336.509,
+      "predicted_per_token_ms": 57.15971851289834,
+      "predicted_per_second": 17.494837728676806
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "tache": "c-chevauch",
+  "correct": true,
+  "detail": "[]",
+  "secondes": 14.0,
+  "jetons": 335,
+  "fin": "stop",
+  "prompt": "Écris `fusion(intervalles)` qui prend une liste de paires [début, fin] (entiers, fin > début) et renvoie la liste triée des intervalles fusionnés ; deux intervalles qui se touchent ([1,3] et [3,5]) sont fusionnés.",
+  "attendu": "('code', 'fusion', [('[[1,3],[2,6],[8,10],[15,18]]', [[1, 6], [8, 10], [15, 18]]), ('[[1,4],[4,5]]', [[1, 5]]), ('[]', []), ('[[5,6],[1,2]]', [[1, 2], [5, 6]]), ('[[1,10],[2,3],[4,5]]', [[1, 10]])])",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\ndef fusion(intervalles):\n    \"\"\"Fusionne une liste de paires [début, fin] en intervalles fusionnés triés.\n\n    Deux intervalles qui se touchent (ex. [1, 3] et [3, 5]) sont fusionnés.\n    \"\"\"\n    if not intervalles:\n        return []\n\n    paires = sorted((int(debut), int(fin)) for debut, fin in intervalles)\n\n    fusionnes = []\n    for debut, fin in paires:\n        if fusionnes and debut <= fusionnes[-1][1]:\n            fusionnes[-1][1] = max(fusionnes[-1][1], fin)\n        else:\n            fusionnes.append([debut, fin])\n\n    return fusionnes\n```",
+          "reasoning_content": "The user wants a function `fusion(intervalles)` that takes a list of pairs [start, end] and returns the sorted list of merged intervals. Touching intervals merge.\n\nWrite clean Python.\n\n```python\ndef fusion(intervalles):\n    if not intervalles:\n        return []\n    paires = sorted((int(a), int(b)) for a, b in intervalles)\n    resultat = []\n    for debut, fin in paires:\n        if resultat and debut <= resultat[-1][1]:\n            resultat[-1][1] = max(resultat[-1][1], fin)\n        else:\n            resultat.append([debut, fin])\n    return resultat\n```\n\nShould return list of lists presumably. Provide just the function."
+        }
+      }
+    ],
+    "created": 1796588856,
+    "model": "C:\\Users\\andre\\Documents\\Codex\\2026-12-04\\https-github-com-nbald-llama-cpp\\models\\UD-IQ2_XXS\\Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 335,
+      "prompt_tokens": 108,
+      "total_tokens": 443,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-3yCYiQ27jOuOmLbPC9hebymcSlqNlOwI",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 108,
+      "prompt_ms": 1397.804,
+      "prompt_per_token_ms": 12.94262962962963,
+      "prompt_per_second": 77.26405132622313,
+      "predicted_n": 335,
+      "predicted_ms": 12464.5,
+      "predicted_per_token_ms": 37.3188622754491,
+      "predicted_per_second": 26.796100926631635
+    }
+  }
+}

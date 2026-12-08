@@ -1,0 +1,47 @@
+{
+  "tache": "l-maisons",
+  "correct": true,
+  "detail": "David",
+  "secondes": 46.3,
+  "jetons": 1335,
+  "fin": "stop",
+  "prompt": "Quatre maisons alignées sont numérotées de 1 à 4 de gauche à droite. Elles sont rouge, verte, bleue et jaune ; leurs habitants sont Alice, Bruno, Chloé et David ; chacun boit une boisson différente parmi thé, café, lait et eau. La maison verte est immédiatement à gauche de la bleue. La maison jaune est à une extrémité. Alice habite la maison rouge. David n'habite pas à côté d'Alice. Le buveur de café habite la maison verte. Bruno boit du thé. Chloé habite immédiatement à droite du buveur de lait. Le buveur d'eau habite la maison jaune. La maison verte n'est pas la maison 1. Qui boit de l'eau ? Donne seulement le prénom.",
+  "attendu": "('txt', 'David')",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "**Raisonnement rapide :**\n\n- La verte n'est pas la maison 1 et est immédiatement à gauche de la bleue → (verte, bleue) = (2,3) ou (3,4).\n- Si (3,4) : la jaune doit être en 1, la rouge en 2, Alice en 2, David en 4 (pas adjacent à Alice). Café en 3, eau en 1. Le lait doit être en 2 (sinon Chloé serait en 5), donc Chloé en 3 — contradiction avec Alice en 2. Ce cas est impossible.\n- Si (2,3) : la jaune est en 1 ou 4.\n  - Jaune en 1, rouge en 4 : Alice en 4, David en 1 ou 2. Café en 2, eau en 1. Le lait doit être en 3 (le 4 donnerait Chloé en 5), donc Chloé en 4 — contradiction avec Alice. Impossible.\n  - Jaune en 4, rouge en 1 : Alice en 1, David en 3 ou 4. Café en 2, eau en 4. Le lait doit être en 1 (le 3 donnerait Chloé en 4, mais alors Bruno devrait être en 1 avec Alice). Donc lait en 1 (Alice), Chloé en 2, Bruno boit le thé en 3, David en 4 boit l'eau.\n\nRÉPONSE: David",
+          "reasoning_content": "Houses 1-4. Green immediately left of blue. Yellow at an end (1 or 4). Green not house 1.\n\nGreen immediately left of blue: possible (green,blue) pairs: (1,2),(2,3),(3,4). Green not 1, so (2,3) or (3,4).\n\nYellow at end: house 1 or 4.\n\nCase green=2, blue=3: remaining houses 1 and 4 for red and yellow. Yellow at end: both 1 and 4 are ends. So yellow=1 or 4, red the other.\n\nCase green=3, blue=4: remaining houses 1,2 for red and yellow. Yellow must be at end → yellow=1, red=2.\n\nAlice in red house. David not adjacent to Alice.\n\nCase A: green=2, blue=3, yellow=1, red=4. Alice in house 4. David not adjacent to 4 → David not in 3. So David in 1 or 2. Bruno and Chloé fill remaining.\nCase A2: green=3, blue=4, yellow=1, red=2. Alice in house 2. David not adjacent to 2 → David not in 1 or 3 → David in 4.\n\nNow drinks: coffee in green house. Bruno drinks tea. Water in yellow house. Chloé immediately right of milk drinker.\n\nCase A2: houses: 1 yellow, 2 red, 3 green, 4 blue. Alice=2, David=4. Coffee in house 3. Water in house 1. Bruno tea, so tea not in 1 or 3 → Bruno in 2 or 4. Chloé immediately right of milk drinker. Milk drinker is house 2 or 4 (since 1=water, 3=coffee). If milk=2, Chloé=3. If milk=4, Chloé=5 impossible. So milk=2, Chloé=3. Then Alice=2 drinks milk, David=4, Bruno=1? But house 1 drinks water, and Bruno drinks tea. Contradiction. So Case A2 fails.\n\nCase A: houses 1 yellow, 2 green, 3 blue, 4 red. Alice=4. Coffee in house 2. Water in house 1. Remaining drinks: tea, milk for houses 3,4. Bruno tea. Chloé immediately right of milk drinker. Milk in 3 or 4. If milk=4, Chloé=5 impossible. So milk=3, Chloé=4? But Alice is in 4. Contradiction!\n\nHmm. Let me re-check. Wait, maybe I mis-assigned: in case A, houses 1 and 4 are red and yellow. Yellow at end — both are ends. So yellow=1, red=4 or yellow=4, red=1.\n\nI forgot yellow=4, red=1!\n\nCase A1: yellow=4, red=1. Alice=1. David not adjacent to 1 → David not in 2. David in 3 or 4. Houses: 1 red, 2 green, 3 blue, 4 yellow. Coffee in 2, water in 4. Remaining tea, milk in 1,3. Bruno tea. Chloé immediately right of milk drinker: milk in 1 → Chloé=2; milk in 3 → Chloé=4.\nSub-case: milk=1, Chloé=2, then Bruno tea=3, David=4. Alice=1 milk. Check David not adjacent to Alice: David=4, Alice=1, fine. All consistent! Water drinker = house 4 = David.\n\nSub-case: milk=3, Chloé=4, Bruno tea=1, David=3? But David can't be in 3 if milk... wait David in 3 or 4; Chloé=4, so David=3. Then Bruno=1 tea, Alice=1 milk — conflict (Alice and Bruno both house 1). Actually Alice=1, Bruno=1 impossible. So fails.\n\nSo answer: David drinks water.\n\nCheck other case: green=2, blue=3, yellow=1, red=4: Alice=4, David not 3 → David in 1 or 2. Coffee=2, water=1. Remaining tea, milk in 3,4. Milk=4→Chloé=5 impossible. Milk=3→Chloé=4=Alice, conflict. So fails.\n\nAnswer: David."
+        }
+      }
+    ],
+    "created": 1796592632,
+    "model": "C:\\Users\\andre\\Documents\\Codex\\2026-12-04\\https-github-com-nbald-llama-cpp\\models\\UD-IQ2_XXS\\Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 1335,
+      "prompt_tokens": 221,
+      "total_tokens": 1556,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-cNJGiEBbhCqxMIkCJwPuNMl4rRcz84g2",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 221,
+      "prompt_ms": 1736.112,
+      "prompt_per_token_ms": 7.855710407239819,
+      "prompt_per_second": 127.29593482448138,
+      "predicted_n": 1335,
+      "predicted_ms": 44608.54,
+      "predicted_per_token_ms": 33.43968515742129,
+      "predicted_per_second": 29.90458777624195
+    }
+  }
+}

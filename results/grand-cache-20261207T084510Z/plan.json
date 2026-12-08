@@ -1,0 +1,22 @@
+{
+  "variante": [
+    "P=%PROD",
+    "C95=-ub 1024 -ctk q4_0 -ctv q4_0 -ncmoe - -cmoe --moe-cache-mib 1792",
+    "C99=-ub 1024 -ctk q4_0 -ctv q4_0 -ncmoe - -cmoe --moe-cache-mib 1792 --moe-cache-cpu-share 0.99"
+  ],
+  "ordre": [
+    "P",
+    "C95",
+    "C99",
+    "C99",
+    "C95",
+    "P"
+  ],
+  "modele": "gsq3xxs",
+  "jetons": 512,
+  "long": [
+    8192
+  ],
+  "nom": "grand-cache",
+  "binaire": null
+}

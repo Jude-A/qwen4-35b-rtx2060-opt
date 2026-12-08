@@ -1,0 +1,47 @@
+{
+  "tache": "f-liste",
+  "correct": true,
+  "detail": "53,59,61,67,71",
+  "secondes": 7.7,
+  "jetons": 132,
+  "fin": "stop",
+  "prompt": "Donne les cinq premiers nombres premiers supérieurs à 50, séparés par des virgules sans espace, par ordre croissant.",
+  "attendu": "('txt', '53,59,61,67,71')",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Les nombres premiers strictement supérieurs à 50, par ordre croissant :\n\n- 53 (non divisible par 2, 3, 5, 7)\n- 59\n- 61\n- 67\n- 71\n\nRÉPONSE: 53,59,61,67,71",
+          "reasoning_content": "Primes greater than 50: 53, 59, 61, 67, 71.\n\nFormat: comma-separated without spaces: 53,59,61,67,71"
+        }
+      }
+    ],
+    "created": 1796586955,
+    "model": "C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\models\\UD-IQ3_XXS\\Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 132,
+      "prompt_tokens": 79,
+      "total_tokens": 211,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-Gixqpgr1tLg9RFh7TXHVTbUtsZv5fXVm",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 79,
+      "prompt_ms": 1653.273,
+      "prompt_per_token_ms": 20.92750632911392,
+      "prompt_per_second": 47.78400179522681,
+      "predicted_n": 132,
+      "predicted_ms": 6071.205,
+      "predicted_per_token_ms": 46.34507633587786,
+      "predicted_per_second": 21.577265139292777
+    }
+  }
+}

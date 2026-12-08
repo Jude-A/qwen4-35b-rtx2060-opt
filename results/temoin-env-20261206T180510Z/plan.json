@@ -1,0 +1,15 @@
+{
+  "variante": [
+    "A="
+  ],
+  "ordre": [
+    "A",
+    "A"
+  ],
+  "modele": "iq2xxs",
+  "jetons": 512,
+  "long": [
+    8192
+  ],
+  "nom": "temoin-env"
+}

@@ -1,0 +1,20 @@
+{
+  "utc": "2026-12-05T00:36:23.8135122Z",
+  "stage": "prefill 65536",
+  "pid_server": 32072,
+  "process_gpu": {
+    "Name": "pid_32072_luid_0x00000000_0x00014DB7_phys_0",
+    "DedicatedUsage": 5575196672,
+    "SharedUsage": 106954752
+  },
+  "system_ram": {
+    "AvailableMBytes": 3245,
+    "CommittedBytes": 25128734720,
+    "PagesInputPersec": 0,
+    "PageReadsPersec": 0
+  },
+  "gpu": [
+    "temperature.gpu, clocks.current.sm [MHz], memory.free [MiB], power.draw [W]",
+    "72, 1320 MHz, 281 MiB, 37.93 W"
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "timestamp_utc": "2026-12-04T23:58:19.695536+00:00",
+  "url": "http://127.0.0.1:8081",
+  "build": "b12987-ef708d40d",
+  "model": "models/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
+  "context": 73728,
+  "requested_tokens_per_prompt": 160,
+  "tokens_per_second": 19.225205012779956,
+  "samples": {
+    "analyse": {
+      "usage": {
+        "completion_tokens": 160,
+        "prompt_tokens": 176,
+        "total_tokens": 336,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 176,
+        "prompt_ms": 1619.949,
+        "prompt_per_token_ms": 9.204255681818182,
+        "prompt_per_second": 108.64539562665244,
+        "predicted_n": 160,
+        "predicted_ms": 8563.179,
+        "predicted_per_token_ms": 53.85647169811321,
+        "predicted_per_second": 18.567870647104307
+      },
+      "finish": "length"
+    },
+    "code": {
+      "usage": {
+        "completion_tokens": 160,
+        "prompt_tokens": 111,
+        "total_tokens": 271,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 111,
+        "prompt_ms": 1616.557,
+        "prompt_per_token_ms": 14.563576576576576,
+        "prompt_per_second": 68.6644516710515,
+        "predicted_n": 160,
+        "predicted_ms": 8081.637,
+        "predicted_per_token_ms": 50.827905660377354,
+        "predicted_per_second": 19.67423184189045
+      },
+      "finish": "length"
+    }
+  }
+}

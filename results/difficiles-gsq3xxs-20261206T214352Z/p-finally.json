@@ -1,0 +1,47 @@
+{
+  "tache": "p-finally",
+  "correct": true,
+  "detail": "12 110",
+  "secondes": 21.0,
+  "jetons": 436,
+  "fin": "stop",
+  "prompt": "Qu'affiche ce programme Python ? Recopie la sortie exacte.\n```python\ndef f(d):\n    try:\n        d['x'] = d.get('x', 0) + 1\n        return d['x']\n    finally:\n        d['x'] *= 10\nd = {}\nr = f(d) + f(d)\nprint(r, d['x'])\n```",
+  "attendu": "('txt', '12 110')",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "## Analyse pas à pas\n\n**Premier appel `f(d)` avec `d = {}` :**\n- `d.get('x', 0)` → `0` (clé absente), donc `d['x'] = 0 + 1 = 1`\n- `return d['x']` → la valeur `1` est évaluée **avant** l'exécution du bloc `finally`\n- `finally` : `d['x'] *= 10` → `d['x'] = 10`\n\nLe `finally` s'exécute quand même, mais il ne modifie pas la valeur déjà évaluée du `return`. Retour : `1`.\n\n**Deuxième appel `f(d)` avec `d = {'x': 10}` :**\n- `d.get('x', 0)` → `10`, donc `d['x'] = 10 + 1 = 11`\n- `return d['x']` → `11`\n- `finally` : `d['x'] *= 10` → `d['x'] = 110`\n\nRetour : `11`.\n\n**Final :**\n- `r = 1 + 11 = 12`\n- `d['x'] = 110`\n\nLe programme affiche :\n\n```\n12 110\n```\n\nRÉPONSE: 12 110",
+          "reasoning_content": "First call: d = {}. d.get('x',0) = 0, so d['x'] = 1, return 1. finally: d['x'] *= 10 → 10.\n\nSecond call: d.get('x',0) = 10, d['x'] = 11, return 11. finally: d['x'] = 110.\n\nr = 1 + 11 = 12. print(12, 110) → \"12 110\"."
+        }
+      }
+    ],
+    "created": 1796594591,
+    "model": "C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\models\\GSQ-RCO\\Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 436,
+      "prompt_tokens": 140,
+      "total_tokens": 576,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-1yiddI1egnlXLfvowMz1JIpY2uxw8Gd2",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 140,
+      "prompt_ms": 1994.263,
+      "prompt_per_token_ms": 14.244735714285714,
+      "prompt_per_second": 70.20137263741042,
+      "predicted_n": 436,
+      "predicted_ms": 19033.561,
+      "predicted_per_token_ms": 43.75531264367817,
+      "predicted_per_second": 22.854367608877812
+    }
+  }
+}

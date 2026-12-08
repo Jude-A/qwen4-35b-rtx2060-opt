@@ -1,0 +1,14 @@
+{
+  "T": {
+    "surcharges": "-ub 1024 -ctk q4_0 -ctv q4_0 -ncmoe 37",
+    "court_mediane": 21.36200136144138,
+    "prefill8192_s_mediane": 19.6424175,
+    "decode8192_mediane": 21.795308427718016
+  },
+  "C1": {
+    "surcharges": "-ub 1024 -ctk q4_0 -ctv q4_0 -ncmoe - -ot 'blk\\.(0|[2-9]|[12][0-9]|3[0-6])\\.ffn_(gate|up|down)_exps=CPU'",
+    "court_mediane": 24.052448613504414,
+    "prefill8192_s_mediane": 19.5165235,
+    "decode8192_mediane": 23.296437276273977
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "steps": 95,
+  "step_ms": 72.85693255789474,
+  "median_step_ms": 71.674426,
+  "gpu_kernels_ms": 35.45812489473684,
+  "gpu_copy_memset_only_ms": 1.7960727052631569,
+  "gpu_no_recorded_activity_ms": 35.60273495789474,
+  "kernels_per_step": 2631.0,
+  "copies_per_step": 220.32631578947368,
+  "idle_by_gap_ms": {
+    "0.1-1ms": 23.289477600000048,
+    "<0.1ms": 8.13662644208257,
+    ">=1ms": 4.052498926315791
+  },
+  "cuda_sync_wall_ms": 31.58529665263158,
+  "cuda_sync_during_gpu_activity_ms": 27.092738863157894,
+  "kernel_summed_ms": {
+    "mul_mat_vec_q": 17.05739918947415,
+    "quantize_q8_1": 2.532829252631601,
+    "gated_delta_net_cuda": 2.0120344947368407,
+    "mul_mat_vec_f": 1.6262773263158004,
+    "k_bin_bcast": 1.5623428736842646,
+    "rms_norm_f32": 1.24712681052628,
+    "dsv4_hc_pre_f32": 1.0399003894736856,
+    "cpy_scalar": 0.9473770421052538,
+    "rms_norm_mul_rope_f32": 0.9388928105263228,
+    "dsv4_hc_post_f32": 0.9001136736842392,
+    "unary_gated_op_kernel": 0.7104737368421132,
+    "ssm_conv_f32": 0.6808007052631581
+  },
+  "api_summed_ms": {
+    "cudaStreamSynchronize_v3020": 31.335498389473802,
+    "cudaGraphLaunch_v10000": 14.088420484210538,
+    "cudaMemcpyAsync_v3020": 10.315924431578935,
+    "cudaEventRecord_v3020": 0.3686148842105253,
+    "cudaEventSynchronize_v3020": 0.24979826315789563,
+    "cudaLaunchKernel_v7000": 0.03314312631578946,
+    "cudaGraphDestroy_v10000": 0.0007891578947368421,
+    "cudaGraphExecUpdate_v10020": 0.000769221052631579,
+    "cudaStreamEndCapture_v10000": 0.00015997894736842106,
+    "cudaStreamBeginCapture_v10000": 0.00014922105263157895
+  },
+  "copy_summed_ms_by_kind": {
+    "1": 1.2196771263157893,
+    "2": 0.5169100842105057,
+    "8": 0.038596410526315586
+  }
+}

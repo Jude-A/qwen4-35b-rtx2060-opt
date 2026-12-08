@@ -1,0 +1,17 @@
+{
+  "variante": [
+    "G=%PROD --moe-cache-mib 512 --spec-type draft-mtp --spec-draft-n-max 1",
+    "P5=%PROD --moe-cache-mib 512"
+  ],
+  "ordre": [
+    "G",
+    "P5"
+  ],
+  "modele": "gsq3xxs",
+  "jetons": 512,
+  "long": [
+    8192
+  ],
+  "nom": "mtp-gpu",
+  "binaire": null
+}

@@ -1,0 +1,47 @@
+{
+  "tache": "c-csv",
+  "correct": true,
+  "detail": "[]",
+  "secondes": 33.7,
+  "jetons": 740,
+  "fin": "stop",
+  "prompt": "Écris `somme_colonne(texte, nom)` : texte est un CSV avec en-tête, séparateur ';', décimales avec virgule, champs éventuellement entre guillemets doubles. Renvoie la somme (float) de la colonne nom, en ignorant les cellules vides.",
+  "attendu": "('code', 'somme_colonne', [(\"'a;b\\\\n1,5;x\\\\n2;y\\\\n;z', 'a'\", 3.5), ('\\'n;\"v\"\\\\n\"p;q\";\"10,25\"\\\\nr;0,75\\', \\'v\\'', 11.0)])",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\nimport csv\nimport io\n\n\ndef somme_colonne(texte, nom):\n    \"\"\"Somme (float) de la colonne `nom` d'un CSV (séparateur ';',\n    décimales avec virgule, champs éventuellement entre guillemets).\n    Les cellules vides sont ignorées.\"\"\"\n    lecteur = csv.reader(io.StringIO(texte), delimiter=';', quotechar='\"')\n\n    try:\n        entete = next(lecteur)\n    except StopIteration:\n        return 0.0\n\n    entete = [c.lstrip('\\ufeff').strip() for c in entete]\n    cible = nom.strip()\n    if cible not in entete:\n        raise ValueError(\"Colonne introuvable : %r\" % (nom,))\n    index = entete.index(cible)\n\n    total = 0.0\n    for ligne in lecteur:\n        if index >= len(ligne):\n            continue\n        cellule = ligne[index].strip()\n        if not cellule:\n            continue\n        cellule = cellule.replace('\\u00a0', '').replace(' ', '')\n        cellule = cellule.replace(',', '.')\n        total += float(cellule)\n    return total\n```",
+          "reasoning_content": "The user wants a function `somme_colonne(texte, nom)` where `texte` is a CSV string with header, separator ';', decimal comma, fields possibly quoted with double quotes. Return the sum (float) of column `nom`, ignoring empty cells.\n\nUse `csv` module with `io.StringIO`, delimiter=';', quotechar='\"'. Then find index of column name in header (maybe strip whitespace / BOM). Parse values: strip, remove spaces, replace ',' with '.', handle empty.\n\nLet me write it robustly.\n\n```python\nimport csv\nimport io\n\n\ndef somme_colonne(texte, nom):\n    lecteur = csv.reader(io.StringIO(texte), delimiter=';', quotechar='\"')\n    try:\n        entete = next(lecteur)\n    except StopIteration:\n        return 0.0\n    entete = [c.lstrip('\\ufeff').strip().strip('\"') for c in entete]\n    try:\n        index = entete.index(nom.strip())\n    except ValueError:\n        raise ValueError(f\"Colonne introuvable : {nom!r}\")\n    total = 0.0\n    for ligne in lecteur:\n        if index >= len(ligne):\n            continue\n        cellule = ligne[index].strip().strip('\"').strip()\n        if not cellule:\n            continue\n        total += float(cellule.replace(' ', '').replace('\\u00a0', '').replace(',', '.'))\n    return total\n```\n\nCareful: stripping quotes manually could break values that legitimately contain quotes, but csv already handles quoting. Actually csv.reader with quotechar='\"' handles it; but if the field is quoted, the reader removes quotes. Extra strip('\"') could remove legitimate quotes. Better not to strip quotes manually. But if the file uses ';' with quoting, csv handles it. I'll avoid stripping quotes, just strip whitespace.\n\nAlso handle possible thousands separator? Not required. Maybe handle spaces as thousand separators — risky. Keep simple but handle non-breaking space.\n\nAlso should we handle the case where the value has a trailing '%'? No.\n\nLet me finalize. Also maybe accept nom with different case? Keep exact but strip.\n\nI'll present the function only."
+        }
+      }
+    ],
+    "created": 1796586947,
+    "model": "C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\models\\UD-IQ3_XXS\\Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 740,
+      "prompt_tokens": 110,
+      "total_tokens": 850,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-OYSwMNP4hFAhEzO5MwvaB3PwBEzPJHJe",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 110,
+      "prompt_ms": 1836.204,
+      "prompt_per_token_ms": 16.692763636363637,
+      "prompt_per_second": 59.90619778630261,
+      "predicted_n": 740,
+      "predicted_ms": 31674.951,
+      "predicted_per_token_ms": 42.861909336941814,
+      "predicted_per_second": 23.33073853847477
+    }
+  }
+}

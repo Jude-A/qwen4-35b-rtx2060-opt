@@ -1,0 +1,47 @@
+{
+  "tache": "remise",
+  "correct": true,
+  "detail": "64,80",
+  "secondes": 11.0,
+  "jetons": 285,
+  "fin": "stop",
+  "prompt": "Un article coûte 80 €. On applique une remise de 25 %, puis une hausse de 20 % sur le nouveau prix, puis une remise de 10 %. Prix final en euros ?",
+  "attendu": "('num', 64.8)",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "## Calcul étape par étape\n\n**Prix initial :** 80 €\n\n**1. Remise de 25 %**\n80 × (1 − 0,25) = 80 × 0,75 = **60 €**\n\n**2. Hausse de 20 %**\n60 × (1 + 0,20) = 60 × 1,20 = **72 €**\n\n**3. Remise de 10 %**\n72 × (1 − 0,10) = 72 × 0,90 = **64,80 €**\n\n## Vérification par coefficient multiplicatif global\n\n0,75 × 1,20 × 0,90 = 0,81\n\n80 × 0,81 = 64,80 €\n\nLe prix final est donc **64,80 €** (soit une baisse globale de 19 % par rapport au prix initial).\n\nRÉPONSE: 64,80",
+          "reasoning_content": "80 × 0.75 = 60; 60 × 1.20 = 72; 72 × 0.90 = 64.80.\n\nFinal answer: 64,80 €."
+        }
+      }
+    ],
+    "created": 1796588484,
+    "model": "C:\\Users\\andre\\Documents\\Codex\\2026-12-04\\https-github-com-nbald-llama-cpp\\models\\UD-IQ2_XXS\\Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 285,
+      "prompt_tokens": 93,
+      "total_tokens": 378,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-ZMQW6ogWPWCaV9MzaF3Ud4l8eg4SXfGH",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 93,
+      "prompt_ms": 1348.582,
+      "prompt_per_token_ms": 14.500881720430108,
+      "prompt_per_second": 68.96132382013106,
+      "predicted_n": 285,
+      "predicted_ms": 9629.244,
+      "predicted_per_token_ms": 33.90578873239437,
+      "predicted_per_second": 29.49348879309736
+    }
+  }
+}

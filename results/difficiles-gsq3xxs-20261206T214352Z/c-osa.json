@@ -1,0 +1,47 @@
+{
+  "tache": "c-osa",
+  "correct": true,
+  "detail": "[]",
+  "secondes": 57.0,
+  "jetons": 1226,
+  "fin": "stop",
+  "prompt": "Écris `distance_osa(a, b)` qui calcule la distance d'édition « optimal string alignment » entre deux chaînes : insertion, suppression, substitution et transposition de deux caractères adjacents coûtent 1 chacune, avec la restriction qu'aucune sous-chaîne n'est modifiée plus d'une fois (ce n'est donc pas la distance de Damerau-Levenshtein non restreinte).",
+  "attendu": "('code', 'distance_osa', [(\"'CA', 'ABC'\", 3), (\"'kitten', 'sitting'\", 3), (\"'', 'abc'\", 3), (\"'abcdef', 'badcfe'\", 3), (\"'ab', 'ba'\", 1), (\"'abc', 'abc'\", 0), (\"'algorithme', 'logarithme'\", 3)])",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\ndef distance_osa(a: str, b: str) -> int:\n    \"\"\"Distance d'édition « optimal string alignment » (OSA, Damerau restreint).\n\n    Opérations autorisées, chacune coûtant 1 :\n      - insertion d'un caractère\n      - suppression d'un caractère\n      - substitution d'un caractère\n      - transposition de deux caractères adjacents\n\n    Restriction : aucune sous-chaîne n'est modifiée plus d'une fois,\n    ce qui distingue l'OSA de la distance de Damerau-Levenshtein non restreinte.\n\n    Complexité : O(len(a) * len(b)) en temps, O(min(len(a), len(b))) en mémoire.\n    \"\"\"\n    n, m = len(a), len(b)\n    if n == 0:\n        return m\n    if m == 0:\n        return n\n\n    # On garde les deux lignes précédentes : la transposition lit d[i-2][j-2].\n    prev2 = None\n    prev1 = list(range(m + 1))          # ligne i = 0\n\n    for i in range(1, n + 1):\n        cur = [i] + [0] * m             # cur[0] = distance(a[:i], \"\") = i\n        ca = a[i - 1]\n        for j in range(1, m + 1):\n            cost = 0 if ca == b[j - 1] else 1\n            best = min(\n                prev1[j] + 1,           # suppression de a[i-1]\n                cur[j - 1] + 1,         # insertion de b[j-1]\n                prev1[j - 1] + cost,    # substitution (ou rien à faire)\n            )\n            if i > 1 and j > 1 and ca == b[j - 2] and a[i - 2] == b[j - 1]:\n                best = min(best, prev2[j - 2] + 1)   # transposition\n            cur[j] = best\n        prev2, prev1 = prev1, cur\n\n    return prev1[m]\n```",
+          "reasoning_content": "The user wants the OSA (optimal string alignment) distance function in Python. Standard implementation with DP.\n\nLet me write it cleanly.\n\nOSA distance: d[i][j] with recurrence:\n- d[i][0] = i, d[0][j] = j\n- cost = 0 if a[i-1]==b[j-1] else 1\n- d[i][j] = min(d[i-1][j]+1, d[i][j-1]+1, d[i-1][j-1]+cost)\n- if i>1 and j>1 and a[i-1]==b[j-2] and a[i-2]==b[j-1]: d[i][j] = min(d[i][j], d[i-2][j-2]+1)\n\nProvide function with maybe validation. Only standard library. Let's write it.\n\nI'll give a clean implementation, maybe with a docstring, and optionally a note. The user asked for only the function in a python block. I'll include a small docstring and maybe a `__main__` test? They said \"Donne uniquement la fonction Python complète\" — so just the function. I'll include the function only, perhaps with a brief comment. I'll keep it to just the function.\n\nLet me write:\n\n```python\ndef distance_osa(a, b):\n    \"\"\"Distance d'édition « optimal string alignment » (OSA / Damerau restreint).\n\n    Opérations autorisées, chacune coûtant 1 :\n      - insertion d'un caractère\n      - suppression d'un caractère\n      - substitution d'un caractère\n      - transposition de deux caractères adjacents\n\n    Restriction : aucune sous-chaîne n'est modifiée plus d'une fois,\n    ce qui distingue l'OSA de la distance de Damerau-Levenshtein non restreinte.\n\n    :param a: première chaîne\n    :param b: seconde chaîne\n    :return: distance OSA entre a et b (int)\n    \"\"\"\n    n, m = len(a), len(b)\n    if n == 0:\n        return m\n    if m == 0:\n        return n\n\n    # deux lignes suffisent, sauf pour la transposition qui lit d[i-2][j-2]\n    prev2 = None\n    prev1 = list(range(m + 1))\n\n    for i in range(1, n + 1):\n        cur = [i] + [0] * m\n        ca = a[i - 1]\n        for j in range(1, m + 1):\n            cost = 0 if ca == b[j - 1] else 1\n            best = min(prev1[j] + 1,        # suppression dans a\n                       cur[j - 1] + 1,      # insertion dans a\n                       prev1[j - 1] + cost) # substitution / nothing\n            if i > 1 and j > 1 and ca == b[j - 2] and a[i - 2] == b[j - 1]:\n                best = min(best, prev2[j - 2] + 1)  # transposition\n            cur[j] = best\n        prev2, prev1 = prev1, cur\n\n    return prev1[m]\n```\n\nThat's correct. Maybe add type hints. Fine.\n\nI'll present just the code block."
+        }
+      }
+    ],
+    "created": 1796595303,
+    "model": "C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\models\\GSQ-RCO\\Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 1226,
+      "prompt_tokens": 133,
+      "total_tokens": 1359,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-ZDyzam6K9vXv5wAT10Fm6zGh9fauzw1F",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 133,
+      "prompt_ms": 1967.805,
+      "prompt_per_token_ms": 14.795526315789473,
+      "prompt_per_second": 67.58799779449691,
+      "predicted_n": 1226,
+      "predicted_ms": 54939.754,
+      "predicted_per_token_ms": 44.848778775510205,
+      "predicted_per_second": 22.297151166712542
+    }
+  }
+}

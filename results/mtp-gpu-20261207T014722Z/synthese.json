@@ -1,0 +1,14 @@
+{
+  "G": {
+    "surcharges": "%PROD --moe-cache-mib 512 --spec-type draft-mtp --spec-draft-n-max 1",
+    "court_mediane": 23.14614573613525,
+    "prefill8192_s_mediane": 38.471627999999995,
+    "decode8192_mediane": 21.95703811157441
+  },
+  "P5": {
+    "surcharges": "%PROD --moe-cache-mib 512",
+    "court_mediane": 21.261678376542953,
+    "prefill8192_s_mediane": 19.603009999999998,
+    "decode8192_mediane": 20.9931933165396
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "Context": 147456,
+  "Answer": "SIGMA-4829",
+  "Finish": "stop",
+  "Usage": {
+    "completion_tokens": 8,
+    "prompt_tokens": 9133,
+    "total_tokens": 9141,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "Timing": {
+    "cache_n": 0,
+    "prompt_n": 9133,
+    "prompt_ms": 49789.621,
+    "prompt_per_token_ms": 5.451617321800065,
+    "prompt_per_second": 183.43180398983154,
+    "predicted_n": 8,
+    "predicted_ms": 14383.29,
+    "predicted_per_token_ms": 2054.7557142857145,
+    "predicted_per_second": 0.4866758578878685
+  }
+}

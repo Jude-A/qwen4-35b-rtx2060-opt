@@ -1,0 +1,20 @@
+{
+  "P": {
+    "surcharges": "%PROD",
+    "court_mediane": 23.734425440187366,
+    "prefill8192_s_mediane": 21.5784245,
+    "decode8192_mediane": 23.460207524229524
+  },
+  "C95": {
+    "surcharges": "-ub 1024 -ctk q4_0 -ctv q4_0 -ncmoe - -cmoe --moe-cache-mib 1792",
+    "court_mediane": 22.055709921126812,
+    "prefill8192_s_mediane": 24.1112605,
+    "decode8192_mediane": 21.94364612433823
+  },
+  "C99": {
+    "surcharges": "-ub 1024 -ctk q4_0 -ctv q4_0 -ncmoe - -cmoe --moe-cache-mib 1792 --moe-cache-cpu-share 0.99",
+    "court_mediane": 19.5822594859837,
+    "prefill8192_s_mediane": 23.8286765,
+    "decode8192_mediane": 20.750066278068935
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "case": "stock",
+  "prompt": "Stock initial 18. Chaque matin on livre 7 pièces, chaque soir on en reçoit 4. Le matin du 4e jour la livraison est doublée si le stock disponible le permet, sinon elle est annulée. Combien reste-t-il après la réception du soir du 4e jour ?",
+  "expected": 13,
+  "correct": true,
+  "seconds": 12.875,
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"résultat\": 13}",
+          "reasoning_content": "We need to parse this puzzle carefully.\n\nInitial stock: 18. Each morning deliver 7 pieces (livraison = delivery of 7 pieces, presumably leaving the stock? \"Chaque matin on livre 7 pièces\" — each morning we deliver 7 pieces, so stock decreases by 7). Each evening we receive 4 pieces (stock increases by 4).\n\nDay 1: morning: 18 - 7 = 11. Evening: 11 + 4 = 15.\nDay 2: morning: 15 - 7 = 8. Evening: 8 + 4 = 12.\nDay 3: morning: 12 - 7 = 5. Evening: 5 + 4 = 9.\nDay 4: morning: delivery doubled = 14 pieces, if available stock allows, otherwise cancelled. Stock available = 9 < 14, so cancelled. Morning: 9. Evening: 9 + 4 = 13.\n\nAnswer: 13.\n\nHmm, but \"si le stock disponible le permet\" — 9 < 14, so cancelled. Result 13.\n\nAlternatively, if doubled delivery means delivering 14 but only 9 available... cancelled entirely. So 13.\n\nAnswer JSON."
+        }
+      }
+    ],
+    "created": 1796432702,
+    "model": "models/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 292,
+      "prompt_tokens": 98,
+      "total_tokens": 390,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-UbDllzNvl5MJC8xShd7Whi8nHBy7CccM",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 98,
+      "prompt_ms": 1447.524,
+      "prompt_per_token_ms": 14.770653061224488,
+      "prompt_per_second": 67.70181357960215,
+      "predicted_n": 292,
+      "predicted_ms": 11430.045,
+      "predicted_per_token_ms": 39.27850515463918,
+      "predicted_per_second": 25.459217352162657
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "tache": "cr-quorum",
+  "correct": true,
+  "detail": "Barre",
+  "secondes": 6.0,
+  "jetons": 82,
+  "fin": "stop",
+  "prompt": "Compte rendu de la réunion du 14 mars. Présents : Mme Ferrand (présidente), M. Okafor (trésorier), Mme Lindqvist, M. Barre. Le trésorier annonce un solde de 4 380 € au 1er mars, après paiement de la salle (650 €). La subvention municipale de 1 200 € est attendue pour avril mais n'est pas encore versée. Mme Lindqvist propose d'acheter un vidéoprojecteur à 540 € ; la décision est reportée à la prochaine réunion faute de quorum sur ce point, M. Barre ayant dû partir à 19 h 40. La date de la fête annuelle est fixée au samedi 21 juin ; Mme Ferrand se charge de la déclaration en mairie. Prochaine réunion : le 11 avril à 18 h 30.\n\nQui a dû partir avant la fin ? Réponds par le nom de famille seul.",
+  "attendu": "('txt', 'Barre')",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "D'après le compte rendu, c'est M. Barre qui a dû quitter la réunion à 19 h 40, ce qui a empêché d'atteindre le quorum sur le vote concernant l'achat du vidéoprojecteur.\n\nRÉPONSE: Barre",
+          "reasoning_content": "The answer: Barre.\n\nFormat: last line \"RÉPONSE: Barre\"."
+        }
+      }
+    ],
+    "created": 1796586453,
+    "model": "C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\models\\UD-IQ3_XXS\\Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 82,
+      "prompt_tokens": 268,
+      "total_tokens": 350,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-q8xxS2VTKJ1mjMqoIXPI9KKFB2jmhjdX",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 268,
+      "prompt_ms": 2358.383,
+      "prompt_per_token_ms": 8.799936567164178,
+      "prompt_per_second": 113.63718276463153,
+      "predicted_n": 82,
+      "predicted_ms": 3647.261,
+      "predicted_per_token_ms": 45.02791358024691,
+      "predicted_per_second": 22.208446283389097
+    }
+  }
+}

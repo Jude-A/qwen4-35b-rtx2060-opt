@@ -1,0 +1,52 @@
+{
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Le disque de lecture à 120 Mo/s limite le débit global, ce qui entraîne un temps minimal de transfert d'environ 26 minutes et 40 secondes pour 20 Go."
+        }
+      }
+    ],
+    "created": 1796402051,
+    "model": "models/Qwen3.5-4B-Q4_K_M.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 43,
+      "prompt_tokens": 66,
+      "total_tokens": 109,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-0cZTqhsdvA7Z64EMm6oNnSNqMSN6xKmn",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 66,
+      "prompt_ms": 52819.814,
+      "prompt_per_token_ms": 800.3002121212121,
+      "prompt_per_second": 1.2495310945244904,
+      "predicted_n": 43,
+      "predicted_ms": 770.981,
+      "predicted_per_token_ms": 18.356690476190476,
+      "predicted_per_second": 54.47605064197432
+    }
+  },
+  "request": {
+    "model": "Qwen3.5-4B-Q4_K_M.gguf",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Je copie 20 Go depuis un disque à 120 Mo/s vers un SSD à 3 500 Mo/s. En unités décimales, quel est le temps minimal et quel disque limite le débit ? Réponds en deux phrases."
+      }
+    ],
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "temperature": 0,
+    "max_tokens": 128
+  }
+}

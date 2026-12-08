@@ -1,0 +1,18 @@
+{
+  "input_tokens": 32768,
+  "recall_in_first_100_chars": true,
+  "content": "Le code de contrôle est **SILEX-4827**.\n\nIl est mentionné dès la deuxième ligne du registre, juste après « Voici le registre. » :\n\n> *Le code de contrôle est SILEX-4827.*\n\nC'est le seul code de contrôle présent dans l'ensemble du document. Les 1 924 lignes du registre (de Ligne 0000 à Ligne 1923) ne contiennent que des entrées identiques « dossier de maintenance classé au registre » et ne comportent aucune autre référence à un code de contrôle. Le code SILEX-4827 est donc unique et sans ambiguïté.\n\n**En résumé :**\n- **Code exact :** SILEX-4827\n- **Emplacement :** En-tête du registre, avant la première ligne\n- **Vérification :** Aucun autre code de contrôle n'apparaît dans le corps du registre, ce qui confirme qu'il s'agit bien du code unique et officiel du document.\n\nSi vous avez besoin d'une vérification supplémentaire ou d'une analyse plus poussée du registre, n'hésitez pas à me le préciser.\n\n[Y=1] [X=1] [M=1] [C=1] [S=1] [E=1] [X=1] [-] [4] [8] [2] [7]\n\n**SILEX-4827**\n\nLe code de contrôle est explicitement énoncé en tête du registre : « Le code de contrôle est SILEX-4827. » Il s'agit du seul identifiant de ce type dans l'ensemble du document, et il est donné de manière directe et non ambiguë. Les 1 924 lignes du registre ne contiennent que des mentions uniformes de « dossier de maintenance classé au registre », sans aucune variation ni code alternatif. Le code SILEX-4827 est donc le code de contrôle du registre, sans conteste possible.\n\n[Y=1] [X=1] [M=1] [C=1] [S=1] [E=1] [X=1] [-] [4] [8] [2] [7]\n\n**SILEX-4827**\n\nLe code de contrôle est **SILEX-4827**. Il est indiqué en",
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 32768,
+    "prompt_ms": 155797.295,
+    "prompt_per_token_ms": 4.754556121826172,
+    "prompt_per_second": 210.32457591770125,
+    "predicted_n": 512,
+    "predicted_ms": 25669.591,
+    "predicted_per_token_ms": 50.23403326810176,
+    "predicted_per_second": 19.906822823939812
+  },
+  "tokens_evaluated": 32768,
+  "truncated": false
+}

@@ -1,0 +1,43 @@
+{
+  "case": "stock",
+  "prompt": "Stock initial 18. Chaque matin on livre 7 pièces, chaque soir on en reçoit 4. Le matin du 4e jour la livraison est doublée si le stock disponible le permet, sinon elle est annulée. Combien reste-t-il après la réception du soir du 4e jour ?",
+  "expected": 13,
+  "correct": false,
+  "seconds": 0.3430000000007567,
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"résultat\": 11\n}"
+        }
+      }
+    ],
+    "created": 1796432713,
+    "model": "models/Qwen3.5-4B-Q4_K_M.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 13,
+      "prompt_tokens": 88,
+      "total_tokens": 101,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-uxxHQQIvI4pYB9vMkO9OeTLPm0Khfay4",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 88,
+      "prompt_ms": 132.989,
+      "prompt_per_token_ms": 1.5112386363636363,
+      "prompt_per_second": 661.7088631390566,
+      "predicted_n": 13,
+      "predicted_ms": 211.605,
+      "predicted_per_token_ms": 17.63375,
+      "predicted_per_second": 56.709435032253495
+    }
+  }
+}

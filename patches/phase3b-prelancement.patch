@@ -1,0 +1,340 @@
+diff --git a/ggml/src/ggml-backend.cpp b/ggml/src/ggml-backend.cpp
+index 88def15..b37b6d0 100644
+--- a/ggml/src/ggml-backend.cpp
++++ b/ggml/src/ggml-backend.cpp
+@@ -20,6 +20,11 @@
+ #include <stdlib.h>
+ #include <string.h>
+ #include <algorithm>
++#include <atomic>
++#include <condition_variable>
++#include <functional>
++#include <mutex>
++#include <thread>
+ #include <unordered_map>
+ #include <unordered_set>
+ #include <vector>
+@@ -1194,8 +1199,72 @@ struct ggml_backend_sched_split {
+     struct ggml_cgraph graph;
+ };
+ 
++// ---- early launch of a GPU split during the CPU split that feeds it (phase 3b, local, GGML_SCHED_PRELAUNCH=1) ----
++// While the main thread computes a CPU split, a helper thread queues on the next (GPU) backend:
++// a wait on a host flag, the copies of the CPU results (pinned host memory, read when executed) and the next split.
++// The main thread raises the flag once the CPU split is done, so that the GPU starts without waiting for the launch.
++typedef uint32_t (*ggml_sched_flag_wait_t)(ggml_backend_t);
++typedef void     (*ggml_sched_flag_set_t)(ggml_backend_t, uint32_t);
++typedef void     (*ggml_sched_flush_t)(ggml_backend_t);
++
++struct ggml_sched_prelaunch {
++    std::thread             worker;
++    std::mutex              mutex;
++    std::condition_variable cv;
++    std::function<void()>   job;
++    bool                    has_job = false;
++    bool                    stop    = false;
++    std::atomic<int>        state{0};      // 0 idle, 1 running, 2 done
++    std::atomic<uint32_t>   token{0};      // flag value to release, set by the job (0: none yet)
++    std::atomic<bool>       failed{false}; // the job could not queue the wait, nothing was launched
++
++    bool                    resolved[GGML_SCHED_MAX_BACKENDS] = {};
++    ggml_sched_flag_wait_t  flag_wait[GGML_SCHED_MAX_BACKENDS] = {};
++    ggml_sched_flag_set_t   flag_set [GGML_SCHED_MAX_BACKENDS] = {};
++    ggml_sched_flush_t      flush    [GGML_SCHED_MAX_BACKENDS] = {};
++
++    ggml_sched_prelaunch() {
++        worker = std::thread([this] {
++            std::unique_lock<std::mutex> lock(mutex);
++            for (;;) {
++                cv.wait(lock, [this] { return has_job || stop; });
++                if (stop) {
++                    return;
++                }
++                has_job = false;
++                std::function<void()> f = std::move(job);
++                lock.unlock();
++                f();
++                state.store(2, std::memory_order_release);
++                lock.lock();
++            }
++        });
++    }
++    ~ggml_sched_prelaunch() {
++        {
++            std::lock_guard<std::mutex> lock(mutex);
++            stop = true;
++        }
++        cv.notify_all();
++        worker.join();
++    }
++    void submit(std::function<void()> f) {
++        token.store(0, std::memory_order_relaxed);
++        failed.store(false, std::memory_order_relaxed);
++        state.store(1, std::memory_order_relaxed);
++        {
++            std::lock_guard<std::mutex> lock(mutex);
++            job     = std::move(f);
++            has_job = true;
++        }
++        cv.notify_one();
++    }
++};
++
+ struct ggml_backend_sched {
+     bool is_reset; // true if the scheduler has been reset since the last graph split
++
++    struct ggml_sched_prelaunch * prelaunch; // NULL unless GGML_SCHED_PRELAUNCH=1
+     bool is_alloc;
+ 
+     int n_backends;
+@@ -2280,17 +2349,77 @@ static void ggml_backend_sched_prefetch_inputs(ggml_backend_sched_t sched, int s
+     }
+ }
+ 
++// can the split after `split_id` (a CPU split) be queued before `split_id` computes, see ggml_sched_prelaunch
++static long long ggml_prelaunch_stat[8];
++#define PL_NO(k) do { ggml_prelaunch_stat[k]++; return false; } while (0)
++static bool ggml_backend_sched_can_prelaunch(ggml_backend_sched_t sched, int split_id) {
++    struct ggml_sched_prelaunch * pl = sched->prelaunch;
++    { static long long calls = 0; if (pl && ++calls % 2000 == 0) { GGML_LOG_WARN("prelaunch stats: ok=%lld r1=%lld r2=%lld r3=%lld r4=%lld r5=%lld r6=%lld\n", ggml_prelaunch_stat[0],ggml_prelaunch_stat[1],ggml_prelaunch_stat[2],ggml_prelaunch_stat[3],ggml_prelaunch_stat[4],ggml_prelaunch_stat[5],ggml_prelaunch_stat[6]); } }
++    if (pl == NULL || sched->callback_eval != NULL || sched->n_copies != 1 || split_id + 1 >= sched->n_splits) {
++        PL_NO(1);
++    }
++    const struct ggml_backend_sched_split * split = &sched->splits[split_id];
++    const struct ggml_backend_sched_split * next  = &sched->splits[split_id + 1];
++    const int b  = split->backend_id;
++    const int nb = next->backend_id;
++    if (b == nb || ggml_backend_dev_type(ggml_backend_get_device(sched->backends[b])) != GGML_BACKEND_DEVICE_TYPE_CPU ||
++        ggml_backend_dev_type(ggml_backend_get_device(sched->backends[nb])) == GGML_BACKEND_DEVICE_TYPE_CPU ||
++        !sched->fast_async_host_input[nb] || sched->events[nb][sched->cur_copy] != NULL) {
++        PL_NO(2);
++    }
++    if (!pl->resolved[nb]) {
++        pl->resolved[nb] = true;
++        ggml_backend_dev_t dev = ggml_backend_get_device(sched->backends[nb]);
++        ggml_backend_reg_t reg = dev ? ggml_backend_dev_backend_reg(dev) : NULL;
++        if (reg) {
++            pl->flag_wait[nb] = (ggml_sched_flag_wait_t) ggml_backend_reg_get_proc_address(reg, "ggml_backend_host_flag_wait");
++            pl->flag_set [nb] = (ggml_sched_flag_set_t)  ggml_backend_reg_get_proc_address(reg, "ggml_backend_host_flag_set");
++            pl->flush    [nb] = (ggml_sched_flush_t)     ggml_backend_reg_get_proc_address(reg, "ggml_backend_flush");
++        }
++    }
++    if (!pl->flag_wait[nb] || !pl->flag_set[nb]) {
++        PL_NO(3);
++    }
++    if (next->n_inputs == 0) {
++        PL_NO(4);
++    }
++    // every input of the next split must be either already on its backend or a CPU result copied with set_tensor_async
++    for (int i = 0; i < next->n_inputs; i++) {
++        struct ggml_tensor * input = next->inputs[i];
++        if (!sched->hv_tensor_requires_copy[hash_id(input)]) {
++            continue;
++        }
++        if (input->flags & GGML_TENSOR_FLAG_INPUT || ggml_backend_sched_is_host_weight(input) || ggml_nbytes(input) == 0) {
++            PL_NO(5);
++        }
++        ggml_backend_t input_backend = ggml_backend_sched_get_tensor_backend(sched, input);
++        ggml_backend_buffer_t input_buf = input->view_src ? input->view_src->buffer : input->buffer;
++        if (input_backend == NULL || ggml_backend_dev_type(ggml_backend_get_device(input_backend)) != GGML_BACKEND_DEVICE_TYPE_CPU ||
++            input_buf == NULL || !ggml_backend_buffer_is_host(input_buf)) {
++            PL_NO(6);
++        }
++    }
++    ggml_prelaunch_stat[0]++;
++    return true;
++}
++
+ static enum ggml_status ggml_backend_sched_compute_splits(ggml_backend_sched_t sched) {
+     GGML_ASSERT(sched);
+     struct ggml_backend_sched_split * splits = sched->splits;
+ 
+     int prev_backend_id = -1;
++    int prelaunched_split = -1; // split already queued by ggml_sched_prelaunch
+ 
+     for (int split_id = 0; split_id < sched->n_splits; split_id++) {
+         struct ggml_backend_sched_split * split = &splits[split_id];
+         int split_backend_id = split->backend_id;
+         ggml_backend_t split_backend = sched->backends[split_backend_id];
+ 
++        if (split_id == prelaunched_split) {
++            prev_backend_id = split_backend_id;
++            continue;
++        }
++
+         // ensure the previous split's async work has completed before we start
+         // this split, the allocator may have reused buffer regions across splits
+         if (split->n_inputs == 0 && prev_backend_id >= 0 && prev_backend_id != split_backend_id) {
+@@ -2325,7 +2454,54 @@ static enum ggml_status ggml_backend_sched_compute_splits(ggml_backend_sched_t s
+         }
+ 
+         if (!sched->callback_eval) {
++            const bool prelaunch = ggml_backend_sched_can_prelaunch(sched, split_id);
++            struct ggml_sched_prelaunch * pl = sched->prelaunch;
++            const int next_id = split_id + 1;
++            const int nb = prelaunch ? splits[next_id].backend_id : -1;
++            if (prelaunch) {
++                pl->submit([sched, pl, next_id, nb] {
++                    ggml_backend_t nbackend = sched->backends[nb];
++                    struct ggml_backend_sched_split * next = &sched->splits[next_id];
++                    const uint32_t token = pl->flag_wait[nb](nbackend);
++                    if (token == 0) {
++                        pl->failed.store(true, std::memory_order_relaxed);
++                        pl->token.store(1, std::memory_order_release); // unblocks the main thread, nothing to release
++                        return;
++                    }
++                    pl->token.store(token, std::memory_order_release);
++                    for (int input_id = 0; input_id < next->n_inputs; input_id++) {
++                        struct ggml_tensor * input = next->inputs[input_id];
++                        if (sched->hv_tensor_requires_copy[hash_id(input)]) {
++                            ggml_backend_sched_copy_input(sched, next, input); // set_tensor_async, read once the flag is raised
++                        }
++                    }
++                    ggml_backend_sched_prefetch_inputs(sched, next_id);
++                    ggml_backend_graph_compute_async(nbackend, &next->graph);
++                    if (pl->flush[nb]) {
++                        pl->flush[nb](nbackend);
++                    }
++                });
++            }
++
+             enum ggml_status ec = ggml_backend_graph_compute_async(split_backend, &split->graph);
++
++            if (prelaunch) {
++                // raise the flag before waiting for the helper: its launch may wait for the GPU, which waits for the flag
++                uint32_t token;
++                while ((token = pl->token.load(std::memory_order_acquire)) == 0) {
++                    std::this_thread::yield();
++                }
++                if (!pl->failed.load(std::memory_order_relaxed)) {
++                    pl->flag_set[nb](sched->backends[nb], token);
++                }
++                while (pl->state.load(std::memory_order_acquire) != 2) {
++                    std::this_thread::yield();
++                }
++                if (!pl->failed.load(std::memory_order_relaxed)) {
++                    prelaunched_split = next_id;
++                }
++            }
++
+             if (ec != GGML_STATUS_SUCCESS) {
+                 return ec;
+             }
+@@ -2390,6 +2566,11 @@ ggml_backend_sched_t ggml_backend_sched_new(
+     const char * GGML_SCHED_DEBUG = getenv("GGML_SCHED_DEBUG");
+     sched->debug = GGML_SCHED_DEBUG ? atoi(GGML_SCHED_DEBUG) : 0;
+ 
++    {
++        const char * env = getenv("GGML_SCHED_PRELAUNCH");
++        sched->prelaunch = env != NULL && atoi(env) == 1 ? new ggml_sched_prelaunch() : NULL;
++    }
++
+     sched->debug_realloc = 0;
+ #ifdef GGML_SCHED_NO_REALLOC
+     sched->debug_realloc = 1;
+@@ -2455,6 +2636,8 @@ void ggml_backend_sched_free(ggml_backend_sched_t sched) {
+     if (sched == NULL) {
+         return;
+     }
++    if (sched->prelaunch) { GGML_LOG_INFO("prelaunch stats: ok=%lld r1=%lld r2=%lld r3=%lld r4=%lld r5=%lld r6=%lld r7=%lld\n", ggml_prelaunch_stat[0],ggml_prelaunch_stat[1],ggml_prelaunch_stat[2],ggml_prelaunch_stat[3],ggml_prelaunch_stat[4],ggml_prelaunch_stat[5],ggml_prelaunch_stat[6],ggml_prelaunch_stat[7]); }
++    delete sched->prelaunch;
+     for (int b = 0; b < sched->n_backends; b++) {
+         for (int c = 0; c < sched->n_copies; c++) {
+             ggml_backend_event_free(sched->events[b][c]);
+diff --git a/ggml/src/ggml-cuda/ggml-cuda.cu b/ggml/src/ggml-cuda/ggml-cuda.cu
+index fbac41f..59fbbb1 100644
+--- a/ggml/src/ggml-cuda/ggml-cuda.cu
++++ b/ggml/src/ggml-cuda/ggml-cuda.cu
+@@ -4854,8 +4854,92 @@ static ggml_backend_feature * ggml_backend_cuda_get_features(ggml_backend_reg_t
+     GGML_UNUSED(reg);
+ }
+ 
++// ---- host-flag wait (phase 3b, local): lets the scheduler queue a GPU split before the CPU split that feeds it ----
++// A one-thread kernel waits until a counter in mapped pinned host memory reaches a target value written by the host.
++struct ggml_cuda_host_flag {
++    volatile uint32_t * host = nullptr; // mapped pinned host memory
++    uint32_t *          dev  = nullptr; // device alias of `host`
++    uint32_t            next = 0;       // last target handed out
++};
++
++static std::mutex                                                   ggml_cuda_host_flags_mutex;
++static std::unordered_map<const void *, ggml_cuda_host_flag>         ggml_cuda_host_flags;
++
++static __global__ void ggml_cuda_wait_host_flag_kernel(const volatile uint32_t * flag, const uint32_t target) {
++    // signed difference, so that the counter can wrap around
++    while ((int32_t) (*flag - target) < 0) {
++#if __CUDA_ARCH__ >= 700
++        __nanosleep(500);
++#endif
++    }
++}
++
++// queues on the backend stream a wait for the next flag value, returns that value (0 on failure)
++static uint32_t ggml_backend_cuda_host_flag_wait(ggml_backend_t backend) {
++    ggml_backend_cuda_context * ctx = (ggml_backend_cuda_context *) backend->context;
++    ggml_cuda_set_device(ctx->device);
++    ggml_cuda_host_flag * f;
++    {
++        std::lock_guard<std::mutex> lock(ggml_cuda_host_flags_mutex);
++        f = &ggml_cuda_host_flags[ctx];
++    }
++    if (f->host == nullptr) {
++        void * h = nullptr;
++        if (cudaHostAlloc(&h, sizeof(uint32_t), cudaHostAllocMapped | cudaHostAllocPortable) != cudaSuccess) {
++            (void) cudaGetLastError();
++            return 0;
++        }
++        void * d = nullptr;
++        if (cudaHostGetDevicePointer(&d, h, 0) != cudaSuccess) {
++            (void) cudaGetLastError();
++            cudaFreeHost(h);
++            return 0;
++        }
++        f->host  = (volatile uint32_t *) h;
++        *f->host = 0;
++        f->dev   = (uint32_t *) d;
++        f->next  = 0;
++    }
++    f->next++;
++    if (f->next == 0) {
++        f->next++;
++    }
++    ggml_cuda_wait_host_flag_kernel<<<1, 1, 0, ctx->stream()>>>(f->dev, f->next);
++    CUDA_CHECK(cudaGetLastError());
++    return f->next;
++}
++
++// releases the waits queued up to `value`; callable from any thread
++static void ggml_backend_cuda_host_flag_set(ggml_backend_t backend, uint32_t value) {
++    ggml_backend_cuda_context * ctx = (ggml_backend_cuda_context *) backend->context;
++    ggml_cuda_host_flag * f;
++    {
++        std::lock_guard<std::mutex> lock(ggml_cuda_host_flags_mutex);
++        f = &ggml_cuda_host_flags[ctx];
++    }
++    std::atomic_thread_fence(std::memory_order_seq_cst);
++    *f->host = value;
++    std::atomic_thread_fence(std::memory_order_seq_cst);
++}
++
++// submits the queued work to the GPU (WDDM batches submissions until a query or a synchronization)
++static void ggml_backend_cuda_flush(ggml_backend_t backend) {
++    ggml_backend_cuda_context * ctx = (ggml_backend_cuda_context *) backend->context;
++    ggml_cuda_set_device(ctx->device);
++    (void) cudaStreamQuery(ctx->stream());
++}
++
+ static void * ggml_backend_cuda_reg_get_proc_address(ggml_backend_reg_t reg, const char * name) {
+     GGML_UNUSED(reg);
++    if (strcmp(name, "ggml_backend_host_flag_wait") == 0) {
++        return (void *)ggml_backend_cuda_host_flag_wait;
++    }
++    if (strcmp(name, "ggml_backend_host_flag_set") == 0) {
++        return (void *)ggml_backend_cuda_host_flag_set;
++    }
++    if (strcmp(name, "ggml_backend_flush") == 0) {
++        return (void *)ggml_backend_cuda_flush;
++    }
+     if (strcmp(name, "ggml_backend_comm_init") == 0) {
+         return (void *)ggml_backend_cuda_comm_init;
+     }

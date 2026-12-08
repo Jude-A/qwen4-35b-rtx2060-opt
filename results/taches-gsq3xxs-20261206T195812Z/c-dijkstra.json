@@ -1,0 +1,47 @@
+{
+  "tache": "c-dijkstra",
+  "correct": true,
+  "detail": "[]",
+  "secondes": 17.3,
+  "jetons": 356,
+  "fin": "stop",
+  "prompt": "Écris `plus_court(graphe, depart, arrivee)` : graphe est un dict {noeud: [(voisin, poids), ...]} (poids positifs, graphe orienté). Renvoie la distance minimale, ou None si inatteignable.",
+  "attendu": "('code', 'plus_court', [(\"{'a':[('b',1),('c',4)],'b':[('c',2),('d',5)],'c':[('d',1)],'d':[]}, 'a', 'd'\", 4), (\"{'a':[('b',1)],'b':[]}, 'b', 'a'\", None), (\"{'a':[]}, 'a', 'a'\", 0)])",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\nimport heapq\n\n\ndef plus_court(graphe, depart, arrivee):\n    \"\"\"\n    Distance minimale de `depart` à `arrivee` dans un graphe orienté à poids positifs.\n\n    graphe : dict {noeud: [(voisin, poids), ...]}\n    Renvoie la distance minimale (nombre), ou None si le noeud d'arrivée\n    est inatteignable depuis le départ.\n    \"\"\"\n    if depart == arrivee:\n        return 0\n\n    if depart not in graphe:\n        return None\n\n    dist = {depart: 0}\n    visite = set()\n    file = [(0, depart)]  # (distance, noeud)\n\n    while file:\n        d, noeud = heapq.heappop(file)\n\n        if noeud in visite:\n            continue\n        visite.add(noeud)\n\n        if noeud == arrivee:\n            return d\n\n        for voisin, poids in graphe.get(noeud, ()):\n            if voisin in visite:\n                continue\n            nouvelle = d + poids\n            if nouvelle < dist.get(voisin, float(\"inf\")):\n                dist[voisin] = nouvelle\n                heapq.heappush(file, (nouvelle, voisin))\n\n    return None\n```",
+          "reasoning_content": "The user wants a function `plus_court(graphe, depart, arrivee)` implementing Dijkstra. Only standard library. Return minimal distance or None.\n\nLet me write clean code with heapq.\n\nEdge cases: depart == arrivee → 0. Negative weights not expected (positive). Handle missing nodes.\n\nWrite it."
+        }
+      }
+    ],
+    "created": 1796588053,
+    "model": "C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\models\\GSQ-RCO\\Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 356,
+      "prompt_tokens": 106,
+      "total_tokens": 462,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-pN17qRYfvkNW1KRU65zDcAYcS28Bnkgz",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 106,
+      "prompt_ms": 1791.216,
+      "prompt_per_token_ms": 16.898264150943394,
+      "prompt_per_second": 59.177675947512746,
+      "predicted_n": 356,
+      "predicted_ms": 15418.316,
+      "predicted_per_token_ms": 43.431876056338034,
+      "predicted_per_second": 23.024563772074718
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "capture_seconds": 5.079,
+  "thread_wall_seconds": {
+    "blocked_threads": 173.59640639999998,
+    "openmp_ggml_cpu": 30.072811599999987,
+    "cuda_driver_cpu": 3.3589718000000013,
+    "other_active": 0.1592803
+  },
+  "approximate_openmp_cores": 5.9210103563693615,
+  "sample_count": 11439
+}

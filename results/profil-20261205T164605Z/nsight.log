@@ -1,0 +1,11 @@
+('start', '--session=Qwen20261205T164605Z', '--sample=none', '--cpuctxsw=none', '--output=C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\results\\profil-20261205T164605Z\\decode')
+
+('stop', '--session=Qwen20261205T164605Z', '--keep=true')
+Illegal --keep argument: true.
+
+
+usage: nsys stop [<args>]
+Try 'nsys stop --help' for more information.
+
+('shutdown', '--session=Qwen20261205T164605Z', '--kill=true')
+

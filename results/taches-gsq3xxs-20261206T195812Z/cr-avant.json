@@ -1,0 +1,47 @@
+{
+  "tache": "cr-avant",
+  "correct": true,
+  "detail": "5030",
+  "secondes": 9.3,
+  "jetons": 162,
+  "fin": "stop",
+  "prompt": "Compte rendu de la réunion du 14 mars. Présents : Mme Ferrand (présidente), M. Okafor (trésorier), Mme Lindqvist, M. Barre. Le trésorier annonce un solde de 4 380 € au 1er mars, après paiement de la salle (650 €). La subvention municipale de 1 200 € est attendue pour avril mais n'est pas encore versée. Mme Lindqvist propose d'acheter un vidéoprojecteur à 540 € ; la décision est reportée à la prochaine réunion faute de quorum sur ce point, M. Barre ayant dû partir à 19 h 40. La date de la fête annuelle est fixée au samedi 21 juin ; Mme Ferrand se charge de la déclaration en mairie. Prochaine réunion : le 11 avril à 18 h 30.\n\nQuel aurait été le solde en euros au 1er mars sans le paiement de la salle ?",
+  "attendu": "('num', 5030)",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "**Calcul**\n\nLe solde annoncé au 1er mars (4 380 €) est déjà net du paiement de la salle (650 €). Sans ce paiement, il faudrait réintégrer cette sortie :\n\n4 380 € + 650 € = **5 030 €**\n\n(À noter : la subvention municipale de 1 200 €, attendue en avril, n'est pas encore encaissée et ne modifie donc pas ce solde du 1er mars.)\n\nRÉPONSE: 5030",
+          "reasoning_content": "Solde 4380 après paiement de 650, donc sans paiement: 4380 + 650 = 5030."
+        }
+      }
+    ],
+    "created": 1796587771,
+    "model": "C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\models\\GSQ-RCO\\Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 162,
+      "prompt_tokens": 271,
+      "total_tokens": 433,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-eb61kiSo3sfQmb8XHDZqXFmKEX1wHXL3",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 271,
+      "prompt_ms": 2380.149,
+      "prompt_per_token_ms": 8.782837638376384,
+      "prompt_per_second": 113.85841810743781,
+      "predicted_n": 162,
+      "predicted_ms": 6948.48,
+      "predicted_per_token_ms": 43.15826086956521,
+      "predicted_per_second": 23.17053513862025
+    }
+  }
+}

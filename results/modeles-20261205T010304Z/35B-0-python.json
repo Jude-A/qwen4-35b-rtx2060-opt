@@ -1,0 +1,76 @@
+{
+  "case": "python",
+  "prompt": "En Python, a=[[0]]*3; b=a[:]; b[1].append(2); b[0]=[7]; a[2]+=[3]. Quelle est la valeur de [a,b] ?",
+  "expected": [
+    [
+      [
+        0,
+        2,
+        3
+      ],
+      [
+        0,
+        2,
+        3
+      ],
+      [
+        0,
+        2,
+        3
+      ]
+    ],
+    [
+      [
+        7
+      ],
+      [
+        0,
+        2,
+        3
+      ],
+      [
+        0,
+        2,
+        3
+      ]
+    ]
+  ],
+  "correct": false,
+  "seconds": 2.8430000000007567,
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```json\n{\"résultat\": [[[0], [0, 2], [0, 3]], [[7], [0, 2], [0, 3]]]}\n```"
+        }
+      }
+    ],
+    "created": 1796432597,
+    "model": "models/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 41,
+      "prompt_tokens": 81,
+      "total_tokens": 122,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-GJJcUSIxuw9XXzrB4OyQNb0jqMRgXHqG",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 81,
+      "prompt_ms": 1183.436,
+      "prompt_per_token_ms": 14.61032098765432,
+      "prompt_per_second": 68.44476591890056,
+      "predicted_n": 41,
+      "predicted_ms": 1660.778,
+      "predicted_per_token_ms": 41.51945,
+      "predicted_per_second": 24.085097466368172
+    }
+  }
+}

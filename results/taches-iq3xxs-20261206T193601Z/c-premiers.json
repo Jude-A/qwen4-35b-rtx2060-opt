@@ -1,0 +1,47 @@
+{
+  "tache": "c-premiers",
+  "correct": true,
+  "detail": "[]",
+  "secondes": 23.0,
+  "jetons": 502,
+  "fin": "stop",
+  "prompt": "Écris `premiers(n)` qui renvoie la liste croissante des nombres premiers strictement inférieurs à n.",
+  "attendu": "('code', 'premiers', [('10', [2, 3, 5, 7]), ('2', []), ('0', []), ('30', [2, 3, 5, 7, 11, 13, 17, 19, 23, 29])])",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\ndef premiers(n):\n    \"\"\"Renvoie la liste croissante des nombres premiers strictement inférieurs à n.\"\"\"\n    if n <= 2:\n        return []\n    crible = bytearray([1]) * n          # crible[i] == 1 : i est peut-être premier\n    crible[0] = crible[1] = 0\n    for i in range(2, int(n ** 0.5) + 1):\n        if crible[i]:\n            crible[i * i::i] = bytearray(len(range(i * i, n, i)))\n    return [i for i, est_premier in enumerate(crible) if est_premier]\n```",
+          "reasoning_content": "The user wants a function `premiers(n)` returning the increasing list of primes strictly less than n. Only standard library. Give just the function in a python block.\n\nLet me write a clean sieve implementation.\n\n```python\ndef premiers(n):\n    \"\"\"Renvoie la liste croissante des nombres premiers strictement inférieurs à n.\"\"\"\n    if n <= 2:\n        return []\n    crible = bytearray([1]) * n  # crible[i] == 1 si i est potentiellement premier\n    crible[0] = crible[1] = 0\n    for i in range(2, int(n ** 0.5) + 1):\n        if crible[i]:\n            crible[i * i::i] = bytearray(len(crible[i * i::i]))\n    return [i for i, est_premier in enumerate(crible) if est_premier]\n```\n\nCareful: `bytearray([1]) * n` gives bytearray of length n with all 1s. Yes.\n\n`crible[i*i::i] = bytearray(len(range(i*i, n, i)))` — better to compute length: `len(crible[i*i::i])` creates a copy; use `(n - i*i + i - 1)//i` or `len(range(i*i, n, i))`.\n\nLet me use `len(range(i * i, n, i))`.\n\nAlso handle n <= 0: bytearray of negative length errors. Guard with `if n <= 2: return []`.\n\nWrite it."
+        }
+      }
+    ],
+    "created": 1796586600,
+    "model": "C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\models\\UD-IQ3_XXS\\Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 502,
+      "prompt_tokens": 69,
+      "total_tokens": 571,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-KU5LnXWiIn3KWASSgUoQPjMMF0ecrPhg",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 69,
+      "prompt_ms": 1530.16,
+      "prompt_per_token_ms": 22.176231884057973,
+      "prompt_per_second": 45.093323574005325,
+      "predicted_n": 502,
+      "predicted_ms": 21384.451,
+      "predicted_per_token_ms": 42.68353493013972,
+      "predicted_per_second": 23.428237647999474
+    }
+  }
+}

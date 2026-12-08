@@ -1,0 +1,44 @@
+{
+  "case": "intervalles",
+  "prompt": "Créneaux semi-ouverts de la forme [début,fin) : A(1,5), B(5,9), C(3,6), D(5,7), E(7,8). Combien de paires distinctes ont une intersection de durée strictement positive ?",
+  "expected": 5,
+  "correct": false,
+  "seconds": 11.51600000000326,
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"résultat\": 6\n}",
+          "reasoning_content": "Thinking Process:\n\n1.  **Analyze the Request:**\n    *   Input: A set of time intervals (créneaux) defined as semi-open intervals $[start, end)$.\n    *   Intervals:\n        *   A: $[1, 5)$\n        *   B: $[5, 9)$\n        *   C: $[3, 6)$\n        *   D: $[5, 7)$\n        *   E: $[7, 8)$\n    *   Task: Count the number of distinct pairs of intervals that have a strictly positive intersection duration.\n    *   Output Format: JSON with the key \"résultat\".\n    *   Language: French.\n\n2.  **Define Intersection Condition:**\n    *   Two intervals $[a, b)$ and $[c, d)$ intersect with strictly positive duration if $\\max(a, c) < \\min(b, d)$.\n    *   If $\\max(a, c) = \\min(b, d)$, the intersection is a single point (duration 0), which is not \"strictement positive\".\n    *   If $\\max(a, c) \\ge \\min(b, d)$, the intersection is empty or a point (duration $\\le 0$).\n\n3.  **List the Intervals:**\n    *   A: $[1, 5)$\n    *   B: $[5, 9)$\n    *   C: $[3, 6)$\n    *   D: $[5, 7)$\n    *   E: $[7, 8)$\n\n4.  **Check All Pairs:**\n    *   Total pairs = $\\binom{5}{2} = 10$.\n    *   Pairs: (A,B), (A,C), (A,D), (A,E), (B,C), (B,D), (B,E), (C,D), (C,E), (D,E).\n\n    *   **Pair (A, B):** $[1, 5)$ and $[5, 9)$.\n        *   Intersection: $\\max(1, 5) = 5$, $\\min(5, 9) = 5$.\n        *   Intersection: $[5, 5)$. Duration = 0.\n        *"
+        }
+      }
+    ],
+    "created": 1796468116,
+    "model": "models/Qwen3.5-4B-Q4_K_M.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 526,
+      "prompt_tokens": 87,
+      "total_tokens": 613,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-WW9edqbL7serBUA0mutffF1m2iLwCTlH",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 87,
+      "prompt_ms": 172.28,
+      "prompt_per_token_ms": 1.9802298850574713,
+      "prompt_per_second": 504.9918736939866,
+      "predicted_n": 526,
+      "predicted_ms": 11331.635,
+      "predicted_per_token_ms": 21.58406666666667,
+      "predicted_per_second": 46.330472169285365
+    }
+  }
+}

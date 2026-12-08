@@ -1,0 +1,44 @@
+{
+  "case": "stock",
+  "prompt": "Stock initial 18. Chaque matin on livre 7 pièces, chaque soir on en reçoit 4. Le matin du 4e jour la livraison est doublée si le stock disponible le permet, sinon elle est annulée. Combien reste-t-il après la réception du soir du 4e jour ?",
+  "expected": 13,
+  "correct": false,
+  "seconds": 26.03200000000652,
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"résultat\": 37\n}",
+          "reasoning_content": "Here's a thinking process:\n\n1.  **Analyze User Input:**\n   - Initial stock: 18\n   - Daily routine: Morning delivery of 7 pieces, Evening receipt of 4 pieces.\n   - Special condition: On the morning of the 4th day, the delivery is doubled (so 14 pieces) if the available stock allows it, otherwise it's cancelled.\n   - Question: How many pieces remain after the evening receipt of the 4th day?\n   - Output format: JSON with key \"résultat\".\n\n2.  **Define Variables & Timeline:**\n   - Let $S_d$ be the stock at the end of day $d$ (after evening receipt).\n   - Initial stock (start of day 1): $S_0 = 18$\n   - Daily pattern:\n     - Morning: +7 (or +14 on day 4 if condition met)\n     - Evening: +4\n   - Condition for day 4 morning: \"si le stock disponible le permet\" (if available stock allows it). I need to interpret \"stock disponible\" (available stock). Usually, this means the stock at the beginning of that morning (after previous day's evening). If it means stock must be non-negative, that's trivial. But maybe it means there's enough space? Or maybe it means the stock must be at least 7? The phrasing \"si le stock disponible le permet\" is ambiguous. In many such puzzles, it means if the stock is sufficient to receive the delivery (i.e., non-negative, which is always true here), or maybe it means if there's room? But there's no capacity limit mentioned. Alternatively, it might mean if the stock is $\\ge 7$? Or maybe it's a trick: \"stock disponible\" means the stock at that moment. Since we start with 18 and only add pieces, stock will always be positive. So the condition will always be met. Let's assume it just means \"if stock $\\ge 0$\" or \"if there's no constraint\", so it's always doubled. Wait, maybe \"stock disponible\" refers to the stock *before* the morning delivery? Yes. Since it's always positive, it will always allow it. So day 4 morning delivery is 14.\n   - Let's simulate day by day.\n\n3.  **Simulation:**\n   - **Day 1:**"
+        }
+      }
+    ],
+    "created": 1796470923,
+    "model": "C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\models\\Qwen3.6-35B-A3B-UD-IQ3_S.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 527,
+      "prompt_tokens": 86,
+      "total_tokens": 613,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-ikDVTm7p1ueOvFAQk99RDlZ47scg5F50",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 86,
+      "prompt_ms": 1590.427,
+      "prompt_per_token_ms": 18.493337209302325,
+      "prompt_per_second": 54.07352868129126,
+      "predicted_n": 527,
+      "predicted_ms": 24421.624,
+      "predicted_per_token_ms": 46.42894296577947,
+      "predicted_per_second": 21.538289181751384
+    }
+  }
+}

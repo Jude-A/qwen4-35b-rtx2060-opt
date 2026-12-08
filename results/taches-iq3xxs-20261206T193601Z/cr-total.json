@@ -1,0 +1,47 @@
+{
+  "tache": "cr-total",
+  "correct": true,
+  "detail": "5040",
+  "secondes": 13.0,
+  "jetons": 253,
+  "fin": "stop",
+  "prompt": "Compte rendu de la réunion du 14 mars. Présents : Mme Ferrand (présidente), M. Okafor (trésorier), Mme Lindqvist, M. Barre. Le trésorier annonce un solde de 4 380 € au 1er mars, après paiement de la salle (650 €). La subvention municipale de 1 200 € est attendue pour avril mais n'est pas encore versée. Mme Lindqvist propose d'acheter un vidéoprojecteur à 540 € ; la décision est reportée à la prochaine réunion faute de quorum sur ce point, M. Barre ayant dû partir à 19 h 40. La date de la fête annuelle est fixée au samedi 21 juin ; Mme Ferrand se charge de la déclaration en mairie. Prochaine réunion : le 11 avril à 18 h 30.\n\nSi la subvention est versée et le vidéoprojecteur acheté, sans autre mouvement, quel sera le solde en euros ?",
+  "attendu": "('num', 5040)",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "**Calcul du solde projeté**\n\n- Solde au 1er mars (après paiement de la salle, 650 € déjà décaissés) : **4 380 €**\n- Subvention municipale attendue en avril : **+ 1 200 €**\n- Achat du vidéoprojecteur : **− 540 €**\n\n4 380 + 1 200 − 540 = **5 040 €**\n\nLe solde serait donc de 5 040 €, la salle étant déjà réglée (aucun nouveau mouvement à ce titre).\n\nRÉPONSE: 5040",
+          "reasoning_content": "Solde 4380 € après paiement de la salle. Subvention 1200 € attendue (pas encore versée) → +1200. Vidéoprojecteur 540 € → -540.\n\n4380 + 1200 - 540 = 5040.\n\nNote: \"après paiement de la salle (650 €)\" — already paid, so no further deduction.\n\nAnswer: 5040 €."
+        }
+      }
+    ],
+    "created": 1796586477,
+    "model": "C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\models\\UD-IQ3_XXS\\Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 253,
+      "prompt_tokens": 276,
+      "total_tokens": 529,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-PzYvYNipL29XruMqfvKkr2YyNyWmqjr9",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 276,
+      "prompt_ms": 2275.582,
+      "prompt_per_token_ms": 8.24486231884058,
+      "prompt_per_second": 121.28765300481372,
+      "predicted_n": 253,
+      "predicted_ms": 10717.155,
+      "predicted_per_token_ms": 42.52839285714286,
+      "predicted_per_second": 23.513703030328475
+    }
+  }
+}

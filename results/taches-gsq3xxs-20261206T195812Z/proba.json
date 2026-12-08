@@ -1,0 +1,47 @@
+{
+  "tache": "proba",
+  "correct": true,
+  "detail": "7/11",
+  "secondes": 17.6,
+  "jetons": 370,
+  "fin": "stop",
+  "prompt": "On lance deux dés équilibrés. Sachant qu'au moins un dé montre 6, quelle est la probabilité que la somme soit au moins 9 ? Donne une fraction irréductible a/b.",
+  "attendu": "('txt', '7/11')",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "## Mise en place\n\n**Événement A : « au moins un 6 »**\n\nNombre de couples avec au moins un 6 : $6 + 6 - 1 = 11$ (6 façons pour le premier dé, 6 pour le second, moins le cas (6,6) compté deux fois).\n\n**Événement B : « somme ≥ 9 »**\n\nLes couples dont la somme vaut au moins 9 :\n- (3,6), (4,6), (5,6), (6,6)\n- (6,3), (6,4), (6,5)\n\nsoit 7 couples.\n\n**Intersection A ∩ B :** tous ces couples contiennent un 6, donc $|A \\cap B| = 7$.\n\n## Calcul\n\n$$P(B \\mid A) = \\frac{|A \\cap B|}{|A|} = \\frac{7}{11}$$\n\nLa fraction 7/11 est irréductible (11 est premier et ne divise pas 7).\n\nRÉPONSE: 7/11",
+          "reasoning_content": "Two dice, at least one shows 6: 11 outcomes. Sum at least 9 among those: (6,3),(6,4),(6,5),(6,6),(3,6),(4,6),(5,6) = 7 outcomes. Wait sum ≥9: 6+3=9, 6+4=10, 6+5=11, 6+6=12, 3+6=9, 4+6=10, 5+6=11 → 7. So 7/11."
+        }
+      }
+    ],
+    "created": 1796587546,
+    "model": "C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\models\\GSQ-RCO\\Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 370,
+      "prompt_tokens": 93,
+      "total_tokens": 463,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-85JuAU051VT7qABevcMnZvq1Zgd9bRRF",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 93,
+      "prompt_ms": 1702.027,
+      "prompt_per_token_ms": 18.30136559139785,
+      "prompt_per_second": 54.64073131624821,
+      "predicted_n": 370,
+      "predicted_ms": 15878.319,
+      "predicted_per_token_ms": 43.03067479674797,
+      "predicted_per_second": 23.239235841023223
+    }
+  }
+}

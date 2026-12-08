@@ -1,0 +1,47 @@
+{
+  "tache": "c-iso",
+  "correct": true,
+  "detail": "[]",
+  "secondes": 20.2,
+  "jetons": 392,
+  "fin": "stop",
+  "prompt": "Écris `semaine_iso(annee, mois, jour)` qui renvoie le numéro de semaine ISO 8601 de la date.",
+  "attendu": "('code', 'semaine_iso', [('2026, 12, 6', 49), ('2027, 1, 1', 53), ('2024, 12, 30', 1), ('2026, 1, 5', 2)])",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\nfrom datetime import date\n\n\ndef semaine_iso(annee, mois, jour):\n    \"\"\"\n    Renvoie le numéro de semaine ISO 8601 (entre 1 et 53) de la date\n    (annee, mois, jour) donnée.\n\n    La semaine ISO commence le lundi ; la semaine 1 est celle contenant\n    le premier jeudi de l'année (ou, autrement dit, le 4 janvier).\n\n    Lève ValueError si la date est invalide.\n    \"\"\"\n    return date(annee, mois, jour).isocalendar()[1]\n```",
+          "reasoning_content": "The user wants a function `semaine_iso(annee, mois, jour)` returning the ISO 8601 week number. Only standard library. Provide just the function in a Python block.\n\nSimplest: use datetime.date(...).isocalendar()[1]. But maybe they want a manual implementation? The instruction says \"Donne uniquement la fonction Python complète (bibliothèque standard seulement)\". So just the function. I'll use datetime.\n\nLet me write it with validation maybe. Keep it clean.\n\nI could also provide a pure implementation without datetime, but standard library is allowed, so datetime is fine. Let me write a robust version that validates inputs.\n\nI'll write:\n\n```python\nfrom datetime import date\n\n\ndef semaine_iso(annee, mois, jour):\n    \"\"\"Renvoie le numéro de semaine ISO 8601 (1-53) de la date donnée.\"\"\"\n    return date(annee, mois, jour).isocalendar()[1]\n```\n\nMaybe add docstring and validation. Keep it simple but complete. I'll include a small validation raising ValueError for out-of-range values? date() already raises ValueError for invalid dates. Good.\n\nI'll give that."
+        }
+      }
+    ],
+    "created": 1796588074,
+    "model": "C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\models\\GSQ-RCO\\Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 392,
+      "prompt_tokens": 77,
+      "total_tokens": 469,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-VI3ziYLJAmad2WpuONbhf3fV1i7RJNML",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 77,
+      "prompt_ms": 1651.766,
+      "prompt_per_token_ms": 21.451506493506493,
+      "prompt_per_second": 46.61677259369669,
+      "predicted_n": 392,
+      "predicted_ms": 18457.408,
+      "predicted_per_token_ms": 47.20564705882353,
+      "predicted_per_second": 21.183906212616634
+    }
+  }
+}

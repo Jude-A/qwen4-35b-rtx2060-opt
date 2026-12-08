@@ -1,0 +1,14 @@
+{
+  "QSA": {
+    "surcharges": "BIN:downloads/opt-qsa %PROD",
+    "court_mediane": 25.122326792015137,
+    "prefill8192_s_mediane": 25.344130500000002,
+    "decode8192_mediane": 24.985613481171384
+  },
+  "FULL": {
+    "surcharges": "BIN:downloads/opt-full %PROD",
+    "court_mediane": 25.823970917624763,
+    "prefill8192_s_mediane": 25.384372,
+    "decode8192_mediane": 25.507547215852842
+  }
+}

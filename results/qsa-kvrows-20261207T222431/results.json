@@ -1,0 +1,24 @@
+{
+  "kvrows": {
+    "vram_init": {
+      "used_mib": 5453,
+      "free_mib": 503,
+      "temp_c": 67
+    },
+    "runs": [
+      {
+        "length": 8192,
+        "prefill_s": 37.31,
+        "prefill_tps": 219.6,
+        "decode_tps": 21.41,
+        "recall": true,
+        "content": "SILEX-4827.\n\nLe registre que vous avez soumis est entièrement uniforme : chaque ligne, de 00000 à 00451, porte la mention identique « dossier de maintenance classé au registre », sans aucune variation de contenu, de statut ou de priorité. Le code de contrôle SILEX-4827 figure en tête du document, ce qui en constitue l'identifiant unique et ne se répète dans aucune des lignes listées. La structure du registre — des milliers d'entrées au texte strictement répétitif — suggère un document de couverture ou",
+        "vram": {
+          "used_mib": 5548,
+          "free_mib": 408,
+          "temp_c": 71
+        }
+      }
+    ]
+  }
+}

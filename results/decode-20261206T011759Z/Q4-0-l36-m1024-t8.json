@@ -1,0 +1,54 @@
+{
+  "rate": 19.16319593242003,
+  "samples": {
+    "analyse": {
+      "usage": {
+        "completion_tokens": 160,
+        "prompt_tokens": 176,
+        "total_tokens": 336,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 176,
+        "prompt_ms": 5692.069,
+        "prompt_per_token_ms": 32.34130113636364,
+        "prompt_per_second": 30.920215478765275,
+        "predicted_n": 160,
+        "predicted_ms": 8499.265,
+        "predicted_per_token_ms": 53.45449685534591,
+        "predicted_per_second": 18.707500001470716
+      },
+      "finish": "length"
+    },
+    "code": {
+      "usage": {
+        "completion_tokens": 160,
+        "prompt_tokens": 111,
+        "total_tokens": 271,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 111,
+        "prompt_ms": 4007.235,
+        "prompt_per_token_ms": 36.101216216216216,
+        "prompt_per_second": 27.699897809836457,
+        "predicted_n": 160,
+        "predicted_ms": 8199.411,
+        "predicted_per_token_ms": 51.568622641509435,
+        "predicted_per_second": 19.39163678952061
+      },
+      "finish": "length"
+    }
+  },
+  "cpu_seconds_per_wall_second": 5.797981994930172,
+  "gpu": {
+    "free_mib": 557,
+    "temperature_c": 71
+  }
+}

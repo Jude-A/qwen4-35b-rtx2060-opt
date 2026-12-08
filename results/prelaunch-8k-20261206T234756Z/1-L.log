@@ -1,0 +1,570 @@
+0.00.074.827 W DEPRECATED: argument '-c' specified multiple times, use comma-separated values instead (only last value will be used)
+0.00.074.844 W DEPRECATED: argument '-ctk' specified multiple times, use comma-separated values instead (only last value will be used)
+0.00.074.849 W DEPRECATED: argument '-ctv' specified multiple times, use comma-separated values instead (only last value will be used)
+0.00.074.855 W DEPRECATED: argument '-ub' specified multiple times, use comma-separated values instead (only last value will be used)
+0.00.074.860 W DEPRECATED: argument '--lazy-mode' specified multiple times, use comma-separated values instead (only last value will be used)
+0.00.074.866 W DEPRECATED: argument '--cache-ram' specified multiple times, use comma-separated values instead (only last value will be used)
+0.00.074.871 W DEPRECATED: argument '--reasoning-budget' specified multiple times, use comma-separated values instead (only last value will be used)
+0.00.074.877 W DEPRECATED: argument '-t' specified multiple times, use comma-separated values instead (only last value will be used)
+0.00.074.882 W DEPRECATED: argument '-np' specified multiple times, use comma-separated values instead (only last value will be used)
+0.00.074.887 W DEPRECATED: argument '-fa' specified multiple times, use comma-separated values instead (only last value will be used)
+0.00.079.388 I srv  llama_server: initializing ...
+0.00.079.419 I cmn  common_param: common_params_print_info: build 1 (ef708d4) with MSVC 19.44.35230.0 for Windows AMD64
+0.00.079.420 I cmn  common_param: common_params_print_info: verbosity = 4 (adjust with the `-lv N` CLI arg)
+0.00.079.421 I cmn  common_param: device_info:
+0.00.171.781 I cmn  common_param:   - CUDA0   : NVIDIA GeForce RTX 2060 with Max-Q Design (6143 MiB, 5113 MiB free)
+0.00.171.797 I cmn  common_param:   - CPU     : AMD Ryzen 9 4900HS with Radeon Graphics          (23981 MiB, 16423 MiB free)
+0.00.171.873 I cmn  common_param: system_info: n_threads = 12 (n_threads_batch = 12) / 16 | CUDA : ARCHS = 750 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16,f8_e4m3-f8_e4m3 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.00.172.835 I srv          init: using 15 threads for HTTP server
+0.00.172.928 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.180.398 I srv    load_model: loading model 'C:\Users\andre\Documents\ChatGPT\Qwen 35B\models\GSQ-RCO\Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf'
+0.00.180.416 I srv    load_model: local path 'C:\Users\andre\Documents\ChatGPT\Qwen 35B\models\GSQ-RCO\Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf'
+0.00.293.721 I llama_model_loader: additional 1 GGUFs metadata loaded.
+0.00.293.733 I llama_model_loader: loaded meta data with 68 key-value pairs and 912 tensors from C:\Users\andre\Documents\ChatGPT\Qwen 35B\models\GSQ-RCO\Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf (version GGUF V3 (latest))
+0.00.293.803 I llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+0.00.293.809 I llama_model_loader: - kv   0:                       general.architecture str              = qwen4exp
+0.00.293.810 I llama_model_loader: - kv   1:                               general.type str              = model
+0.00.293.814 I llama_model_loader: - kv   2:                     general.sampling.top_k i32              = 20
+0.00.293.821 I llama_model_loader: - kv   3:                     general.sampling.top_p f32              = 0.950000
+0.00.293.823 I llama_model_loader: - kv   4:                      general.sampling.temp f32              = 1.000000
+0.00.293.824 I llama_model_loader: - kv   5:                         general.size_label str              = 256x23B
+0.00.293.825 I llama_model_loader: - kv   6:                            general.license str              = apache-2.0
+0.00.293.829 I llama_model_loader: - kv   7:                               general.tags arr[str,1]       = ["image-text-to-text"]
+0.00.293.830 I llama_model_loader: - kv   8:                    qwen4exp.context_length u32              = 1048576
+0.00.293.831 I llama_model_loader: - kv   9:                  qwen4exp.embedding_length u32              = 2048
+0.00.293.832 I llama_model_loader: - kv  10:              qwen4exp.attention.head_count u32              = 16
+0.00.293.833 I llama_model_loader: - kv  11:           qwen4exp.attention.head_count_kv u32              = 2
+0.00.293.838 I llama_model_loader: - kv  12:           qwen4exp.rope.dimension_sections arr[i32,4]       = [11, 11, 10, 0]
+0.00.293.840 I llama_model_loader: - kv  13:                    qwen4exp.rope.freq_base f32              = 10000000.000000
+0.00.293.842 I llama_model_loader: - kv  14:  qwen4exp.attention.layer_norm_rms_epsilon f32              = 0.000001
+0.00.293.843 I llama_model_loader: - kv  15:                      qwen4exp.expert_count u32              = 256
+0.00.293.844 I llama_model_loader: - kv  16:                 qwen4exp.expert_used_count u32              = 8
+0.00.293.845 I llama_model_loader: - kv  17:              qwen4exp.attention.key_length u32              = 256
+0.00.293.846 I llama_model_loader: - kv  18:            qwen4exp.attention.value_length u32              = 256
+0.00.293.847 I llama_model_loader: - kv  19:        qwen4exp.expert_feed_forward_length u32              = 512
+0.00.293.848 I llama_model_loader: - kv  20: qwen4exp.expert_shared_feed_forward_length u32              = 512
+0.00.293.849 I llama_model_loader: - kv  21:                   qwen4exp.ssm.conv_kernel u32              = 4
+0.00.293.850 I llama_model_loader: - kv  22:                    qwen4exp.ssm.state_size u32              = 128
+0.00.293.851 I llama_model_loader: - kv  23:                   qwen4exp.ssm.group_count u32              = 16
+0.00.293.851 I llama_model_loader: - kv  24:                qwen4exp.ssm.time_step_rank u32              = 32
+0.00.293.852 I llama_model_loader: - kv  25:                    qwen4exp.ssm.inner_size u32              = 4096
+0.00.293.853 I llama_model_loader: - kv  26:           qwen4exp.full_attention_interval u32              = 4
+0.00.293.854 I llama_model_loader: - kv  27:              qwen4exp.rope.dimension_count u32              = 64
+0.00.293.855 I llama_model_loader: - kv  28:            qwen4exp.hyper_connection.count u32              = 4
+0.00.293.856 I llama_model_loader: - kv  29:         qwen4exp.hyper_connection.low_rank u32              = 256
+0.00.293.857 I llama_model_loader: - kv  30:      qwen4exp.attention.indexer.head_count u32              = 4
+0.00.293.857 I llama_model_loader: - kv  31:      qwen4exp.attention.indexer.key_length u32              = 128
+0.00.293.858 I llama_model_loader: - kv  32:           qwen4exp.attention.indexer.top_k u32              = 2048
+0.00.293.860 I llama_model_loader: - kv  33:                        qwen4exp.ple.layers arr[i32,1]       = [1]
+0.00.293.861 I llama_model_loader: - kv  34:                    qwen4exp.ple.ngram_size u32              = 3
+0.00.293.862 I llama_model_loader: - kv  35:               qwen4exp.ple.heads_per_ngram u32              = 8
+0.00.293.863 I llama_model_loader: - kv  36:                   qwen4exp.ple.conv_kernel u32              = 4
+0.00.293.864 I llama_model_loader: - kv  37:                  qwen4exp.ple.eos_token_id u32              = 248044
+0.00.293.865 I llama_model_loader: - kv  38:                qwen4exp.ple.image_token_id u32              = 248056
+0.00.293.866 I llama_model_loader: - kv  39:  qwen4exp.embedding_length_per_layer_input u32              = 128
+0.00.293.870 I llama_model_loader: - kv  40:             qwen4exp.ple.layer_multipliers arr[u64,3]       = [23703573157769, 20109073645365, 8052...
+0.00.293.874 I llama_model_loader: - kv  41:                  qwen4exp.ple.head_offsets arr[u64,16]      = [0, 10000019, 20000098, 30000201, 400...
+0.00.293.878 I llama_model_loader: - kv  42:              qwen4exp.ple.head_vocab_sizes arr[u64,16]      = [10000019, 10000079, 10000103, 100001...
+0.00.293.879 I llama_model_loader: - kv  43:                       tokenizer.ggml.model str              = gpt2
+0.00.293.880 I llama_model_loader: - kv  44:                         tokenizer.ggml.pre str              = qwen4
+0.00.293.884 I llama_model_loader: - kv  45:                      tokenizer.ggml.tokens arr[str,248320]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+0.00.293.888 I llama_model_loader: - kv  46:                  tokenizer.ggml.token_type arr[i32,248320]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+0.00.293.892 I llama_model_loader: - kv  47:                      tokenizer.ggml.merges arr[str,247587]  = ["Ġ Ġ", "ĠĠ ĠĠ", "i n", "Ġ t",...
+0.00.293.893 I llama_model_loader: - kv  48:                tokenizer.ggml.eos_token_id u32              = 248046
+0.00.293.894 I llama_model_loader: - kv  49:            tokenizer.ggml.padding_token_id u32              = 248044
+0.00.293.895 I llama_model_loader: - kv  50:               tokenizer.ggml.add_bos_token bool             = false
+0.00.293.896 I llama_model_loader: - kv  51:               tokenizer.ggml.add_eos_token bool             = false
+0.00.293.909 I llama_model_loader: - kv  52:                    tokenizer.chat_template str              = {#- Qwen4 Jinja chat template for com...
+0.00.293.910 I llama_model_loader: - kv  53:                      quantize.imatrix.file str              = imatrix.gguf
+0.00.293.911 I llama_model_loader: - kv  54:                   quantize.imatrix.dataset str              = calib_qwen4-35b-a3b.tokids
+0.00.293.912 I llama_model_loader: - kv  55:             quantize.imatrix.entries_count u32              = 632
+0.00.293.913 I llama_model_loader: - kv  56:              quantize.imatrix.chunks_count u32              = 1000
+0.00.293.914 I llama_model_loader: - kv  57:               general.quantization_version u32              = 2
+0.00.293.915 I llama_model_loader: - kv  58:                       qwen4exp.block_count u32              = 41
+0.00.293.916 I llama_model_loader: - kv  59:              qwen4exp.nextn_predict_layers u32              = 1
+0.00.293.920 I llama_model_loader: - kv  60:         qwen4exp.attention.compress_ratios arr[i32,41]      = [0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0, 4, ...
+0.00.293.924 I llama_model_loader: - kv  61:        qwen4exp.attention.recurrent_layers arr[bool,41]     = [true, true, true, false, true, true,...
+0.00.293.925 I llama_model_loader: - kv  62:                               general.name str              = Qwen4 35B A3B GSQ-RCO
+0.00.293.926 I llama_model_loader: - kv  63:                           general.basename str              = Qwen4-35B-A3B
+0.00.293.927 I llama_model_loader: - kv  64:                          general.file_type u32              = 23
+0.00.293.928 I llama_model_loader: - kv  65:                                   split.no u16              = 0
+0.00.293.929 I llama_model_loader: - kv  66:                                split.count u16              = 2
+0.00.293.930 I llama_model_loader: - kv  67:                        split.tensors.count i32              = 912
+0.00.293.931 I llama_model_loader: - type  f32:  335 tensors
+0.00.293.932 I llama_model_loader: - type q8_0:  280 tensors
+0.00.293.933 I llama_model_loader: - type q4_K:   31 tensors
+0.00.293.933 I llama_model_loader: - type q5_K:   37 tensors
+0.00.293.934 I llama_model_loader: - type q6_K:   10 tensors
+0.00.293.935 I llama_model_loader: - type iq2_xxs:   11 tensors
+0.00.293.935 I llama_model_loader: - type iq2_xs:    9 tensors
+0.00.293.936 I llama_model_loader: - type iq3_xxs:   10 tensors
+0.00.293.936 I llama_model_loader: - type iq3_s:   66 tensors
+0.00.293.937 I llama_model_loader: - type iq2_s:   22 tensors
+0.00.293.938 I llama_model_loader: - type iq4_xs:   20 tensors
+0.00.293.938 I llama_model_loader: - type iq1_m:    2 tensors
+0.00.293.939 I llama_model_loader: - type bf16:   79 tensors
+0.00.293.940 I print_info: file format = GGUF V3 (latest)
+0.00.293.941 I print_info: file type   = IQ3_XXS - 3.0625 bpw
+0.00.293.943 I print_info: file size   = 52.61 GiB (8.02 BPW) 
+0.00.294.024 I llama_prepare_model_devices: using device CUDA0 (NVIDIA GeForce RTX 2060 with Max-Q Design) (0000:01:00.0) - 5113 MiB free
+0.00.522.351 I load: 0 unused tokens
+0.00.585.683 I load: printing all EOG tokens:
+0.00.585.713 I load:   - 248044 ('<|endoftext|>')
+0.00.585.714 I load:   - 248046 ('<|im_end|>')
+0.00.585.715 I load:   - 248063 ('<|fim_pad|>')
+0.00.585.715 I load:   - 248064 ('<|repo_name|>')
+0.00.585.716 I load:   - 248065 ('<|file_sep|>')
+0.00.586.253 I load: special tokens cache size = 33
+0.00.657.710 I load: token to piece cache size = 1.7581 MB
+0.00.657.748 I print_info: arch                  = qwen4exp
+0.00.657.749 I print_info: vocab_only            = 0
+0.00.657.750 I print_info: no_alloc              = 0
+0.00.657.751 I print_info: n_ctx_train           = 1048576
+0.00.657.752 I print_info: n_embd_inp            = 2048
+0.00.657.752 I print_info: n_embd                = 2048
+0.00.657.753 I print_info: n_embd_out            = 8192
+0.00.657.754 I print_info: n_layer               = 40
+0.00.657.754 I print_info: n_layer_all           = 41
+0.00.657.785 I print_info: n_head                = 16
+0.00.657.789 I print_info: n_head_kv             = 2
+0.00.657.789 I print_info: n_rot                 = 64
+0.00.657.790 I print_info: n_swa                 = 0
+0.00.657.791 I print_info: is_swa_any            = 0
+0.00.657.792 I print_info: non_causal_type       = 0
+0.00.657.792 I print_info: n_embd_head_k         = 256
+0.00.657.793 I print_info: n_embd_head_v         = 256
+0.00.657.796 I print_info: n_gqa                 = 8
+0.00.657.799 I print_info: n_embd_k_gqa          = 512
+0.00.657.802 I print_info: n_embd_v_gqa          = 512
+0.00.657.804 I print_info: f_norm_eps            = 0.0e+00
+0.00.657.808 I print_info: f_norm_rms_eps        = 1.0e-06
+0.00.657.808 I print_info: f_clamp_kqv           = 0.0e+00
+0.00.657.809 I print_info: f_max_alibi_bias      = 0.0e+00
+0.00.657.810 I print_info: f_logit_scale         = 0.0e+00
+0.00.657.810 I print_info: f_attn_scale          = 0.0e+00
+0.00.657.811 I print_info: f_attn_value_scale    = 0.0000
+0.00.657.814 I print_info: n_ff                  = 0
+0.00.657.815 I print_info: n_expert              = 256
+0.00.657.815 I print_info: n_expert_used         = 8
+0.00.657.816 I print_info: n_expert_groups       = 0
+0.00.657.816 I print_info: n_group_used          = 0
+0.00.657.817 I print_info: causal attn           = 1
+0.00.657.818 I print_info: pooling type          = -1
+0.00.657.818 I print_info: rope type             = 40
+0.00.657.819 I print_info: rope scaling          = linear
+0.00.657.821 I print_info: freq_base_train       = 10000000.0
+0.00.657.822 I print_info: freq_scale_train      = 1
+0.00.657.823 I print_info: n_ctx_orig_yarn       = 1048576
+0.00.657.824 I print_info: rope_yarn_log_mul     = 0.0000
+0.00.657.824 I print_info: rope_finetuned        = unknown
+0.00.657.825 I print_info: mrope sections        = [11, 11, 10, 0]
+0.00.657.826 I print_info: model type            = 35B.A3B
+0.00.657.827 I print_info: model params          = 56.38 B
+0.00.657.828 I print_info: general.name          = Qwen4 35B A3B GSQ-RCO
+0.00.657.832 I print_info: vocab type            = BPE
+0.00.657.832 I print_info: n_vocab               = 248320
+0.00.657.833 I print_info: n_merges              = 247587
+0.00.657.834 I print_info: BOS token             = 11 ','
+0.00.657.835 I print_info: EOS token             = 248046 '<|im_end|>'
+0.00.657.836 I print_info: EOT token             = 248046 '<|im_end|>'
+0.00.657.836 I print_info: PAD token             = 248044 '<|endoftext|>'
+0.00.657.837 I print_info: LF token              = 198 'Ċ'
+0.00.657.838 I print_info: FIM PRE token         = 248060 '<|fim_prefix|>'
+0.00.657.839 I print_info: FIM SUF token         = 248062 '<|fim_suffix|>'
+0.00.657.839 I print_info: FIM MID token         = 248061 '<|fim_middle|>'
+0.00.657.840 I print_info: FIM PAD token         = 248063 '<|fim_pad|>'
+0.00.657.840 I print_info: FIM REP token         = 248064 '<|repo_name|>'
+0.00.657.841 I print_info: FIM SEP token         = 248065 '<|file_sep|>'
+0.00.657.842 I print_info: EOG token             = 248044 '<|endoftext|>'
+0.00.657.843 I print_info: EOG token             = 248046 '<|im_end|>'
+0.00.657.843 I print_info: EOG token             = 248063 '<|fim_pad|>'
+0.00.657.844 I print_info: EOG token             = 248064 '<|repo_name|>'
+0.00.657.845 I print_info: EOG token             = 248065 '<|file_sep|>'
+0.00.657.845 I print_info: max token length      = 256
+0.00.657.876 I load_tensors: loading model tensors, this can take a while... (load_mode = mmap)
+0.00.658.270 I add: tensor per_layer_token_embd.weight (size = 39063 MiB) lazy read enabled
+0.00.658.858 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance
+0.00.700.533 W model has unused tensor blk.40.hc_attn_norm.weight (size = 32768 bytes) -- ignoring
+0.00.700.555 W model has unused tensor blk.40.hc_attn_up.weight (size = 1179648 bytes) -- ignoring
+0.00.700.607 W model has unused tensor blk.40.hc_attn_down_inject.weight (size = 1198080 bytes) -- ignoring
+0.00.700.755 W model has unused tensor blk.40.hc_ffn_norm.weight (size = 32768 bytes) -- ignoring
+0.00.700.772 W model has unused tensor blk.40.hc_ffn_up.weight (size = 1179648 bytes) -- ignoring
+0.00.700.825 W model has unused tensor blk.40.hc_ffn_down_inject.weight (size = 1198080 bytes) -- ignoring
+0.00.701.029 W model has unused tensor blk.40.attn_q.weight (size = 9437184 bytes) -- ignoring
+0.00.701.080 W model has unused tensor blk.40.attn_k.weight (size = 589824 bytes) -- ignoring
+0.00.701.129 W model has unused tensor blk.40.attn_v.weight (size = 589824 bytes) -- ignoring
+0.00.701.211 W model has unused tensor blk.40.attn_output.weight (size = 4718592 bytes) -- ignoring
+0.00.701.264 W model has unused tensor blk.40.attn_q_norm.weight (size = 1024 bytes) -- ignoring
+0.00.701.277 W model has unused tensor blk.40.attn_k_norm.weight (size = 1024 bytes) -- ignoring
+0.00.701.292 W model has unused tensor blk.40.indexer.q_proj.weight (size = 2097152 bytes) -- ignoring
+0.00.701.346 W model has unused tensor blk.40.indexer.k_proj.weight (size = 524288 bytes) -- ignoring
+0.00.701.399 W model has unused tensor blk.40.indexer.q_norm.weight (size = 512 bytes) -- ignoring
+0.00.701.413 W model has unused tensor blk.40.indexer.k_norm.weight (size = 512 bytes) -- ignoring
+0.00.701.427 W model has unused tensor blk.40.ffn_gate_inp.weight (size = 2097152 bytes) -- ignoring
+0.00.701.477 W model has unused tensor blk.40.ffn_down_exps.weight (size = 150994944 bytes) -- ignoring
+0.00.701.579 W model has unused tensor blk.40.ffn_gate_exps.weight (size = 150994944 bytes) -- ignoring
+0.00.701.635 W model has unused tensor blk.40.ffn_up_exps.weight (size = 150994944 bytes) -- ignoring
+0.00.701.688 W model has unused tensor blk.40.ffn_gate_inp_shexp.weight (size = 8192 bytes) -- ignoring
+0.00.701.743 W model has unused tensor blk.40.ffn_gate_shexp.weight (size = 589824 bytes) -- ignoring
+0.00.701.798 W model has unused tensor blk.40.ffn_up_shexp.weight (size = 589824 bytes) -- ignoring
+0.00.701.851 W model has unused tensor blk.40.ffn_down_shexp.weight (size = 589824 bytes) -- ignoring
+0.00.701.906 W model has unused tensor blk.40.nextn.eh_proj.weight (size = 4718592 bytes) -- ignoring
+0.00.701.965 W model has unused tensor blk.40.nextn.enorm.weight (size = 8192 bytes) -- ignoring
+0.00.701.993 W model has unused tensor blk.40.nextn.hnorm.weight (size = 32768 bytes) -- ignoring
+0.00.702.011 W model has unused tensor blk.40.nextn.hc_head_norm.weight (size = 32768 bytes) -- ignoring
+0.00.702.033 W model has unused tensor blk.40.nextn.hc_head_down.weight (size = 1179648 bytes) -- ignoring
+0.00.702.091 W model has unused tensor blk.40.nextn.hc_head_up.weight (size = 1179648 bytes) -- ignoring
+0.00.703.230 I load_tensors: enabling prefetch for 'per_layer_token_embd.weight'
+0.02.549.887 I load_tensors: offloading output layer to GPU
+0.02.549.895 I load_tensors: offloading 40 repeating layers to GPU
+0.02.549.903 I load_tensors: offloaded 42/42 layers to GPU
+0.02.549.908 I load_tensors:   CPU_Mapped model buffer size =   970.00 MiB
+0.02.549.910 I load_tensors:   CPU_Mapped model buffer size =   110.00 MiB
+0.02.549.911 I load_tensors:   CPU_Mapped model buffer size =    66.00 MiB
+0.02.549.912 I load_tensors:   CPU_Mapped model buffer size =    66.00 MiB
+0.02.549.913 I load_tensors:   CPU_Mapped model buffer size =    74.00 MiB
+0.02.549.914 I load_tensors:   CPU_Mapped model buffer size =    66.00 MiB
+0.02.549.915 I load_tensors:   CPU_Mapped model buffer size =    66.00 MiB
+0.02.549.916 I load_tensors:   CPU_Mapped model buffer size =    82.00 MiB
+0.02.549.917 I load_tensors:   CPU_Mapped model buffer size =    82.00 MiB
+0.02.549.918 I load_tensors:   CPU_Mapped model buffer size =    82.00 MiB
+0.02.549.919 I load_tensors:   CPU_Mapped model buffer size =   110.00 MiB
+0.02.549.920 I load_tensors:   CPU_Mapped model buffer size =    66.00 MiB
+0.02.549.921 I load_tensors:   CPU_Mapped model buffer size =    66.00 MiB
+0.02.549.923 I load_tensors:   CPU_Mapped model buffer size =   110.00 MiB
+0.02.549.924 I load_tensors:   CPU_Mapped model buffer size =    74.00 MiB
+0.02.549.925 I load_tensors:   CPU_Mapped model buffer size =    74.00 MiB
+0.02.549.926 I load_tensors:   CPU_Mapped model buffer size =   110.00 MiB
+0.02.549.927 I load_tensors:   CPU_Mapped model buffer size =    82.00 MiB
+0.02.549.928 I load_tensors:   CPU_Mapped model buffer size =    82.00 MiB
+0.02.549.929 I load_tensors:   CPU_Mapped model buffer size =   110.00 MiB
+0.02.549.930 I load_tensors:   CPU_Mapped model buffer size =   110.00 MiB
+0.02.549.931 I load_tensors:   CPU_Mapped model buffer size =   110.00 MiB
+0.02.549.932 I load_tensors:   CPU_Mapped model buffer size =    98.00 MiB
+0.02.549.933 I load_tensors:   CPU_Mapped model buffer size =    82.00 MiB
+0.02.549.934 I load_tensors:   CPU_Mapped model buffer size =    82.00 MiB
+0.02.549.935 I load_tensors:   CPU_Mapped model buffer size =   110.00 MiB
+0.02.549.935 I load_tensors:   CPU_Mapped model buffer size =    66.00 MiB
+0.02.549.936 I load_tensors:   CPU_Mapped model buffer size =    66.00 MiB
+0.02.549.937 I load_tensors:   CPU_Mapped model buffer size =    98.00 MiB
+0.02.549.938 I load_tensors:   CPU_Mapped model buffer size =    82.00 MiB
+0.02.549.939 I load_tensors:   CPU_Mapped model buffer size =    82.00 MiB
+0.02.549.940 I load_tensors:   CPU_Mapped model buffer size =   110.00 MiB
+0.02.549.941 I load_tensors:   CPU_Mapped model buffer size =    82.00 MiB
+0.02.549.942 I load_tensors:   CPU_Mapped model buffer size =    82.00 MiB
+0.02.549.943 I load_tensors:   CPU_Mapped model buffer size =    82.00 MiB
+0.02.549.944 I load_tensors:   CPU_Mapped model buffer size =    74.00 MiB
+0.02.549.945 I load_tensors:   CPU_Mapped model buffer size =    74.00 MiB
+0.02.549.946 I load_tensors:   CPU_Mapped model buffer size =   110.00 MiB
+0.02.549.946 I load_tensors:   CPU_Mapped model buffer size =    98.00 MiB
+0.02.549.947 I load_tensors:   CPU_Mapped model buffer size =    98.00 MiB
+0.02.549.948 I load_tensors:   CPU_Mapped model buffer size =   110.00 MiB
+0.02.549.949 I load_tensors:   CPU_Mapped model buffer size =    66.00 MiB
+0.02.549.950 I load_tensors:   CPU_Mapped model buffer size =    66.00 MiB
+0.02.549.951 I load_tensors:   CPU_Mapped model buffer size =   110.00 MiB
+0.02.549.952 I load_tensors:   CPU_Mapped model buffer size =   110.00 MiB
+0.02.549.953 I load_tensors:   CPU_Mapped model buffer size =   110.00 MiB
+0.02.549.954 I load_tensors:   CPU_Mapped model buffer size =   110.00 MiB
+0.02.549.954 I load_tensors:   CPU_Mapped model buffer size =   110.00 MiB
+0.02.549.955 I load_tensors:   CPU_Mapped model buffer size =   110.00 MiB
+0.02.549.956 I load_tensors:   CPU_Mapped model buffer size =   110.00 MiB
+0.02.549.957 I load_tensors:   CPU_Mapped model buffer size =    82.00 MiB
+0.02.549.958 I load_tensors:   CPU_Mapped model buffer size =    82.00 MiB
+0.02.549.959 I load_tensors:   CPU_Mapped model buffer size =   110.00 MiB
+0.02.549.960 I load_tensors:   CPU_Mapped model buffer size =    82.00 MiB
+0.02.549.960 I load_tensors:   CPU_Mapped model buffer size =    82.00 MiB
+0.02.549.961 I load_tensors:   CPU_Mapped model buffer size =   110.00 MiB
+0.02.549.962 I load_tensors:   CPU_Mapped model buffer size =   110.00 MiB
+0.02.549.963 I load_tensors:   CPU_Mapped model buffer size =   110.00 MiB
+0.02.549.964 I load_tensors:   CPU_Mapped model buffer size =   110.00 MiB
+0.02.549.965 I load_tensors:   CPU_Mapped model buffer size =   110.00 MiB
+0.02.549.966 I load_tensors:   CPU_Mapped model buffer size =   110.00 MiB
+0.02.549.966 I load_tensors:   CPU_Mapped model buffer size =   110.00 MiB
+0.02.549.967 I load_tensors:   CPU_Mapped model buffer size =   110.00 MiB
+0.02.549.968 I load_tensors:   CPU_Mapped model buffer size =   110.00 MiB
+0.02.549.969 I load_tensors:   CPU_Mapped model buffer size =   110.00 MiB
+0.02.549.970 I load_tensors:   CPU_Mapped model buffer size =    74.00 MiB
+0.02.549.971 I load_tensors:   CPU_Mapped model buffer size =    74.00 MiB
+0.02.549.972 I load_tensors:   CPU_Mapped model buffer size =   110.00 MiB
+0.02.549.973 I load_tensors:   CPU_Mapped model buffer size =   110.00 MiB
+0.02.549.974 I load_tensors:   CPU_Mapped model buffer size =   110.00 MiB
+0.02.549.975 I load_tensors:   CPU_Mapped model buffer size =   110.00 MiB
+0.02.549.976 I load_tensors:   CPU_Mapped model buffer size =   110.00 MiB
+0.02.549.977 I load_tensors:   CPU_Mapped model buffer size =   110.00 MiB
+0.02.549.978 I load_tensors:   CPU_Mapped model buffer size =   110.00 MiB
+0.02.549.979 I load_tensors:   CPU_Mapped model buffer size =   110.00 MiB
+0.02.549.979 I load_tensors:   CPU_Mapped model buffer size =   110.00 MiB
+0.02.549.980 I load_tensors:   CPU_Mapped model buffer size =    98.00 MiB
+0.02.549.981 I load_tensors:   CPU_Mapped model buffer size =    74.00 MiB
+0.02.549.982 I load_tensors:   CPU_Mapped model buffer size =    74.00 MiB
+0.02.549.983 I load_tensors:   CPU_Mapped model buffer size =   110.00 MiB
+0.02.549.984 I load_tensors:   CPU_Mapped model buffer size =   110.00 MiB
+0.02.549.985 I load_tensors:   CPU_Mapped model buffer size =   110.00 MiB
+0.02.549.985 I load_tensors:   CPU_Mapped model buffer size =    82.00 MiB
+0.02.549.986 I load_tensors:   CPU_Mapped model buffer size =    82.00 MiB
+0.02.549.987 I load_tensors:   CPU_Mapped model buffer size =    82.00 MiB
+0.02.549.988 I load_tensors:   CPU_Mapped model buffer size =   110.00 MiB
+0.02.549.989 I load_tensors:   CPU_Mapped model buffer size =   110.00 MiB
+0.02.549.990 I load_tensors:   CPU_Mapped model buffer size =   110.00 MiB
+0.02.549.991 I load_tensors:   CPU_Mapped model buffer size =   110.00 MiB
+0.02.549.992 I load_tensors:   CPU_Mapped model buffer size =   110.00 MiB
+0.02.549.993 I load_tensors:   CPU_Mapped model buffer size =   110.00 MiB
+0.02.549.994 I load_tensors:   CPU_Mapped model buffer size =   110.00 MiB
+0.02.549.994 I load_tensors:   CPU_Mapped model buffer size =   110.00 MiB
+0.02.549.995 I load_tensors:   CPU_Mapped model buffer size =   110.00 MiB
+0.02.549.996 I load_tensors:   CPU_Mapped model buffer size =   110.00 MiB
+0.02.549.997 I load_tensors:   CPU_Mapped model buffer size =   110.00 MiB
+0.02.549.998 I load_tensors:   CPU_Mapped model buffer size =   110.00 MiB
+0.02.549.999 I load_tensors:   CPU_Mapped model buffer size =   110.00 MiB
+0.02.550.000 I load_tensors:   CPU_Mapped model buffer size =    82.00 MiB
+0.02.550.000 I load_tensors:   CPU_Mapped model buffer size =    82.00 MiB
+0.02.550.001 I load_tensors:   CPU_Mapped model buffer size =   110.00 MiB
+0.02.550.002 I load_tensors:   CPU_Mapped model buffer size =    98.00 MiB
+0.02.550.003 I load_tensors:   CPU_Mapped model buffer size =    98.00 MiB
+0.02.550.004 I load_tensors:   CPU_Mapped model buffer size =    82.00 MiB
+0.02.550.005 I load_tensors:   CPU_Mapped model buffer size =   110.00 MiB
+0.02.550.006 I load_tensors:   CPU_Mapped model buffer size =   110.00 MiB
+0.02.550.006 I load_tensors:   CPU_Mapped model buffer size =   110.00 MiB
+0.02.550.007 I load_tensors:   CPU_Mapped model buffer size =   110.00 MiB
+0.02.550.008 I load_tensors:   CPU_Mapped model buffer size =   110.00 MiB
+0.02.550.010 I load_tensors:        CUDA0 model buffer size =  2957.40 MiB
+0.02.550.011 I load_tensors:   CPU_Mapped model buffer size = 39063.38 MiB
+0.03.876.467 I cmn  common_init_: added <|endoftext|> logit bias = -inf
+0.03.876.479 I cmn  common_init_: added <|im_end|> logit bias = -inf
+0.03.876.481 I cmn  common_init_: added <|fim_pad|> logit bias = -inf
+0.03.876.482 I cmn  common_init_: added <|repo_name|> logit bias = -inf
+0.03.876.483 I cmn  common_init_: added <|file_sep|> logit bias = -inf
+0.03.876.627 I llama_context: constructing llama_context
+0.03.876.643 I llama_context: n_seq_max             = 1
+0.03.876.643 I llama_context: n_ctx                 = 73728
+0.03.876.644 I llama_context: n_ctx_seq             = 73728
+0.03.876.645 I llama_context: n_batch               = 2048
+0.03.876.645 I llama_context: n_ubatch              = 1024
+0.03.876.646 I llama_context: causal_attn           = 1
+0.03.876.647 I llama_context: flash_attn            = enabled
+0.03.876.647 I llama_context: kv_unified            = false
+0.03.876.651 I llama_context: freq_base             = 10000000.0
+0.03.876.653 I llama_context: freq_scale            = 1
+0.03.876.653 I llama_context: n_rs_seq              = 0
+0.03.876.654 I llama_context: rs_replay             = false
+0.03.876.654 I llama_context: n_outputs_max         = 1
+0.03.876.655 I llama_context: n_outputs_max_per_seq = 1
+0.03.876.656 I llama_context: n_ctx_seq (73728) < n_ctx_train (1048576) -- the full capacity of the model will not be utilized
+0.03.877.349 I llama_context:  CUDA_Host  output buffer size =     0.95 MiB
+0.03.894.285 I llama_kv_cache:      CUDA0 KV buffer size =   405.00 MiB
+0.03.894.297 I llama_kv_cache: size =  405.00 MiB ( 73728 cells,  10 layers,  1/1 seqs), K (q4_0):  202.50 MiB, V (q4_0):  202.50 MiB
+0.03.894.309 I llama_kv_cache: n_rot_k = 256, n_embd_head_k_all = 256
+0.03.894.310 I llama_kv_cache: n_rot_v = 64, n_embd_head_k_all = 256
+0.03.895.643 I init_rotation:      CUDA0 rotation buffer size =     2.66 MiB
+0.03.900.180 I llama_memory_recurrent:      CUDA0 RS buffer size =    63.09 MiB
+0.03.900.195 I llama_memory_recurrent: size =   63.09 MiB (     1 cells,  40 layers,  1 seqs  0 rs_seq), R (f32):    2.81 MiB, S (f32):   60.00 MiB, P (f32):    0.28 MiB
+0.03.900.208 I operator (): creating indexer KV cache, size = 73728 cells
+0.03.907.084 I llama_kv_cache:      CUDA0 KV buffer size =   101.25 MiB
+0.03.907.094 I llama_kv_cache: size =  101.25 MiB ( 73728 cells,  10 layers,  1/1 seqs), K (q4_0):  101.25 MiB, V (q4_0):    0.00 MiB
+0.03.907.105 I llama_kv_cache: n_rot_k = 256, n_embd_head_k_all = 256
+0.03.907.106 I llama_kv_cache: n_rot_v = 0, n_embd_head_k_all = 0
+0.03.908.892 I init_rotation:      CUDA0 rotation buffer size =     2.50 MiB
+0.03.949.480 I impl:      CUDA0 MoE cache size =  1019.77 MiB for 10416.00 MiB of host experts, 95% of the misses on the CPU
+0.03.949.491 I impl:  4 layers, iq3_s:    91 slots (8.9%, 2.8 tokens worth)
+0.03.949.493 I impl:  1 layers, iq2_xs:    16 slots (6.2%, 2.0 tokens worth)
+0.03.949.495 I impl:  2 layers, iq2_s:    41 slots (8.0%, 2.6 tokens worth)
+0.03.949.497 I impl:  2 layers, iq3_s:    41 slots (8.0%, 2.6 tokens worth)
+0.03.949.498 I impl:  5 layers, iq3_s:   116 slots (9.1%, 2.9 tokens worth)
+0.03.949.500 I impl: 15 layers, iq3_s:   368 slots (9.6%, 3.1 tokens worth)
+0.03.949.502 I impl:  2 layers, iq3_xxs:    41 slots (8.0%, 2.6 tokens worth)
+0.03.949.503 I impl:  1 layers, iq2_s:    16 slots (6.2%, 2.0 tokens worth)
+0.03.949.505 I impl:  2 layers, iq3_s:    41 slots (8.0%, 2.6 tokens worth)
+0.03.949.506 I impl:  1 layers, iq3_xxs:    16 slots (6.2%, 2.0 tokens worth)
+0.03.949.508 I impl:  1 layers, iq2_s:    16 slots (6.2%, 2.0 tokens worth)
+0.03.949.519 I sched_reserve: reserving ...
+0.03.949.847 I resolve_fused_ops: resolving fused DeepSeek V4 HC support:
+0.03.955.145 I resolve_fused_ops: fused DeepSeek V4 HC pre enabled
+0.03.960.142 I resolve_fused_ops: fused DeepSeek V4 HC comb enabled
+0.03.964.584 I resolve_fused_ops: fused DeepSeek V4 HC post enabled
+0.03.964.597 I resolve_fused_ops: resolving fused top-k mask support:
+0.03.968.774 I resolve_fused_ops: fused top-k mask enabled
+0.03.999.228 I sched_reserve:      CUDA0 compute buffer size =   572.95 MiB
+0.03.999.242 I sched_reserve:  CUDA_Host compute buffer size =    77.31 MiB
+0.03.999.251 I sched_reserve: graph (pp bs=1024, tg bs=1): nodes = 5510 / 5978, splits = 110 / 110, input objects = 6 / 6, input tensors = 18 / 18
+0.03.999.253 I sched_reserve: reserve took 49.73 ms, sched copies = 1
+0.03.999.663 I cmn          init: llama threadpool init, n_threads = 12
+0.03.999.678 I cmn  common_init_: warming up the model with an empty run - please wait ... (--no-warmup to disable)
+0.04.835.509 I cmn  common_conte: the context does not support partial sequence removal
+0.04.842.711 I srv    load_model: speculative decoding will use checkpoints
+0.04.842.722 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 73728, kv_unified = 'false'
+0.04.842.758 I spec common_specu: no implementations specified for speculative decoding
+0.04.842.763 I slot   load_model: id  0 | task -1 | new slot, n_ctx = 73728
+0.04.842.812 I srv    load_model: prompt cache is disabled - use `--cache-ram N` to enable it
+0.04.842.813 I srv    load_model: for more info see https://github.com/ggml-org/llama.cpp/pull/16391
+0.04.842.814 I srv    load_model: context checkpoints enabled, max = 32, min spacing = 8192
+0.04.842.849 W srv          init: --cache-idle-slots requires --cache-ram, disabling
+0.04.855.944 I srv          init: init: chat template, example_format: '<|im_start|>system
+Reasoning effort is set to high.<|im_end|>
+<|im_start|>system
+You are a helpful assistant<|im_end|>
+<|im_start|>user
+Hello<|im_end|>
+<|im_start|>assistant
+<think></think>Hi there<|im_end|>
+<|im_start|>user
+How are you?<|im_end|>
+<|im_start|>assistant
+<think>'
+0.04.857.120 I srv          init: init: chat template, thinking = 1
+0.04.857.161 I srv          init: preserve_reasoning kwarg: true
+0.04.857.162 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.04.857.203 I srv  server_run_i: model loaded
+0.04.857.388 I srv  server_on_li: listening on http://127.0.0.1:8091
+0.04.857.550 I srv  update_slots: all slots are idle
+0.05.538.906 I srv  server_strea: conv_id= (empty=1)
+0.05.539.169 I slot       select: id  0 | task -1 |  - skipping, slot is empty
+0.05.539.179 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.05.539.217 I cmn  common_reaso: activated, budget=2048 tokens
+0.05.539.218 I cmn  common_reaso: deactivated (natural end)
+0.05.539.237 I slot launch_slot_: id  0 | task -1 | sampler chain: logits -> logit-bias -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+0.05.539.252 I slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 20, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.05.539.254 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.05.539.268 I slot  operator (): id  0 | task 0 | new prompt, n_ctx_slot = 73728, n_keep = 0, task.n_tokens = 37
+0.05.539.274 I slot  operator (): id  0 | task 0 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.06.264.499 I slot  operator (): id  0 | task 0 | cached n_tokens = 13, memory_seq_rm [13, end)
+0.06.305.896 I slot create_check: id  0 | task 0 | created context checkpoint 1 of 32 (pos_min = 12, pos_max = 12, n_tokens = 13, size = 63.094 MiB)
+0.06.931.060 I slot  operator (): id  0 | task 0 | cached n_tokens = 33, memory_seq_rm [33, end)
+0.06.931.095 I slot init_sampler: id  0 | task 0 | init sampler, took 0.02 ms, tokens: text = 37, total = 37
+0.06.988.373 I slot create_check: id  0 | task 0 | created context checkpoint 2 of 32 (pos_min = 32, pos_max = 32, n_tokens = 33, size = 63.094 MiB)
+0.08.581.701 I slot print_timing: id  0 | task 0 | prompt eval time =    1678.05 ms /    37 tokens (   45.35 ms per token,    22.05 tokens per second)
+0.08.581.716 I slot print_timing: id  0 | task 0 |        eval time =    1364.36 ms /    24 tokens (   59.32 ms per token,    16.86 tokens per second)
+0.08.581.718 I slot print_timing: id  0 | task 0 |       total time =    3042.41 ms /    61 tokens
+0.08.581.719 I slot print_timing: id  0 | task 0 |    graphs reused =         23
+0.08.581.720 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+0.08.581.766 I slot      release: id  0 | task 0 | stop processing: n_tokens = 60, truncated = 0
+0.08.581.780 I srv  update_slots: all slots are idle
+0.08.585.236 I srv  server_strea: conv_id= (empty=1)
+0.08.585.690 I slot       select: id  0 | task -1 |  - checking sim = 0.051 (9/176) > 0.100
+0.08.585.697 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 60, t_last = 8513149
+0.08.585.725 I cmn  common_reaso: activated, budget=2048 tokens
+0.08.586.109 I slot launch_slot_: id  0 | task -1 | sampler chain: logits -> logit-bias -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+0.08.586.125 I slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 20, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.08.586.128 I slot launch_slot_: id  0 | task 27 | processing task, is_child = 0
+0.08.586.137 I slot  operator (): id  0 | task 27 | new prompt, n_ctx_slot = 73728, n_keep = 0, task.n_tokens = 176
+0.08.586.141 I slot  operator (): id  0 | task 27 | erased invalidated context checkpoint (pos_min = 12, pos_max = 12, n_tokens = 13, n_swa = 0, pos_next = 0, size = 63.094 MiB)
+0.08.593.809 I slot  operator (): id  0 | task 27 | erased invalidated context checkpoint (pos_min = 32, pos_max = 32, n_tokens = 33, n_swa = 0, pos_next = 0, size = 63.094 MiB)
+0.08.600.957 I slot  operator (): id  0 | task 27 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.08.939.914 I slot  operator (): id  0 | task 27 | cached n_tokens = 13, memory_seq_rm [13, end)
+0.08.979.412 I slot create_check: id  0 | task 27 | created context checkpoint 1 of 32 (pos_min = 12, pos_max = 12, n_tokens = 13, size = 63.094 MiB)
+0.10.960.505 I slot  operator (): id  0 | task 27 | cached n_tokens = 172, memory_seq_rm [172, end)
+0.10.960.619 I slot init_sampler: id  0 | task 27 | init sampler, took 0.07 ms, tokens: text = 176, total = 176
+0.11.006.713 I slot create_check: id  0 | task 27 | created context checkpoint 2 of 32 (pos_min = 171, pos_max = 171, n_tokens = 172, size = 63.094 MiB)
+0.14.980.935 I sched_graph_realloc: graph reallocation: nodes = 6462 (changed = 0), splits = 110, n_same = 1, n_diff = 0
+0.15.067.448 I sched_graph_realloc: graph reallocation: nodes = 6462 (changed = 0), splits = 110, n_same = 2, n_diff = 0
+0.15.974.141 I slot print_timing: id  0 | task 27 | n_gen =    100, tg =  20.57 t/s, tg_3s =  20.77 t/s
+0.19.013.035 I slot print_timing: id  0 | task 27 | n_gen =    166, tg =  21.01 t/s, tg_3s =  21.72 t/s
+0.22.024.144 I slot print_timing: id  0 | task 27 | n_gen =    237, tg =  21.72 t/s, tg_3s =  23.58 t/s
+0.25.026.910 I slot print_timing: id  0 | task 27 | n_gen =    308, tg =  22.14 t/s, tg_3s =  23.64 t/s
+0.26.206.756 I sched_graph_realloc: graph reallocation: nodes = 6462 (changed = 0), splits = 110, n_same = 3, n_diff = 0
+0.26.288.322 I sched_graph_realloc: graph reallocation: nodes = 6462 (changed = 0), splits = 110, n_same = 4, n_diff = 0
+0.28.039.901 I slot print_timing: id  0 | task 27 | n_gen =    377, tg =  22.28 t/s, tg_3s =  22.90 t/s
+0.31.061.297 I slot print_timing: id  0 | task 27 | n_gen =    446, tg =  22.36 t/s, tg_3s =  22.84 t/s
+0.33.832.921 I slot print_timing: id  0 | task 27 | prompt eval time =    2574.41 ms /   176 tokens (   14.63 ms per token,    68.37 tokens per second)
+0.33.832.941 I slot print_timing: id  0 | task 27 |        eval time =   22672.35 ms /   512 tokens (   44.37 ms per token,    22.54 tokens per second)
+0.33.832.944 I slot print_timing: id  0 | task 27 |       total time =   25246.77 ms /   688 tokens
+0.33.832.945 I slot print_timing: id  0 | task 27 |    graphs reused =        529
+0.33.832.947 I slot print_timing: id  0 | task 27 |   graph reallocs =          4    /     0        (same size) / (changed size)
+0.33.833.027 I slot      release: id  0 | task 27 | stop processing: n_tokens = 687, truncated = 0
+0.33.833.052 I srv  update_slots: all slots are idle
+0.33.836.644 I srv  server_strea: conv_id= (empty=1)
+0.33.837.095 I slot       select: id  0 | task -1 |  - checking sim = 0.081 (9/111) > 0.100
+0.33.837.105 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 687, t_last = 33764410
+0.33.837.146 I cmn  common_reaso: activated, budget=2048 tokens
+0.33.837.147 I cmn  common_reaso: deactivated (natural end)
+0.33.837.588 I slot launch_slot_: id  0 | task -1 | sampler chain: logits -> logit-bias -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+0.33.837.613 I slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 20, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.33.837.616 I slot launch_slot_: id  0 | task 542 | processing task, is_child = 0
+0.33.837.629 I slot  operator (): id  0 | task 542 | new prompt, n_ctx_slot = 73728, n_keep = 0, task.n_tokens = 111
+0.33.837.635 I slot  operator (): id  0 | task 542 | erased invalidated context checkpoint (pos_min = 12, pos_max = 12, n_tokens = 13, n_swa = 0, pos_next = 0, size = 63.094 MiB)
+0.33.845.648 I slot  operator (): id  0 | task 542 | erased invalidated context checkpoint (pos_min = 171, pos_max = 171, n_tokens = 172, n_swa = 0, pos_next = 0, size = 63.094 MiB)
+0.33.853.026 I slot  operator (): id  0 | task 542 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.34.302.486 I slot  operator (): id  0 | task 542 | cached n_tokens = 13, memory_seq_rm [13, end)
+0.34.330.429 I slot create_check: id  0 | task 542 | created context checkpoint 1 of 32 (pos_min = 12, pos_max = 12, n_tokens = 13, size = 63.094 MiB)
+0.35.580.052 I slot  operator (): id  0 | task 542 | cached n_tokens = 107, memory_seq_rm [107, end)
+0.35.580.133 I slot init_sampler: id  0 | task 542 | init sampler, took 0.05 ms, tokens: text = 111, total = 111
+0.35.614.242 I slot create_check: id  0 | task 542 | created context checkpoint 2 of 32 (pos_min = 106, pos_max = 106, n_tokens = 107, size = 63.094 MiB)
+0.40.437.901 I slot print_timing: id  0 | task 542 | n_gen =    100, tg =  21.29 t/s, tg_3s =  21.51 t/s
+0.42.408.379 I sched_graph_realloc: graph reallocation: nodes = 6462 (changed = 0), splits = 110, n_same = 5, n_diff = 0
+0.42.482.988 I sched_graph_realloc: graph reallocation: nodes = 6462 (changed = 0), splits = 110, n_same = 6, n_diff = 0
+0.43.443.053 I slot print_timing: id  0 | task 542 | n_gen =    162, tg =  21.03 t/s, tg_3s =  20.63 t/s
+0.46.448.447 I slot print_timing: id  0 | task 542 | n_gen =    232, tg =  21.67 t/s, tg_3s =  23.29 t/s
+0.49.456.302 I slot print_timing: id  0 | task 542 | n_gen =    302, tg =  22.02 t/s, tg_3s =  23.27 t/s
+0.52.489.516 I slot print_timing: id  0 | task 542 | n_gen =    369, tg =  22.03 t/s, tg_3s =  22.09 t/s
+0.53.901.957 I sched_graph_realloc: graph reallocation: nodes = 6462 (changed = 0), splits = 110, n_same = 7, n_diff = 0
+0.53.980.525 I sched_graph_realloc: graph reallocation: nodes = 6462 (changed = 0), splits = 110, n_same = 8, n_diff = 0
+0.55.503.487 I slot print_timing: id  0 | task 542 | n_gen =    436, tg =  22.06 t/s, tg_3s =  22.23 t/s
+0.58.519.531 I slot print_timing: id  0 | task 542 | n_gen =    506, tg =  22.22 t/s, tg_3s =  23.21 t/s
+0.58.789.052 I slot print_timing: id  0 | task 542 | prompt eval time =    1950.83 ms /   111 tokens (   17.58 ms per token,    56.90 tokens per second)
+0.58.789.065 I slot print_timing: id  0 | task 542 |        eval time =   23000.58 ms /   512 tokens (   45.01 ms per token,    22.22 tokens per second)
+0.58.789.067 I slot print_timing: id  0 | task 542 |       total time =   24951.41 ms /   623 tokens
+0.58.789.068 I slot print_timing: id  0 | task 542 |    graphs reused =       1035
+0.58.789.070 I slot print_timing: id  0 | task 542 |   graph reallocs =          8    /     0        (same size) / (changed size)
+0.58.789.125 I slot      release: id  0 | task 542 | stop processing: n_tokens = 622, truncated = 0
+0.58.789.151 I srv  update_slots: all slots are idle
+0.58.980.611 I srv  server_strea: conv_id= (empty=1)
+0.58.981.790 I slot       select: id  0 | task -1 |  - checking sim = 0.002 (16/8192) > 0.100
+0.58.981.800 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 622, t_last = 58720508
+0.58.982.038 I slot launch_slot_: id  0 | task -1 | sampler chain: logits -> logit-bias -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+0.58.982.056 I slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 20, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.58.982.059 I slot launch_slot_: id  0 | task 1057 | processing task, is_child = 0
+0.58.982.070 I slot  operator (): id  0 | task 1057 | new prompt, n_ctx_slot = 73728, n_keep = 0, task.n_tokens = 8192
+0.58.982.075 I slot  operator (): id  0 | task 1057 | erased invalidated context checkpoint (pos_min = 12, pos_max = 12, n_tokens = 13, n_swa = 0, pos_next = 0, size = 63.094 MiB)
+0.58.985.462 I slot  operator (): id  0 | task 1057 | erased invalidated context checkpoint (pos_min = 106, pos_max = 106, n_tokens = 107, n_swa = 0, pos_next = 0, size = 63.094 MiB)
+0.58.988.808 I slot  operator (): id  0 | task 1057 | cached n_tokens = 0, memory_seq_rm [0, end)
+1.01.521.834 I sched_graph_realloc: graph reallocation: nodes = 5922 (changed = 0), splits = 110, n_same = 9, n_diff = 0
+1.03.874.379 I slot print_timing: id  0 | task 1057 | prompt processing, n_tokens =   2048, progress = 0.25, t =   4.89 s / 418.62 tokens per second
+1.03.874.399 I slot  operator (): id  0 | task 1057 | cached n_tokens = 2048, memory_seq_rm [2048, end)
+1.03.883.368 I sched_graph_realloc: graph reallocation: nodes = 5922 (changed = 0), splits = 110, n_same = 10, n_diff = 0
+1.06.159.474 I sched_graph_realloc: graph reallocation: nodes = 5922 (changed = 0), splits = 110, n_same = 11, n_diff = 0
+1.08.535.855 I slot print_timing: id  0 | task 1057 | prompt processing, n_tokens =   4096, progress = 0.50, t =   9.55 s / 428.73 tokens per second
+1.08.535.865 I slot  operator (): id  0 | task 1057 | cached n_tokens = 4096, memory_seq_rm [4096, end)
+1.08.545.142 I sched_graph_realloc: graph reallocation: nodes = 5922 (changed = 0), splits = 110, n_same = 12, n_diff = 0
+1.10.826.380 I sched_graph_realloc: graph reallocation: nodes = 5922 (changed = 0), splits = 110, n_same = 13, n_diff = 0
+1.13.208.927 I slot print_timing: id  0 | task 1057 | prompt processing, n_tokens =   6144, progress = 0.75, t =  14.23 s / 431.86 tokens per second
+1.13.208.944 I slot  operator (): id  0 | task 1057 | cached n_tokens = 6144, memory_seq_rm [6144, end)
+1.13.216.158 I sched_graph_realloc: graph reallocation: nodes = 5922 (changed = 0), splits = 110, n_same = 14, n_diff = 0
+1.15.612.138 I slot print_timing: id  0 | task 1057 | prompt processing, n_tokens =   7164, progress = 0.87, t =  16.63 s / 430.79 tokens per second
+1.15.612.146 I slot  operator (): id  0 | task 1057 | cached n_tokens = 7164, memory_seq_rm [7164, end)
+1.15.714.002 I slot create_check: id  0 | task 1057 | created context checkpoint 1 of 32 (pos_min = 7163, pos_max = 7163, n_tokens = 7164, size = 63.094 MiB)
+1.15.721.978 I sched_graph_realloc: graph reallocation: nodes = 5922 (changed = 0), splits = 110, n_same = 15, n_diff = 0
+1.18.118.825 I slot print_timing: id  0 | task 1057 | prompt processing, n_tokens =   8188, progress = 1.00, t =  19.14 s / 427.87 tokens per second
+1.18.118.835 I slot  operator (): id  0 | task 1057 | cached n_tokens = 8188, memory_seq_rm [8188, end)
+1.18.120.839 I slot init_sampler: id  0 | task 1057 | init sampler, took 1.98 ms, tokens: text = 8192, total = 8192
+1.18.225.188 I slot create_check: id  0 | task 1057 | created context checkpoint 2 of 32 (pos_min = 8187, pos_max = 8187, n_tokens = 8188, size = 63.094 MiB)
+1.23.199.676 I slot print_timing: id  0 | task 1057 | n_gen =    100, tg =  20.59 t/s, tg_3s =  20.80 t/s
+1.26.210.328 I slot print_timing: id  0 | task 1057 | n_gen =    160, tg =  20.34 t/s, tg_3s =  19.93 t/s
+1.29.223.728 I slot print_timing: id  0 | task 1057 | n_gen =    228, tg =  20.96 t/s, tg_3s =  22.57 t/s
+1.30.427.659 I sched_graph_realloc: graph reallocation: nodes = 6462 (changed = 0), splits = 110, n_same = 16, n_diff = 0
+1.30.523.496 I sched_graph_realloc: graph reallocation: nodes = 6462 (changed = 0), splits = 110, n_same = 17, n_diff = 0
+1.32.243.183 I slot print_timing: id  0 | task 1057 | n_gen =    293, tg =  21.08 t/s, tg_3s =  21.53 t/s
+1.35.243.897 I slot print_timing: id  0 | task 1057 | n_gen =    362, tg =  21.42 t/s, tg_3s =  22.99 t/s
+1.38.262.974 I slot print_timing: id  0 | task 1057 | n_gen =    431, tg =  21.64 t/s, tg_3s =  22.85 t/s
+1.41.296.731 I slot print_timing: id  0 | task 1057 | n_gen =    500, tg =  21.79 t/s, tg_3s =  22.74 t/s
+1.41.823.185 I slot print_timing: id  0 | task 1057 | prompt eval time =   19409.61 ms /  8192 tokens (    2.37 ms per token,   422.06 tokens per second)
+1.41.823.205 I slot print_timing: id  0 | task 1057 |        eval time =   23431.49 ms /   512 tokens (   45.85 ms per token,    21.81 tokens per second)
+1.41.823.207 I slot print_timing: id  0 | task 1057 |       total time =   42841.10 ms /  8704 tokens
+1.41.823.209 I slot print_timing: id  0 | task 1057 |    graphs reused =       1543
+1.41.823.211 I slot print_timing: id  0 | task 1057 |   graph reallocs =         17    /     0        (same size) / (changed size)
+1.41.823.697 I slot      release: id  0 | task 1057 | stop processing: n_tokens = 8703, truncated = 0
+1.41.823.728 I srv  update_slots: all slots are idle

@@ -1,0 +1,47 @@
+{
+  "tache": "copie",
+  "correct": true,
+  "detail": "245",
+  "secondes": 22.8,
+  "jetons": 403,
+  "fin": "stop",
+  "prompt": "On transfère 18 Go décimaux (18 000 Mo). Source 80 Mo/s, destination 150 Mo/s. Après chaque tranche complète de 3 Go, sauf la dernière, pause de 4 secondes. Durée totale en secondes ?",
+  "attendu": "('num', 245.0)",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "## Analyse\n\n**Débit réel de transfert**\nLe débit effectif est limité par la source (le maillon le plus lent) :\n- Source : 80 Mo/s\n- Destination : 150 Mo/s\n→ débit utile = **80 Mo/s** (la destination n'est pas le goulot d'étranglement)\n\n**Temps de transfert brut**\n18 000 Mo ÷ 80 Mo/s = **225 s**\n\n**Nombre de tranches**\n18 000 Mo ÷ 3 000 Mo = 6 tranches complètes\n\n**Pauses**\nPause après chaque tranche sauf la dernière → 6 − 1 = 5 pauses\n5 × 4 s = **20 s**\n\n**Durée totale**\n225 + 20 = **245 s**\n\nRÉPONSE: 245",
+          "reasoning_content": "We have 18 GB decimal = 18000 MB. Transfer rate limited by source: 80 MB/s. So transfer time = 18000/80 = 225 s.\n\nChunks of 3 GB = 3000 MB. Number of chunks = 18000/3000 = 6 chunks. Pauses after each complete chunk except the last: 5 pauses × 4 s = 20 s.\n\nTotal = 225 + 20 = 245 s.\n\nWait — \"Après chaque tranche complète de 3 Go, sauf la dernière\" — the last chunk is complete too (6 chunks exactly), but we exclude the last one, so 5 pauses. Total 245 s.\n\nDestination rate 150 MB/s is irrelevant (bottleneck is source).\n\nAnswer: 245 s."
+        }
+      }
+    ],
+    "created": 1796587125,
+    "model": "C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\models\\GSQ-RCO\\Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 403,
+      "prompt_tokens": 109,
+      "total_tokens": 512,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-rU9z4LbWI0zkiJ09jl7DfbPAorv1ClNG",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 109,
+      "prompt_ms": 4248.986,
+      "prompt_per_token_ms": 38.981522935779815,
+      "prompt_per_second": 25.65317937032506,
+      "predicted_n": 403,
+      "predicted_ms": 18539.275,
+      "predicted_per_token_ms": 46.117599502487565,
+      "predicted_per_second": 21.683695829529473
+    }
+  }
+}

@@ -1,0 +1,417 @@
+{
+  "modele": "gsq3xxs",
+  "score": 50,
+  "total": 51,
+  "budget": 2048,
+  "secondes_mediane": 19.8,
+  "taches": [
+    {
+      "tache": "copie",
+      "correct": true,
+      "detail": "245",
+      "secondes": 22.8,
+      "jetons": 403,
+      "fin": "stop"
+    },
+    {
+      "tache": "stock",
+      "correct": false,
+      "detail": "69",
+      "secondes": 24.0,
+      "jetons": 470,
+      "fin": "stop"
+    },
+    {
+      "tache": "interets",
+      "correct": true,
+      "detail": "10617.57",
+      "secondes": 103.2,
+      "jetons": 2450,
+      "fin": "stop"
+    },
+    {
+      "tache": "robinets",
+      "correct": true,
+      "detail": "3",
+      "secondes": 19.8,
+      "jetons": 409,
+      "fin": "stop"
+    },
+    {
+      "tache": "vitesse",
+      "correct": true,
+      "detail": "264",
+      "secondes": 17.3,
+      "jetons": 375,
+      "fin": "stop"
+    },
+    {
+      "tache": "remise",
+      "correct": true,
+      "detail": "64.80",
+      "secondes": 13.1,
+      "jetons": 273,
+      "fin": "stop"
+    },
+    {
+      "tache": "moyenne",
+      "correct": true,
+      "detail": "15,5",
+      "secondes": 23.3,
+      "jetons": 493,
+      "fin": "stop"
+    },
+    {
+      "tache": "jours",
+      "correct": true,
+      "detail": "104",
+      "secondes": 32.3,
+      "jetons": 727,
+      "fin": "stop"
+    },
+    {
+      "tache": "semaine",
+      "correct": true,
+      "detail": "mardi",
+      "secondes": 19.8,
+      "jetons": 421,
+      "fin": "stop"
+    },
+    {
+      "tache": "melange",
+      "correct": true,
+      "detail": "25 %",
+      "secondes": 11.7,
+      "jetons": 239,
+      "fin": "stop"
+    },
+    {
+      "tache": "intervalles",
+      "correct": true,
+      "detail": "5",
+      "secondes": 33.5,
+      "jetons": 715,
+      "fin": "stop"
+    },
+    {
+      "tache": "files",
+      "correct": true,
+      "detail": "0",
+      "secondes": 57.9,
+      "jetons": 1270,
+      "fin": "stop"
+    },
+    {
+      "tache": "escalier",
+      "correct": true,
+      "detail": "233",
+      "secondes": 29.0,
+      "jetons": 633,
+      "fin": "stop"
+    },
+    {
+      "tache": "anagrammes",
+      "correct": true,
+      "detail": "60",
+      "secondes": 18.3,
+      "jetons": 381,
+      "fin": "stop"
+    },
+    {
+      "tache": "proba",
+      "correct": true,
+      "detail": "7/11",
+      "secondes": 17.6,
+      "jetons": 370,
+      "fin": "stop"
+    },
+    {
+      "tache": "chemins",
+      "correct": true,
+      "detail": "66",
+      "secondes": 16.3,
+      "jetons": 343,
+      "fin": "stop"
+    },
+    {
+      "tache": "multiples",
+      "correct": true,
+      "detail": "83",
+      "secondes": 21.0,
+      "jetons": 435,
+      "fin": "stop"
+    },
+    {
+      "tache": "menteurs",
+      "correct": true,
+      "detail": "B",
+      "secondes": 23.6,
+      "jetons": 513,
+      "fin": "stop"
+    },
+    {
+      "tache": "horloge",
+      "correct": true,
+      "detail": "156",
+      "secondes": 18.1,
+      "jetons": 377,
+      "fin": "stop"
+    },
+    {
+      "tache": "tournoi",
+      "correct": true,
+      "detail": "36",
+      "secondes": 17.3,
+      "jetons": 371,
+      "fin": "stop"
+    },
+    {
+      "tache": "py-alias",
+      "correct": true,
+      "detail": "8",
+      "secondes": 20.6,
+      "jetons": 413,
+      "fin": "stop"
+    },
+    {
+      "tache": "py-dict",
+      "correct": true,
+      "detail": "10",
+      "secondes": 22.4,
+      "jetons": 464,
+      "fin": "stop"
+    },
+    {
+      "tache": "py-defaut",
+      "correct": true,
+      "detail": "10",
+      "secondes": 16.2,
+      "jetons": 314,
+      "fin": "stop"
+    },
+    {
+      "tache": "py-slice",
+      "correct": true,
+      "detail": "fdbbd",
+      "secondes": 14.4,
+      "jetons": 295,
+      "fin": "stop"
+    },
+    {
+      "tache": "py-comb",
+      "correct": true,
+      "detail": "10",
+      "secondes": 38.2,
+      "jetons": 851,
+      "fin": "stop"
+    },
+    {
+      "tache": "cr-solde",
+      "correct": true,
+      "detail": "4380",
+      "secondes": 7.3,
+      "jetons": 105,
+      "fin": "stop"
+    },
+    {
+      "tache": "cr-avant",
+      "correct": true,
+      "detail": "5030",
+      "secondes": 9.3,
+      "jetons": 162,
+      "fin": "stop"
+    },
+    {
+      "tache": "cr-quorum",
+      "correct": true,
+      "detail": "Barre",
+      "secondes": 4.1,
+      "jetons": 36,
+      "fin": "stop"
+    },
+    {
+      "tache": "cr-date",
+      "correct": true,
+      "detail": "11/04",
+      "secondes": 4.4,
+      "jetons": 52,
+      "fin": "stop"
+    },
+    {
+      "tache": "cr-decision",
+      "correct": true,
+      "detail": "non",
+      "secondes": 7.4,
+      "jetons": 118,
+      "fin": "stop"
+    },
+    {
+      "tache": "cr-total",
+      "correct": true,
+      "detail": "5040",
+      "secondes": 10.9,
+      "jetons": 202,
+      "fin": "stop"
+    },
+    {
+      "tache": "c-chevauch",
+      "correct": true,
+      "detail": "[]",
+      "secondes": 29.5,
+      "jetons": 593,
+      "fin": "stop"
+    },
+    {
+      "tache": "c-romain",
+      "correct": true,
+      "detail": "[]",
+      "secondes": 27.3,
+      "jetons": 565,
+      "fin": "stop"
+    },
+    {
+      "tache": "c-parenth",
+      "correct": true,
+      "detail": "[]",
+      "secondes": 16.8,
+      "jetons": 328,
+      "fin": "stop"
+    },
+    {
+      "tache": "c-rle",
+      "correct": true,
+      "detail": "[]",
+      "secondes": 20.3,
+      "jetons": 391,
+      "fin": "stop"
+    },
+    {
+      "tache": "c-premiers",
+      "correct": true,
+      "detail": "[]",
+      "secondes": 33.4,
+      "jetons": 707,
+      "fin": "stop"
+    },
+    {
+      "tache": "c-anagr",
+      "correct": true,
+      "detail": "[]",
+      "secondes": 45.2,
+      "jetons": 950,
+      "fin": "stop"
+    },
+    {
+      "tache": "c-lru",
+      "correct": true,
+      "detail": "[]",
+      "secondes": 35.0,
+      "jetons": 731,
+      "fin": "stop"
+    },
+    {
+      "tache": "c-base",
+      "correct": true,
+      "detail": "[]",
+      "secondes": 30.6,
+      "jetons": 637,
+      "fin": "stop"
+    },
+    {
+      "tache": "c-dijkstra",
+      "correct": true,
+      "detail": "[]",
+      "secondes": 17.3,
+      "jetons": 356,
+      "fin": "stop"
+    },
+    {
+      "tache": "c-iso",
+      "correct": true,
+      "detail": "[]",
+      "secondes": 20.2,
+      "jetons": 392,
+      "fin": "stop"
+    },
+    {
+      "tache": "c-matrice",
+      "correct": true,
+      "detail": "[]",
+      "secondes": 41.3,
+      "jetons": 884,
+      "fin": "stop"
+    },
+    {
+      "tache": "c-csv",
+      "correct": true,
+      "detail": "[]",
+      "secondes": 66.8,
+      "jetons": 1464,
+      "fin": "stop"
+    },
+    {
+      "tache": "f-liste",
+      "correct": true,
+      "detail": "53,59,61,67,71",
+      "secondes": 15.4,
+      "jetons": 307,
+      "fin": "stop"
+    },
+    {
+      "tache": "f-tri",
+      "correct": true,
+      "detail": "abricot,banane,Éclair,école,poire",
+      "secondes": 16.6,
+      "jetons": 335,
+      "fin": "stop"
+    },
+    {
+      "tache": "f-compte",
+      "correct": true,
+      "detail": "10",
+      "secondes": 21.5,
+      "jetons": 465,
+      "fin": "stop"
+    },
+    {
+      "tache": "f-hex",
+      "correct": true,
+      "detail": "BEEF",
+      "secondes": 17.5,
+      "jetons": 370,
+      "fin": "stop"
+    },
+    {
+      "tache": "f-unites",
+      "correct": true,
+      "detail": "285300",
+      "secondes": 10.7,
+      "jetons": 222,
+      "fin": "stop"
+    },
+    {
+      "tache": "f-chiffres",
+      "correct": true,
+      "detail": "37",
+      "secondes": 18.5,
+      "jetons": 393,
+      "fin": "stop"
+    },
+    {
+      "tache": "f-sigma",
+      "correct": true,
+      "detail": "22140",
+      "secondes": 16.1,
+      "jetons": 339,
+      "fin": "stop"
+    },
+    {
+      "tache": "f-pgcd",
+      "correct": true,
+      "detail": "1260",
+      "secondes": 17.6,
+      "jetons": 373,
+      "fin": "stop"
+    }
+  ]
+}

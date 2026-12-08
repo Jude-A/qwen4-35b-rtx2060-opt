@@ -1,0 +1,44 @@
+{
+  "case": "stock",
+  "prompt": "Stock initial 18. Chaque matin on livre 7 pièces, chaque soir on en reçoit 4. Le matin du 4e jour la livraison est doublée si le stock disponible le permet, sinon elle est annulée. Combien reste-t-il après la réception du soir du 4e jour ?",
+  "expected": 13,
+  "correct": true,
+  "seconds": 77.625,
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```json\n{\"résultat\": 13}\n```",
+          "reasoning_content": "We need to parse this puzzle carefully.\n\nInitial stock: 18. Each morning 7 pieces delivered, each evening 4 received... wait, \"chaque soir on en reçoit 4\" — each evening we receive 4? That's odd. Hmm, \"livrer\" = deliver (morning +7), \"reçoit\" = receive (evening +4)? That would mean stock increases both. That seems weird but let's take literally: morning +7, evening +4.\n\nHmm, but maybe it's a translation issue: perhaps \"chaque soir on en reçoit 4\" means we receive 4 orders (i.e., we give out 4)? Actually \"on en reçoit 4\" literally means \"we receive 4 of them\". Hmm.\n\nLet's consider the intended puzzle: stock 18, morning +7, evening -4 (net +3 per day). Day 4 morning: delivery doubled (14) if stock allows, otherwise cancelled.\n\nLet's compute with evening -4:\nStart: 18\nDay 1 morning: 18+7 = 25; evening: 25-4 = 21\nDay 2 morning: 21+7 = 28; evening: 28-4 = 24\nDay 3 morning: 24+7 = 31; evening: 31-4 = 27\nDay 4 morning: doubled delivery = 14; stock available? \"si le stock disponible le permet\" — the stock available allows... Hmm, doubling delivery: does stock allow it? Stock is 27, plenty. So 27+14 = 41; evening: 41-4 = 37.\n\nAlternatively with evening +4:\nStart 18\nDay1: 18+7=25, +4=29\nDay2: 29+7=36, +4=40\nDay3: 40+7=47, +4=51\nDay4 morning: 51+14=65, evening +4 = 69.\n\nHmm. Which interpretation? The phrase \"si le stock disponible le permet\" suggests a constraint about stock being sufficient — which makes sense if the evening is a withdrawal (we need stock to deliver). Actually doubling delivery requires... hmm, delivery is incoming, so stock doesn't need to allow it. Unless \"livraison\" means we deliver to customers (we give out 7 each morning), and \"reçoit 4\" means we receive 4 returns? Hmm.\n\nActually maybe: \"Chaque matin on livre 7 pièces\" = each morning we deliver 7 pieces (out of stock, -7). \"Chaque soir on en reçoit 4\" = each evening we receive 4 (returns/restock, +4). Then stock: 18 -7 +4 = net -3 per day.\n\nDay 1: 18-7=11, +4=15\nDay 2: 15-7=8, +4=12\nDay 3: 12-7=5, +4=9\nDay 4 morning: delivery doubled = 14, but stock available is 9 < 14, so cancelled. Stock stays 9. Evening: 9+4=13.\n\nThat interpretation makes \"si le stock disponible le permet\" meaningful! Stock 9 < 14, so delivery cancelled. Result: 13.\n\nHmm, but \"on livre 7 pièces\" — delivering pieces means giving them out. And \"si le stock disponible le permet\" — if available stock permits (i.e., we have enough to deliver). That fits nicely.\n\nBut wait — the doubling: \"la livraison est doublée\" — the delivery is doubled to 14. If stock permits (14 ≤ stock), deliver 14. Day 4 morning stock = 9, so cancelled. Then evening +4 → 13.\n\nHmm, but which is intended? The puzzle seems designed with a twist: the doubling fails because stock is insufficient. That's a nice trick. With the other interpretation (all additions), the condition \"si le stock disponible le permet\" would be trivially satisfied and pointless.\n\nActually, let's reconsider: maybe the intended reading is morning delivery +7 (incoming), evening receipt... no.\n\nHmm, \"on livre\" could also mean \"we receive a delivery\" in some loose usage? No, \"livrer\" is to deliver.\n\nLet me think about the typical French puzzle style. \"Chaque matin on livre 7 pièces\" — we deliver 7 pieces each morning (outgoing). \"Chaque soir on en reçoit 4\" — each evening we receive 4 (incoming). Net -3/day. Day 4 morning: doubled delivery = 14 pieces, but stock is 9, insufficient → cancelled. Evening: +4 → 13.\n\nAnswer: 13.\n\nBut there's ambiguity. Let me double check the day counting: \"Le matin du 4e jour\" — morning of day 4. Days 1,2,3 have normal mornings and evenings. Day 4 morning: doubled. Then day 4 evening: receive 4.\n\nStock after day 3 evening: 18 - 3*3 = 18 - 9 = 9. Yes.\n\nDay 4 morning: need 14, have 9 → cancelled, stock 9. Evening: 9+4 = 13.\n\nAnswer 13.\n\nHmm, but should I consider that maybe the doubling means the delivery is doubled only if stock permits, and if not, the normal delivery of 7 happens? \"sinon elle est annulée\" — otherwise it is cancelled. So cancelled entirely. Stock stays 9.\n\nAnswer: 13.\n\nI'll answer JSON with \"résultat\": 13. Maybe include brief reasoning? The instruction says respond only in JSON with key \"résultat\". So just JSON."
+        }
+      }
+    ],
+    "created": 1796468987,
+    "model": "models/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 1313,
+      "prompt_tokens": 98,
+      "total_tokens": 1411,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-jHMWNJ5YCVTCy5j3Vj536hSetBWP0zhS",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 98,
+      "prompt_ms": 4412.265,
+      "prompt_per_token_ms": 45.02311224489796,
+      "prompt_per_second": 22.210814626954637,
+      "predicted_n": 1313,
+      "predicted_ms": 73216.806,
+      "predicted_per_token_ms": 55.805492378048775,
+      "predicted_per_second": 17.919383153643714
+    }
+  }
+}

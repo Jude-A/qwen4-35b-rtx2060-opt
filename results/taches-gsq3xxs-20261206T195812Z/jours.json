@@ -1,0 +1,47 @@
+{
+  "tache": "jours",
+  "correct": true,
+  "detail": "104",
+  "secondes": 32.3,
+  "jetons": 727,
+  "fin": "stop",
+  "prompt": "Combien de jours séparent le 17 novembre 2026 du 1er mars 2027 (le 1er mars exclu du décompte, c'est-à-dire la différence de dates) ?",
+  "attendu": "('num', 104)",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "## Calcul\n\n**Étape 1 : du 17 novembre 2026 au 31 décembre 2026**\n\n- Reste de novembre : 30 − 17 = 13 jours\n- Décembre : 31 jours\n- Total : 13 + 31 = **44 jours**\n\n**Étape 2 : du 1er janvier 2027 au 1er mars 2027**\n\n- Janvier : 31 jours\n- Février 2027 (pas bissextile, car 2027 n'est pas divisible par 4) : 28 jours\n- Plus le 1er mars : 1 jour\n- Total : 31 + 28 + 1 = **60 jours**\n\n**Étape 3 : somme**\n\n44 + 60 = 104 jours\n\n**Vérification :** 17 nov. 2026 + 13 j = 30 nov. ; + 31 j = 31 déc. ; + 60 j = 1er mars 2027. ✔\n\nRÉPONSE: 104",
+          "reasoning_content": "We need days between 17 November 2026 and 1 March 2027, difference in dates (excluding March 1... actually \"difference of dates\" means number of days from Nov 17 to Mar 1).\n\nFrom Nov 17, 2026 to Dec 17: 30 days. Let's just compute day-of-year.\n\n2026 is not a leap year. Nov 17, 2026: day of year = 31+28+31+30+31+30+31+31+30+31 = let's compute: Jan 31, Feb 28 → 59, Mar 31 → 90, Apr 30 → 120, May 31 → 151, Jun 30 → 181, Jul 31 → 212, Aug 31 → 243, Sep 30 → 273, Oct 31 → 304. Nov 17 → 304+17 = 321.\n\nDays remaining in 2026 after Nov 17: 365 - 321 = 44.\n\nThen Jan 1 to Mar 1, 2027: Jan 31 + Feb 28 = 59 days to Feb 28... Actually Mar 1, 2027 is day-of-year 31+28+1 = 60. So from Dec 31, 2026 to Mar 1, 2027 = 60 days.\n\nTotal: 44 + 60 = 104 days.\n\nCheck: Nov 17 + 104 days = ? Nov 17 + 13 = Nov 30 (13 days), +31 = Dec 31 (44 days), +60 = Mar 1 (104 days). Yes.\n\nSo 104 days."
+        }
+      }
+    ],
+    "created": 1796587358,
+    "model": "C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\models\\GSQ-RCO\\Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 727,
+      "prompt_tokens": 100,
+      "total_tokens": 827,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-IwdwN83RvORouEeymr2aKnXJdcPwDpX8",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 100,
+      "prompt_ms": 1751.915,
+      "prompt_per_token_ms": 17.51915,
+      "prompt_per_second": 57.080394882171795,
+      "predicted_n": 727,
+      "predicted_ms": 30542.361,
+      "predicted_per_token_ms": 42.06936776859504,
+      "predicted_per_second": 23.77026451884319
+    }
+  }
+}

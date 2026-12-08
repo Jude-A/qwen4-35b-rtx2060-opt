@@ -1,0 +1,47 @@
+{
+  "tache": "multiples",
+  "correct": true,
+  "detail": "83",
+  "secondes": 21.0,
+  "jetons": 435,
+  "fin": "stop",
+  "prompt": "Combien d'entiers entre 1 et 1000 sont multiples de 6 mais pas de 4 ?",
+  "attendu": "('num', 83)",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "## Mise en équation\n\n**Multiples de 6 entre 1 et 1000 :**\n⌊1000/6⌋ = 166 (car 6 × 166 = 996 ≤ 1000, et 6 × 167 = 1002 > 1000)\n\n**Multiples de 6 *et* de 4 :** un nombre est multiple de 6 et de 4 exactement s'il est multiple de ppcm(6, 4) = 12.\n⌊1000/12⌋ = 83 (car 12 × 83 = 996 ≤ 1000, et 12 × 84 = 1008 > 1000)\n\n**Résultat :**\n166 − 83 = 83\n\n## Vérification rapide\n\nLes multiples de 6 sont 6, 12, 18, 24, … ; ceux éliminés sont 12, 24, 36, … (les multiples de 12). Il reste 6, 18, 30, 42, … c'est-à-dire les multiples de 6 non divisibles par 4 — soit exactement 83 nombres.\n\nRÉPONSE: 83",
+          "reasoning_content": "Multiples of 6 between 1 and 1000: floor(1000/6) = 166.\nMultiples of both 6 and 4, i.e., multiples of 12: floor(1000/12) = 83.\n166 - 83 = 83.\n\nWait, 1000/12 = 83.33, so 83. 166 - 83 = 83.\n\nAnswer: 83."
+        }
+      }
+    ],
+    "created": 1796587584,
+    "model": "C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\models\\GSQ-RCO\\Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 435,
+      "prompt_tokens": 76,
+      "total_tokens": 511,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-59Q7H7pnIAIFcPi5VQWOOKi2vWGjNOqz",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 76,
+      "prompt_ms": 1551.293,
+      "prompt_per_token_ms": 20.411749999999998,
+      "prompt_per_second": 48.99138976324911,
+      "predicted_n": 435,
+      "predicted_ms": 19456.612,
+      "predicted_per_token_ms": 44.83090322580645,
+      "predicted_per_second": 22.30604177130119
+    }
+  }
+}

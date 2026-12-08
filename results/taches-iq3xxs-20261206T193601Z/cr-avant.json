@@ -1,0 +1,47 @@
+{
+  "tache": "cr-avant",
+  "correct": true,
+  "detail": "5030",
+  "secondes": 15.4,
+  "jetons": 310,
+  "fin": "stop",
+  "prompt": "Compte rendu de la réunion du 14 mars. Présents : Mme Ferrand (présidente), M. Okafor (trésorier), Mme Lindqvist, M. Barre. Le trésorier annonce un solde de 4 380 € au 1er mars, après paiement de la salle (650 €). La subvention municipale de 1 200 € est attendue pour avril mais n'est pas encore versée. Mme Lindqvist propose d'acheter un vidéoprojecteur à 540 € ; la décision est reportée à la prochaine réunion faute de quorum sur ce point, M. Barre ayant dû partir à 19 h 40. La date de la fête annuelle est fixée au samedi 21 juin ; Mme Ferrand se charge de la déclaration en mairie. Prochaine réunion : le 11 avril à 18 h 30.\n\nQuel aurait été le solde en euros au 1er mars sans le paiement de la salle ?",
+  "attendu": "('num', 5030)",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "**Raisonnement :**\n\n- Le solde annoncé au 1er mars est de **4 380 €**, et il est précisé qu'il est **après** paiement de la salle (650 €).\n- Pour retrouver le solde antérieur à ce paiement, il faut réintégrer la somme sortie : 4 380 + 650 = **5 030 €**.\n- La subvention municipale de 1 200 € n'est pas versée (attendue en avril) : elle n'a donc aucun impact sur le solde du 1er mars, qu'il s'agisse du solde réel ou du solde « sans paiement de la salle ».\n- L'achat du vidéoprojecteur (540 €) n'a pas été décidé (reporté faute de quorum) : il n'entre donc pas non plus dans le calcul.\n\nLe solde au 1er mars sans le paiement de la salle aurait donc été de 5 030 €.\n\nRÉPONSE: 5030",
+          "reasoning_content": "Solde au 1er mars après paiement de la salle (650 €) = 4380 €. Sans ce paiement, le solde serait 4380 + 650 = 5030 €.\n\nAttention : la subvention n'est pas encore versée, donc pas d'effet.\n\nRéponse : 5030."
+        }
+      }
+    ],
+    "created": 1796586447,
+    "model": "C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\models\\UD-IQ3_XXS\\Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 310,
+      "prompt_tokens": 271,
+      "total_tokens": 581,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-Xrs5iCWcSCYUbOxSoDpCK9ZygIwd1daa",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 271,
+      "prompt_ms": 2392.717,
+      "prompt_per_token_ms": 8.829214022140222,
+      "prompt_per_second": 113.26036468165687,
+      "predicted_n": 310,
+      "predicted_ms": 13021.453,
+      "predicted_per_token_ms": 42.140624595469255,
+      "predicted_per_second": 23.73007067644448
+    }
+  }
+}

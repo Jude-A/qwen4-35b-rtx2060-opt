@@ -1,0 +1,47 @@
+{
+  "tache": "c-lru",
+  "correct": true,
+  "detail": "[]",
+  "secondes": 26.4,
+  "jetons": 697,
+  "fin": "stop",
+  "prompt": "Écris `lru(capacite, operations)` qui simule un cache LRU. operations est une liste de tuples ('get', cle) ou ('put', cle, valeur). Renvoie la liste des résultats des 'get' (None si absente). Un 'get' réussi rend la clé la plus récente ; un 'put' sur une clé existante la met à jour et la rend la plus récente.",
+  "attendu": "('code', 'lru', [(\"2, [('put',1,1),('put',2,2),('get',1),('put',3,3),('get',2),('put',4,4),('get',1),('get',3),('get',4)]\", [1, None, None, 3, 4]), (\"1, [('put','a',1),('put','a',2),('get','a')]\", [2])])",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\nfrom collections import OrderedDict\n\n\ndef lru(capacite, operations):\n    \"\"\"Simule un cache LRU.\n\n    operations : liste de tuples ('get', cle) ou ('put', cle, valeur).\n    Renvoie la liste des résultats des 'get' (None si la clé est absente).\n    \"\"\"\n    cache = OrderedDict()\n    resultats = []\n\n    for op in operations:\n        nom = op[0]\n\n        if nom == 'get':\n            cle = op[1]\n            if cle in cache:\n                cache.move_to_end(cle)          # la clé devient la plus récente\n                resultats.append(cache[cle])\n            else:\n                resultats.append(None)\n\n        elif nom == 'put':\n            cle, valeur = op[1], op[2]\n            if cle in cache:\n                cache[cle] = valeur             # mise à jour\n                cache.move_to_end(cle)          # la clé devient la plus récente\n            else:\n                if capacite > 0:\n                    while len(cache) >= capacite:   # éviction du plus ancien\n                        cache.popitem(last=False)\n                    cache[cle] = valeur\n\n        else:\n            raise ValueError(\"Opération inconnue : {!r}\".format(nom))\n\n    return resultats\n```",
+          "reasoning_content": "The user wants a function `lru(capacite, operations)` that simulates an LRU cache. Returns list of results of 'get' operations (None if absent). A successful 'get' makes the key most recent; a 'put' on existing key updates it and makes it most recent.\n\nLet me write it with OrderedDict or a dict + move_to_end.\n\nNote: \"Un 'put' sur une clé existante la met à jour et la rend la plus récente\" — a put on existing key updates and makes most recent. A put on new key also inserts and makes most recent (and evicts LRU if capacity exceeded).\n\nEdge cases: capacite could be 0? Then nothing stored. Let's handle: if capacite <= 0, puts do nothing (or store nothing). Let's just handle gracefully.\n\nWrite:\n\n```python\nfrom collections import OrderedDict\n\n\ndef lru(capacite, operations):\n    cache = OrderedDict()\n    resultats = []\n    for op in operations:\n        nom = op[0]\n        if nom == 'get':\n            cle = op[1]\n            if cle in cache:\n                cache.move_to_end(cle)\n                resultats.append(cache[cle])\n            else:\n                resultats.append(None)\n        elif nom == 'put':\n            cle, valeur = op[1], op[2]\n            if cle in cache:\n                cache[cle] = valeur\n                cache.move_to_end(cle)\n            else:\n                if capacite > 0:\n                    while len(cache) >= capacite:\n                        cache.popitem(last=False)\n                    cache[cle] = valeur\n        else:\n            raise ValueError(f\"Opération inconnue : {nom!r}\")\n    return resultats\n```\n\nThat's it. Provide only the function in a python block."
+        }
+      }
+    ],
+    "created": 1796588960,
+    "model": "C:\\Users\\andre\\Documents\\Codex\\2026-12-04\\https-github-com-nbald-llama-cpp\\models\\UD-IQ2_XXS\\Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 697,
+      "prompt_tokens": 133,
+      "total_tokens": 830,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-tdbN9dOS2KdUJgLmEH2tyS3iEGKTB5Am",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 133,
+      "prompt_ms": 1516.504,
+      "prompt_per_token_ms": 11.402285714285714,
+      "prompt_per_second": 87.70171394206676,
+      "predicted_n": 697,
+      "predicted_ms": 24725.564,
+      "predicted_per_token_ms": 35.52523563218391,
+      "predicted_per_second": 28.149004002497172
+    }
+  }
+}

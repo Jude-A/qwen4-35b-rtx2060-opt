@@ -1,0 +1,47 @@
+{
+  "tache": "cr-quorum",
+  "correct": true,
+  "detail": "Barre",
+  "secondes": 4.1,
+  "jetons": 36,
+  "fin": "stop",
+  "prompt": "Compte rendu de la réunion du 14 mars. Présents : Mme Ferrand (présidente), M. Okafor (trésorier), Mme Lindqvist, M. Barre. Le trésorier annonce un solde de 4 380 € au 1er mars, après paiement de la salle (650 €). La subvention municipale de 1 200 € est attendue pour avril mais n'est pas encore versée. Mme Lindqvist propose d'acheter un vidéoprojecteur à 540 € ; la décision est reportée à la prochaine réunion faute de quorum sur ce point, M. Barre ayant dû partir à 19 h 40. La date de la fête annuelle est fixée au samedi 21 juin ; Mme Ferrand se charge de la déclaration en mairie. Prochaine réunion : le 11 avril à 18 h 30.\n\nQui a dû partir avant la fin ? Réponds par le nom de famille seul.",
+  "attendu": "('txt', 'Barre')",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Barre\n\nRÉPONSE: Barre",
+          "reasoning_content": "The question: who had to leave before the end? M. Barre. Answer with surname only: Barre."
+        }
+      }
+    ],
+    "created": 1796587775,
+    "model": "C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\models\\GSQ-RCO\\Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 36,
+      "prompt_tokens": 268,
+      "total_tokens": 304,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-NF7t89G2n7aGNruXv76Zj7UcwCQdG6lZ",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 268,
+      "prompt_ms": 2284.172,
+      "prompt_per_token_ms": 8.52302985074627,
+      "prompt_per_second": 117.32916785601084,
+      "predicted_n": 36,
+      "predicted_ms": 1766.69,
+      "predicted_per_token_ms": 50.47685714285714,
+      "predicted_per_second": 19.811059099219445
+    }
+  }
+}

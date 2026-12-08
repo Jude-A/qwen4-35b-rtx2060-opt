@@ -1,0 +1,47 @@
+{
+  "tache": "stock",
+  "correct": true,
+  "detail": "13",
+  "secondes": 23.1,
+  "jetons": 592,
+  "fin": "stop",
+  "prompt": "Stock initial 18. Chaque matin on livre 7 pièces, chaque soir on en reçoit 4. Le matin du 4e jour la livraison est doublée si le stock disponible le permet, sinon elle est annulée. Combien reste-t-il après la réception du soir du 4e jour ?",
+  "attendu": "('num', 13)",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "## Déroulé jour par jour\n\n**Stock initial : 18**\n\n**Jour 1**\n- Matin : on livre 7 → 18 − 7 = 11\n- Soir : on reçoit 4 → 11 + 4 = 15\n\n**Jour 2**\n- Matin : on livre 7 → 15 − 7 = 8\n- Soir : on reçoit 4 → 8 + 4 = 12\n\n**Jour 3**\n- Matin : on livre 7 → 12 − 7 = 5\n- Soir : on reçoit 4 → 5 + 4 = 9\n\n**Jour 4**\n- Matin : la livraison devrait être doublée, soit 2 × 7 = 14 pièces. Or le stock disponible n'est que de 9 pièces : 9 < 14, donc la livraison est **annulée** → stock inchangé : 9\n- Soir : on reçoit 4 → 9 + 4 = 13\n\nRÉPONSE: 13",
+          "reasoning_content": "We need to parse this puzzle. Initial stock 18. Each morning deliver 7 pieces (i.e., stock decreases by 7? \"on livre 7 pièces\" — we deliver 7 pieces, so stock goes down by 7). Each evening we receive 4 pieces (stock goes up by 4).\n\nDay 1: morning: 18 - 7 = 11. Evening: 11 + 4 = 15.\nDay 2: morning: 15 - 7 = 8. Evening: 8 + 4 = 12.\nDay 3: morning: 12 - 7 = 5. Evening: 5 + 4 = 9.\nDay 4: morning: delivery doubled if available stock permits, otherwise cancelled. Doubled delivery = 14 pieces. Available stock is 9, which is less than 14, so delivery is cancelled. So stock stays 9. Evening: 9 + 4 = 13.\n\nAnswer: 13.\n\nHmm, but \"si le stock disponible le permet\" — the stock available is 9 < 14, so cancelled. So 13.\n\nAlternatively, maybe interpretation: delivery doubled means 14 delivered, but stock only 9... cancelled. Yes 13.\n\nLet me double-check: could \"livraison\" mean we receive? \"Chaque matin on livre 7 pièces\" = each morning we deliver 7 pieces (out of stock). \"chaque soir on en reçoit 4\" = each evening we receive 4. So yes.\n\nAnswer 13."
+        }
+      }
+    ],
+    "created": 1796588371,
+    "model": "C:\\Users\\andre\\Documents\\Codex\\2026-12-04\\https-github-com-nbald-llama-cpp\\models\\UD-IQ2_XXS\\Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 592,
+      "prompt_tokens": 113,
+      "total_tokens": 705,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-wKaitQMmacfZcaMIY2xD8PjjEsLS25BK",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 113,
+      "prompt_ms": 1606.951,
+      "prompt_per_token_ms": 14.220805309734514,
+      "prompt_per_second": 70.3195056974357,
+      "predicted_n": 592,
+      "predicted_ms": 21520.177,
+      "predicted_per_token_ms": 36.413159052453466,
+      "predicted_per_second": 27.462599401482617
+    }
+  }
+}

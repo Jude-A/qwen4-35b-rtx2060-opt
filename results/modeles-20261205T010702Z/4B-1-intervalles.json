@@ -1,0 +1,44 @@
+{
+  "case": "intervalles",
+  "prompt": "Créneaux semi-ouverts de la forme [début,fin) : A(1,5), B(5,9), C(3,6), D(5,7), E(7,8). Combien de paires distinctes ont une intersection de durée strictement positive ?",
+  "expected": 5,
+  "correct": true,
+  "seconds": 37.125,
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```json\n{\n  \"résultat\": 5\n}\n```",
+          "reasoning_content": "Thinking Process:\n\n1.  **Analyze the Request:**\n    *   Input: A set of time intervals (créneaux) defined as semi-open intervals $[start, end)$.\n    *   Intervals:\n        *   A: $[1, 5)$\n        *   B: $[5, 9)$\n        *   C: $[3, 6)$\n        *   D: $[5, 7)$\n        *   E: $[7, 8)$\n    *   Task: Count the number of distinct pairs of intervals that have a strictly positive intersection duration.\n    *   Output Format: JSON with the key \"résultat\".\n    *   Language: French.\n\n2.  **Define Intersection Condition:**\n    *   Two intervals $[a, b)$ and $[c, d)$ intersect with strictly positive duration if $\\max(a, c) < \\min(b, d)$.\n    *   If $\\max(a, c) = \\min(b, d)$, the intersection is a single point (duration 0), which is not \"strictement positive\".\n    *   If $\\max(a, c) \\ge \\min(b, d)$, the intersection is empty or a point (duration $\\le 0$).\n\n3.  **List the Intervals:**\n    *   A: $[1, 5)$\n    *   B: $[5, 9)$\n    *   C: $[3, 6)$\n    *   D: $[5, 7)$\n    *   E: $[7, 8)$\n\n4.  **Check All Pairs:**\n    *   Total pairs = $\\binom{5}{2} = 10$.\n    *   Pairs: (A,B), (A,C), (A,D), (A,E), (B,C), (B,D), (B,E), (C,D), (C,E), (D,E).\n\n    *   **Pair (A, B):** $[1, 5)$ and $[5, 9)$.\n        *   Intersection: $\\max(1, 5) = 5$, $\\min(5, 9) = 5$.\n        *   Intersection: $[5, 5)$. Duration = 0.\n        *   Result: No.\n\n    *   **Pair (A, C):** $[1, 5)$ and $[3, 6)$.\n        *   Intersection: $\\max(1, 3) = 3$, $\\min(5, 6) = 5$.\n        *   Intersection: $[3, 5)$. Duration = $5 - 3 = 2 > 0$.\n        *   Result: Yes.\n\n    *   **Pair (A, D):** $[1, 5)$ and $[5, 7)$.\n        *   Intersection: $\\max(1, 5) = 5$, $\\min(5, 7) = 5$.\n        *   Intersection: $[5, 5)$. Duration = 0.\n        *   Result: No.\n\n    *   **Pair (A, E):** $[1, 5)$ and $[7, 8)$.\n        *   Intersection: $\\max(1, 7) = 7$, $\\min(5, 8) = 5$.\n        *   $7 \\ge 5$, no intersection.\n        *   Result: No.\n\n    *   **Pair (B, C):** $[5, 9)$ and $[3, 6)$.\n        *   Intersection: $\\max(5, 3) = 5$, $\\min(9, 6) = 6$.\n        *   Intersection: $[5, 6)$. Duration = $6 - 5 = 1 > 0$.\n        *   Result: Yes.\n\n    *   **Pair (B, D):** $[5, 9)$ and $[5, 7)$.\n        *   Intersection: $\\max(5, 5) = 5$, $\\min(9, 7) = 7$.\n        *   Intersection: $[5, 7)$. Duration = $7 - 5 = 2 > 0$.\n        *   Result: Yes.\n\n    *   **Pair (B, E):** $[5, 9)$ and $[7, 8)$.\n        *   Intersection: $\\max(5, 7) = 7$, $\\min(9, 8) = 8$.\n        *   Intersection: $[7, 8)$. Duration = $8 - 7 = 1 > 0$.\n        *   Result: Yes.\n\n    *   **Pair (C, D):** $[3, 6)$ and $[5, 7)$.\n        *   Intersection: $\\max(3, 5) = 5$, $\\min(6, 7) = 6$.\n        *   Intersection: $[5, 6)$. Duration = $6 - 5 = 1 > 0$.\n        *   Result: Yes.\n\n    *   **Pair (C, E):** $[3, 6)$ and $[7, 8)$.\n        *   Intersection: $\\max(3, 7) = 7$, $\\min(6, 8) = 6$.\n        *   $7 \\ge 6$, no intersection.\n        *   Result: No.\n\n    *   **Pair (D, E):** $[5, 7)$ and $[7, 8)$.\n        *   Intersection: $\\max(5, 7) = 7$, $\\min(7, 8) = 7$.\n        *   Intersection: $[7, 7)$. Duration = 0.\n        *   Result: No.\n\n5.  **Count the \"Yes\" results:**\n    *   (A, C)\n    *   (B, C)\n    *   (B, D)\n    *   (B, E)\n    *   (C, D)\n    *   Total count = 5.\n\n6.  **Verify:**\n    *   A: [1, 5)\n    *   B: [5, 9) -> Touches A at 5 (no overlap). Overlaps C [3,6) at [5,6). Overlaps D [5,7) at [5,7). Overlaps E [7,8) at [7,8).\n    *   C: [3, 6) -> Overlaps A [1,5) at [3,5). Overlaps B [5,9) at [5,6). Overlaps D [5,7) at [5,6). No overlap with E [7,8).\n    *   D: [5, 7) -> Overlaps B [5,9) at [5,7). Overlaps C [3,6) at [5,6). Touches E [7,8) at 7 (no overlap).\n    *   E: [7, 8) -> Overlaps B [5,9) at [7,8). Touches D [5,7) at 7 (no overlap).\n\n    *   Pairs with overlap:\n        1.  A-C\n        2.  B-C\n        3.  B-D\n        4.  B-E\n        5.  C-D\n\n    *   Total = 5.\n\n7.  **Format Output:**\n    *   JSON: `{\"résultat\": 5}`\n\n8.  **Final Check:**\n    *   Constraint: \"Réponds uniquement en JSON avec la clé 'résultat'\".\n    *   Constraint: \"intersection de durée strictement positive\".\n    *   Intervals are semi-open $[start, end)$.\n    *   A(1,5) vs B(5,9): Intersection is {5}, duration 0. Correct.\n    *   A(1,5) vs C(3,6): Intersection [3,5), duration 2. Correct.\n    *   A(1,5) vs D(5,7): Intersection {5}, duration 0. Correct.\n    *   A(1,5) vs E(7,8): No intersection. Correct.\n    *   B(5,9) vs C(3,6): Intersection [5,6), duration 1. Correct.\n    *   B(5,9) vs D(5,7): Intersection [5,7), duration 2. Correct.\n    *   B(5,9) vs E(7,8): Intersection [7,8), duration 1. Correct.\n    *   C(3,6) vs D(5,7): Intersection [5,6), duration 1. Correct.\n    *   C(3,6) vs E(7,8): No intersection. Correct.\n    *   D(5,7) vs E(7,8): Intersection {7}, duration 0. Correct.\n\n    Count is 5.\n\n    Construct JSON.\n    `{\"rés"
+        }
+      }
+    ],
+    "created": 1796432974,
+    "model": "models/Qwen3.5-4B-Q4_K_M.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 2067,
+      "prompt_tokens": 87,
+      "total_tokens": 2154,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-Kgs7U61uCs6fENgs57UvxBso8Ikj3G2b",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 87,
+      "prompt_ms": 137.688,
+      "prompt_per_token_ms": 1.5826206896551722,
+      "prompt_per_second": 631.8633432107374,
+      "predicted_n": 2067,
+      "predicted_ms": 36984.961,
+      "predicted_per_token_ms": 17.901723620522752,
+      "predicted_per_second": 55.860542883903534
+    }
+  }
+}

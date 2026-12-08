@@ -1,0 +1,34 @@
+{
+  "input_tokens": 8192,
+  "recall_in_first_100_chars": true,
+  "content": "SILEX-4827\n\nLe code de contrôle est **SILEX-4827**. Il est explicitement indiqué au début du registre fourni, juste après la mention \"Voici le registre.\" et avant la liste des lignes de données. Ce code sert d'identifiant unique pour ce registre spécifique.\n\nLe reste du texte (les lignes de 0000 à 0478) constitue simplement le contenu du registre, où chaque ligne confirme l'ajout d'un \"dossier de maintenance classé au registre\", mais ne contient pas d'information modifiant le code de contrôle initial. La dernière ligne (\"Ligne 0478\") se termine même par un point et une virgule manquants dans le texte fourni, mais cela n'affecte pas le code de contrôle qui reste constant.\n\n**Réponse finale :** SILEX-4827. Le code est donné en en-tête du document. Toutes les lignes suivantes sont des données de contenu (dossiers de maintenance) et ne modifient pas l'identifiant du registre. Le code reste donc inchangé à travers tout le document.\n\n**Code de contrôle :** SILEX-4827.\n\n**Explication :**\n1.  **Localisation :** Le code est situé à la première ligne du texte fourni, immédiatement après l'introduction \"Voici le registre.\"\n2.  **Nature du texte :** Le reste du texte (de la ligne 0000 à la ligne 0478) est une liste répétitive de confirmations de saisie (\"dossier de maintenance classé au registre\"). Il s'agit du corps du registre, pas de nouvelles instructions de contrôle.\n3.  **Stabilité :** Le code de contrôle est une propriété statique du registre lui-même, définie au moment de sa création ou de son identification. Les ajouts de lignes (les dossiers de maintenance) ne changent pas ce code d'identification.\n4.  **Vérification :** Aucun autre code n'apparaît dans le texte, et aucune instruction ne demande de modifier le code initial.\n\nAinsi, le code de contrôle pour ce registre est bien **SILEX-4827**.\n\n**Code de contrôle :** SILEX-4827.\n\n**Explication :**\nLe code de contrôle est **SILEX-4827**. Il est clairement énon",
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 8192,
+    "prompt_ms": 6362.488,
+    "prompt_per_token_ms": 0.7766708984375,
+    "prompt_per_second": 1287.5466327009183,
+    "predicted_n": 512,
+    "predicted_ms": 10824.294,
+    "predicted_per_token_ms": 21.18257142857143,
+    "predicted_per_second": 47.208621643129796
+  },
+  "tokens_evaluated": 8192,
+  "truncated": false,
+  "follow_up": {
+    "input_tokens": 8218,
+    "timings": {
+      "cache_n": 8188,
+      "prompt_n": 30,
+      "prompt_ms": 146.438,
+      "prompt_per_token_ms": 4.881266666666666,
+      "prompt_per_second": 204.8648574823475,
+      "predicted_n": 9,
+      "predicted_ms": 160.08,
+      "predicted_per_token_ms": 20.01,
+      "predicted_per_second": 49.97501249375312
+    },
+    "content": "SILEX-4827",
+    "truncated": false
+  }
+}

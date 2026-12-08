@@ -1,0 +1,47 @@
+{
+  "tache": "m-chiffres23",
+  "correct": true,
+  "detail": "6000",
+  "secondes": 35.2,
+  "jetons": 796,
+  "fin": "stop",
+  "prompt": "Combien d'entiers entre 1 et 100 000 inclus ont une somme de chiffres égale à 23 ?",
+  "attendu": "('num', 6000)",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "## Mise en place\n\nCherchons le nombre d'entiers de 1 à 100 000 dont la somme des chiffres vaut 23.\n\nLe nombre 100 000 a une somme de chiffres égale à 1, donc il ne compte pas. Il reste à compter les entiers de 1 à 99 999, c'est-à-dire les **cinq-uplets de chiffres** $(x_1,\\dots,x_5)$ avec $0\\le x_i\\le 9$ et\n\n$$x_1+x_2+x_3+x_4+x_5 = 23.$$\n\n(L'uplet $(0,0,0,0,0)$ correspond à 0, mais sa somme est 0, donc il n'est pas compté.)\n\n## Calcul par inclusion–exclusion\n\n**Sans contrainte de borne** (solutions en entiers $\\ge 0$) :\n$$\\binom{23+4}{4}=\\binom{27}{4}=17\\,550.$$\n\n**Un chiffre $\\ge 10$** : on pose $x_i' = x_i-10$, la somme restante est 13 :\n$$5\\cdot\\binom{13+4}{4}=5\\cdot\\binom{17}{4}=5\\cdot 2380=11\\,900.$$\n\n**Deux chiffres $\\ge 10$** : somme restante 3 :\n$$\\binom{5}{2}\\cdot\\binom{3+4}{4}=10\\cdot\\binom{7}{4}=10\\cdot 35=350.$$\n\n**Trois chiffres $\\ge 10$** : impossible ($30>23$).\n\n## Résultat\n\n$$17\\,550-11\\,900+350=6\\,000.$$\n\nIl y a donc **6 000** tels entiers.\n\nRÉPONSE: 6000",
+          "reasoning_content": "We need count of integers from 1 to 100000 with digit sum 23.\n\n100000 has digit sum 1, so consider 1..99999, i.e., 5-digit strings with leading zeros allowed (00000 to 99999), digit sum 23. Count number of solutions to x1+...+x5 = 23 with 0≤xi≤9.\n\nTotal without upper bound: C(23+4,4) = C(27,4) = 17550.\nSubtract cases where some xi ≥ 10: choose which variable: 5 ways, then remaining sum 13: C(13+4,4)=C(17,4)=2380. So 5*2380 = 11900.\nAdd back cases where two variables ≥10: C(5,2)=10, remaining sum 3: C(3+4,4)=C(7,4)=35. So 10*35=350.\nThree variables ≥10: sum 23-30 <0, none.\n\nTotal = 17550 - 11900 + 350 = 6000.\n\nNice number: 6000.\n\nCheck: 00000 excluded anyway (sum 0). So answer 6000."
+        }
+      }
+    ],
+    "created": 1796594273,
+    "model": "C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\models\\GSQ-RCO\\Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 796,
+      "prompt_tokens": 81,
+      "total_tokens": 877,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-MtTy5GW8VLxIhCmHrgS5TTBP4HN1Vg8A",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 81,
+      "prompt_ms": 1591.528,
+      "prompt_per_token_ms": 19.648493827160493,
+      "prompt_per_second": 50.894486304984895,
+      "predicted_n": 796,
+      "predicted_ms": 33635.42,
+      "predicted_per_token_ms": 42.30870440251572,
+      "predicted_per_second": 23.63579821509587
+    }
+  }
+}

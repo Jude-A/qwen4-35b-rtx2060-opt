@@ -1,0 +1,47 @@
+{
+  "tache": "horloge",
+  "correct": true,
+  "detail": "156",
+  "secondes": 18.1,
+  "jetons": 377,
+  "fin": "stop",
+  "prompt": "Quel est le plus petit angle, en degrés, entre les aiguilles d'une horloge à 14 h 48 ?",
+  "attendu": "('num', 156.0)",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "## Mise en place\n\nÀ 14 h 48, l'heure affichée est 2 h 48.\n\n**Position de l'aiguille des heures :**\nChaque heure correspond à 30° (360°/12), et l'aiguille avance aussi proportionnellement aux minutes.\n\n$$\\theta_{\\text{heures}} = \\left(2 + \\frac{48}{60}\\right) \\times 30 = 2{,}8 \\times 30 = 84^\\circ$$\n\n**Position de l'aiguille des minutes :**\nChaque minute correspond à 6° (360°/60).\n\n$$\\theta_{\\text{minutes}} = 48 \\times 6 = 288^\\circ$$\n\n## Écart entre les aiguilles\n\n$$|288 - 84| = 204^\\circ$$\n\nComme 204° > 180°, l'angle **plus petit** est l'angle reflété :\n\n$$360 - 204 = 156^\\circ$$\n\nRÉPONSE: 156",
+          "reasoning_content": "At 14:48, i.e., 2:48.\n\nHour hand: 2 hours + 48/60 hours = 2.8 hours → 2.8 × 30 = 84 degrees.\nMinute hand: 48 × 6 = 288 degrees.\n\nDifference: 288 - 84 = 204 degrees. The smaller angle: 360 - 204 = 156 degrees.\n\nSo 156 degrees."
+        }
+      }
+    ],
+    "created": 1796587625,
+    "model": "C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\models\\GSQ-RCO\\Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 377,
+      "prompt_tokens": 78,
+      "total_tokens": 455,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-zqhpUOzhbr319NwSgrUgnthV8KPkTFHG",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 78,
+      "prompt_ms": 1608.82,
+      "prompt_per_token_ms": 20.625897435897436,
+      "prompt_per_second": 48.482738901803806,
+      "predicted_n": 377,
+      "predicted_ms": 16506.599,
+      "predicted_per_token_ms": 43.90052925531914,
+      "predicted_per_second": 22.778768660945843
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "case": "copie",
+  "prompt": "On transfère 18 Go décimaux. Source 80 Mo/s, destination 150 Mo/s. Après chaque tranche complète de 3 Go, sauf la dernière, pause de 4 secondes. Donne la durée totale en secondes.",
+  "expected": 245,
+  "correct": false,
+  "seconds": 26.235000000000582,
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```json\n{\n  \"résultat\": 240.0\n}\n```",
+          "reasoning_content": "Here's a thinking process that leads to the suggested solution:\n\n1.  **Understand the Goal:** The user wants to calculate the total time (in seconds) to transfer 18 GB (decimal) of data, given specific transfer speeds for source and destination, and a specific pause rule. The output must be in JSON format with the key \"résultat\".\n\n2.  **Analyze the Inputs:**\n    *   **Total Data:** 18 GB (decimal).\n        *   *Note:* \"Décimal\" usually means $10^9$ bytes (1,000,000,000 bytes) per GB, as opposed to binary (GiB) where 1 GB $\\approx$ 1.074 GBi. However, in networking and storage contexts, \"Mo/s\" (Megabytes per second) often implies $10^6$ bytes or $2^{20}$ bytes. Let's look at the units carefully.\n        *   Input: 18 Go (Gigaoctets).\n        *   Speeds: 80 Mo/s and 150 Mo/s.\n        *   *Ambiguity Check:* Does \"Mo\" mean Megabytes ($10^6$) or Mebibytes ($2^{20}$)?\n            *   In French technical contexts, \"Mo\" usually means Megabytes ($10^6$ bytes) or sometimes Mebibytes ($2^{20}$ bytes) depending on the strictness of the standard (SI vs IEC).\n            *   However, usually, if it says \"Go\" (Gigaoctets) and \"Mo\" (Megaoctets) without the 'i' (Gibioctets/Mebioctets), it implies decimal prefixes ($10^3$).\n            *   Let's assume standard SI prefixes:\n                *   1 Go = $10^9$ bytes.\n                *   1 Mo = $10^6$ bytes.\n            *   *Alternative interpretation:* Maybe it's binary? 1 Go = $2^{30}$, 1 Mo = $2^{20}$.\n            *   *Let's check the speeds:* 80 Mo/s and 150 Mo/s.\n            *   Let's calculate based on SI (Decimal) first, as \"décimaux"
+        }
+      }
+    ],
+    "created": 1796470787,
+    "model": "C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\models\\Qwen3.6-35B-A3B-UD-IQ3_S.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 535,
+      "prompt_tokens": 76,
+      "total_tokens": 611,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-KAMH882UAbuXwVebUnprmXcEnBibnm5w",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 76,
+      "prompt_ms": 1847.694,
+      "prompt_per_token_ms": 24.311763157894735,
+      "prompt_per_second": 41.13235200200899,
+      "predicted_n": 535,
+      "predicted_ms": 24383.675,
+      "predicted_per_token_ms": 45.6623127340824,
+      "predicted_per_second": 21.89989819008004
+    }
+  }
+}

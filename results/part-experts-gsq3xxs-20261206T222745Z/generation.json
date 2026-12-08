@@ -1,0 +1,22 @@
+{
+  "usage": {
+    "completion_tokens": 1024,
+    "prompt_tokens": 88,
+    "total_tokens": 1112,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 88,
+    "prompt_ms": 2021.568,
+    "prompt_per_token_ms": 22.972363636363635,
+    "prompt_per_second": 43.53056637224174,
+    "predicted_n": 1024,
+    "predicted_ms": 48361.386,
+    "predicted_per_token_ms": 47.27408211143695,
+    "predicted_per_second": 21.153239900940804
+  },
+  "finish": "length"
+}

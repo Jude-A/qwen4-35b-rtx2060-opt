@@ -1,0 +1,38 @@
+# Poids GGUF, binaires compilés et clones upstream llama.cpp (trop lourds pour Git)
+models/
+downloads/
+llama-src/
+llama-baseline/
+llama-opt/
+
+# Traces et dumps binaires lourds de profilage / KLD (on garde les .json/.log/.md/.txt)
+*.kld
+*.sqlite
+*.nsys-rep
+*.qdrep
+*.etl
+*.sleepy
+*.gguf
+*.bin
+*.npy
+*.npz
+
+# Binaires, bibliothèques et archives
+*.exe
+*.dll
+*.lib
+*.pdb
+*.obj
+*.so
+*.dylib
+*.zip
+*.7z
+*.tar
+*.tar.gz
+
+# Caches et outillage local
+__pycache__/
+*.py[cod]
+.claude/
+.DS_Store
+Thumbs.db

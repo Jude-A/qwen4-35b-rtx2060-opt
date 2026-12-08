@@ -1,0 +1,43 @@
+{
+  "case": "ordre",
+  "prompt": "Quatre colis J,K,L,M forment une file. K précède J. L est immédiatement après M. Il y a exactement un colis entre K et J. Donne toutes les files possibles sous forme de liste de chaînes sans espaces, en ordre alphabétique.",
+  "expected": [],
+  "correct": false,
+  "seconds": 0.5,
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"résultat\": [\"J K L M\", \"J K M L\"]\n}"
+        }
+      }
+    ],
+    "created": 1796432713,
+    "model": "models/Qwen3.5-4B-Q4_K_M.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 22,
+      "prompt_tokens": 79,
+      "total_tokens": 101,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-CGKVyozPNWIc24TZqPmIlBrjSazdmG5e",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 79,
+      "prompt_ms": 127.339,
+      "prompt_per_token_ms": 1.6118860759493672,
+      "prompt_per_second": 620.391239133337,
+      "predicted_n": 22,
+      "predicted_ms": 368.08,
+      "predicted_per_token_ms": 17.527619047619048,
+      "predicted_per_second": 57.052814605520545
+    }
+  }
+}

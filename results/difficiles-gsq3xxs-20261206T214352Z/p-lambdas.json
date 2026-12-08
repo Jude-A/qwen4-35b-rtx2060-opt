@@ -1,0 +1,47 @@
+{
+  "tache": "p-lambdas",
+  "correct": true,
+  "detail": "126",
+  "secondes": 49.0,
+  "jetons": 1029,
+  "fin": "stop",
+  "prompt": "Qu'affiche ce programme Python ?\n```python\nfs = [lambda x: x * i for i in range(4)]\ng = (f(2) for f in fs)\nfs.append(lambda x: x + 100)\nprint(sum(g))\n```",
+  "attendu": "('txt', '126')",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "## Analyse\n\n**1. Les lambdas dans la list comprehension**\n\nEn Python 3, une list comprehension possède sa **propre portée** : la variable `i` y est une seule variable, partagée par toutes les closures. Une fois la boucle terminée, `i` vaut `3`, donc **tous** les lambdas calculent `x * 3` :\n\n```python\nfs = [lambda x: x*3, lambda x: x*3, lambda x: x*3, lambda x: x*3]\n```\n\n**2. Le générateur est paresseux… mais itère sur la liste elle-même**\n\n```python\ng = (f(2) for f in fs)\n```\n\nPour une expression génératrice, seul le **premier itérable** est évalué immédiatement — et il l'est à l'objet près : `g` garde une référence sur la liste `fs`, pas sur une copie. L'itération (et donc l'appel `f(2)`) n'a pas encore eu lieu.\n\n**3. L'ajout après la création du générateur**\n\n```python\nfs.append(lambda x: x + 100)\n```\n\nLa liste passe de 4 à 5 éléments **avant** que `sum(g)` ne la parcourt. Le générateur verra donc les 5 lambdas.\n\n**4. Calcul**\n\n- 4 × (2 × 3) = 24\n- (2 + 100) = 102\n- Total : 24 + 102 = **126**\n\nRÉPONSE: 126",
+          "reasoning_content": "We have fs = [lambda x: x * i for i in range(4)]. In Python 3, list comprehension has its own scope, so `i` is a closure variable... wait, careful. In Python 3, list comprehensions create a new scope, and the loop variable `i` is a local variable of that comprehension scope. Each lambda created captures the same `i` cell? Actually in Python 3, the comprehension's scope has one variable `i`, and all lambdas close over the same cell. After the comprehension finishes, `i` remains bound to the last value, 3. So all lambdas return x*3.\n\nWait — is that right? Yes, in Python 3, the comprehension variable is a single variable in the comprehension's scope, shared by all closures. So after the loop, i == 3, and all four lambdas compute x*3.\n\nHmm, but actually there's a subtlety: the comprehension's frame... The variables in the comprehension scope persist as long as closures reference them. `i` ends at 3. So each lambda returns x*3.\n\nSo fs = [f0, f1, f2, f3] all lambda x: x*3.\n\ng = (f(2) for f in fs) — a generator. It's lazy. Then fs.append(lambda x: x+100). Then sum(g) iterates over g, which iterates over fs — the list now has 5 elements! Because the generator iterates over the list object `fs`, and appending before iteration means the generator will see 5 elements.\n\nSo sum = 4 * (2*3) + (2+100) = 24 + 102 = 126.\n\nWait, careful: the generator expression `(f(2) for f in fs)` — the outermost iterable is evaluated immediately when the generator expression is created? Actually, in Python, for a generator expression, the first iterable is evaluated eagerly at creation time (PEP 0 — the outermost iterable is evaluated immediately). Yes: \"the outermost iterable for the generator is evaluated immediately, but the rest of the generator expression is lazily evaluated.\" So `fs` is evaluated at creation time, giving the list object itself (not a copy). So iteration happens later over the same list object, which now has 5 elements.\n\nSo sum = 2*3*4 + 102 = 126.\n\nLet me double check the lambda closure issue. In Python 3:\n\n```python\nfs = [lambda x: x*i for i in range(4)]\n[f(2) for f in fs]  # [6,6,6,6]\n```\nYes, that's the classic gotcha. All return 6.\n\nSo answer 126.\n\nLet me verify: sum(g) where g yields f(2) for each f in fs (5 items): 6,6,6,6,102 → 24+102 = 126.\n\nAnswer: 126."
+        }
+      }
+    ],
+    "created": 1796594547,
+    "model": "C:\\Users\\andre\\Documents\\ChatGPT\\Qwen 35B\\models\\GSQ-RCO\\Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+    "system_fingerprint": "b12987-ef708d40d",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 1029,
+      "prompt_tokens": 110,
+      "total_tokens": 1139,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-JEM4uzpomIs1GYyhHT4vHobrXo2dLTnk",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 110,
+      "prompt_ms": 1941.602,
+      "prompt_per_token_ms": 17.650927272727273,
+      "prompt_per_second": 56.65424736892525,
+      "predicted_n": 1029,
+      "predicted_ms": 47048.324,
+      "predicted_per_token_ms": 45.76685214007782,
+      "predicted_per_second": 21.849875034868404
+    }
+  }
+}
