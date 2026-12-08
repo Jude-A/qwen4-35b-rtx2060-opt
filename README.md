@@ -1,51 +1,51 @@
-# Qwen4-35B-A3B sur RTX 2060 Max-Q 6 Go (Optimisations `llama.cpp`)
+# Qwen4-35B-A3B on RTX 2060 Max-Q 6 GB (`llama.cpp` Optimizations)
 
-Campagne d'optimisation matérielle et logicielle de **Qwen4-35B-A3B** (`GSQ-RCO IQ3_XXS`, MoE 35B / 3B actifs, 30 couches Gated DeltaNet + 10 couches QSA sparse) sur un portable **ROG Zephyrus G14** :
+Hardware and kernel optimization campaign for running **Qwen4-35B-A3B** (`GSQ-RCO IQ3_XXS`, MoE 35B total / 3B active, 30 Gated DeltaNet layers + 10 QSA sparse attention layers) up to **256K context** on a **ROG Zephyrus G14** laptop:
 
-- **GPU** : NVIDIA RTX 2060 Max-Q **6 Go VRAM** (Turing `sm_75`, WDDM Windows 11)
-- **CPU** : AMD Ryzen 9 4900HS (**8 cœurs / 16 threads**, Zen 2 AVX2)
-- **RAM** : 24 Go DDR4-3200 (Flex Mode : 8 Go soudés + 16 Go SO-DIMM)
-- **Base `llama.cpp`** : commit [`ef708d40d279b64536dc80cbdcd039ae28bbafda`](https://github.com/ggml-org/llama.cpp/commit/ef708d40d279b64536dc80cbdcd039ae28bbafda) (b12987)
+- **GPU**: NVIDIA RTX 2060 Max-Q **6 GB VRAM** (Turing `sm_75`, Windows 11 WDDM)
+- **CPU**: AMD Ryzen 9 4900HS (**8 cores / 16 threads**, Zen 2 AVX2)
+- **RAM**: 24 GB DDR4-3200 (Flex Mode: 8 GB soldered + 16 GB SO-DIMM)
+- **Base `llama.cpp` commit**: [`ef708d40d279b64536dc80cbdcd039ae28bbafda`](https://github.com/ggml-org/llama.cpp/commit/ef708d40d279b64536dc80cbdcd039ae28bbafda) (b12987)
 
-## Résultats clés mesurés (`opt-full`, `GSQ-RCO IQ3_XXS`)
+## Verified Benchmark Results (`opt-full`, `GSQ-RCO IQ3_XXS`)
 
-| Profil | Flags `llama-server` | VRAM libre en charge | Prefill | Décodage mesuré | Usage |
+| Profile | `llama-server` flags | Free VRAM under load | Prefill | Measured decode | Use case |
 |---|---|---:|---:|---:|---|
-| **73K Rapide** | `-np 1 -c 73728 -ub 1024 --moe-cache-mib 2048` | ~330 Mio | ~325 j/s | **25,8 j/s** court · **25,5 j/s** à 8K · **25,1 j/s** à 65K | Chat court / latence minimale |
-| **128K Unifié (`standard`)** | `-np 2 -kvu -c 131072 -ub 1024 --moe-cache-mib 1536` | **418 Mio** | **303 j/s** | **~25 j/s** solo · **39,8 j/s** en `duo` (2 slots) | Quotidien + orchestrateur d'agents |
-| **256K Équilibré** | `-np 1 -c 262144 -ub 512 --moe-cache-mib 896` | **260 Mio** | 220 j/s | **23,6 j/s** (8K) | Très long contexte fluide |
-| **256K Prefill Rapide** | `-np 1 -c 262144 -ub 1024 --moe-cache-mib 640` | **276–291 Mio** | **305,5 j/s** | **22,2 j/s** (8K) · **18,87 j/s** à **250 000 jetons réels** | Ingestion massive + rappel validé (`SILEX-4827`) |
+| **73K Fast** | `-np 1 -c 73728 -ub 1024 --moe-cache-mib 2048` | ~330 MiB | ~325 t/s | **25.8 t/s** short · **25.5 t/s** at 8K · **25.1 t/s** at 65K | Lowest-latency chat |
+| **128K Unified (`standard`)** | `-np 2 -kvu -c 131072 -ub 1024 --moe-cache-mib 1536` | **418 MiB** | **303 t/s** | **~25 t/s** solo · **39.8 t/s** combined (`duo`, 2 slots) | Daily driver & parallel local agents |
+| **256K Balanced** | `-np 1 -c 262144 -ub 512 --moe-cache-mib 896` | **260 MiB** | 220 t/s | **23.6 t/s** (8K) | Smooth ultra-long context |
+| **256K Fast-Prefill** | `-np 1 -c 262144 -ub 1024 --moe-cache-mib 640` | **276–291 MiB** | **305.5 t/s** | **22.2 t/s** (8K) · **18.87 t/s** at **250,000 real tokens** | Full-context ingestion + exact needle recall (`SILEX-4827`) |
 
-*(Détails complets et mesures A/B dans [RESULTATS-20261207-OPT.md](RESULTATS-20261207-OPT.md).)*
+*(Full A/B measurements and methodology in [RESULTATS-20261207-OPT.md](RESULTATS-20261207-OPT.md).)*
 
-## Les deux optimisations retenues (`patches/`)
+## Key Optimizations (`patches/`)
 
-### 1. QSA sparse `kv_rows` en `q4_0` + déblocage 256K — [`patches/opt-qsa-kvrows.patch`](patches/opt-qsa-kvrows.patch)
-- Remplace le masque dense `F16 [n_kv, n_tokens]` (jusqu'à **512 Mio** à 256K) par le passage direct des indices sélectionnés (`kv_rows [2304, n_tokens]` + masque compact `F16`) à `ggml_flash_attn_ext_rows`, activant `BEST_FATTN_KERNEL_VEC` sparse directement sur le KV `q4_0` en place (sans scanner tout le contexte ni déquantifier en F16). Désactivable via `LLAMA_QSA_KV_ROWS_DISABLE=1`.
-- Active `auto_fkvr` pour `LLM_ARCH_QWEN4EXP` même en `-np 1`, et borne `st.n_new` à `min(n_pool_real, 512)` lors de `sched_reserve()`.
-- **Gains mesurés** : compute buffer réduit de **−189 Mio** à 73K et **−599 Mio** à 256K ; **+46,8 %** en décodage à 65 536 jetons réels (`17,10 → 25,11 j/s`), et **250 000 jetons réels** sans pagination VRAM (`18,87 j/s`, 276 Mio libres).
+### 1. QSA Sparse `kv_rows` in `q4_0` + 256K Unlock — [`patches/opt-qsa-kvrows.patch`](patches/opt-qsa-kvrows.patch)
+- Replaces the dense `F16 [n_kv, n_tokens]` QSA attention mask (up to **512 MiB** at 256K) with compacted selected row indices (`kv_rows [2304, n_tokens]` + compact `F16` mask) passed directly to `ggml_flash_attn_ext_rows`, routing `q4_0` KV cache directly to sparse `BEST_FATTN_KERNEL_VEC` without scanning the full context or dequantizing K/V to F16. Runtime toggle: `LLAMA_QSA_KV_ROWS_DISABLE=1`.
+- Enables `auto_fkvr` for `LLM_ARCH_QWEN4EXP` even in `-np 1` mode, and caps `st.n_new` to `min(n_pool_real, 512)` during `sched_reserve()`.
+- **Measured impact**: CUDA compute buffer cut by **−189 MiB** at 73K and **−599 MiB** at 256K; **+46.8%** real decode speedup at 65,536 tokens (`17.10 → 25.11 t/s`); unlocks **250,000 real tokens** with zero VRAM paging (**18.87 t/s**, 276 MiB free).
 
-### 2. Noyaux CPU AVX2 Zen 2 (`IQ3_S`, `IQ2_XS`) + GCC 13 `-march=znver2` — [`patches/opt-cpu-znver2-iq.patch`](patches/opt-cpu-znver2-iq.patch)
-- Supprime les stalls Store-to-Load Forwarding (STLF, `union` YMM → pile → scalaire) dans `ggml_vec_dot_iq3_s_q8_K` et `ggml_vec_dot_iq2_xs_q8_K` (`ggml/src/ggml-cpu/arch/x86/quants.c`) avec calcul GPR direct, chargement `uint64_t` et déroulement ×4.
-- Compilation de `ggml-cpu.dll` avec **GCC 13 `-O3 -march=znver2 -mtune=znver2`** et pool de threads natif GGML (`-DGGML_OPENMP=OFF`, indispensable sous MinGW/Windows).
-- **Gains mesurés** : **−18 à −34 %** sur les micro-noyaux `IQ3_S`/`IQ2_XS`/`IQ2_S` (`test-backend-ops perf`), et **+2,1 à +2,8 %** bout-en-bout en A/B/B/A dans `llama-server` (`25,12 → 25,82 j/s`).
+### 2. Zen 2 AVX2 CPU Kernels (`IQ3_S`, `IQ2_XS`) + GCC 13 `-march=znver2` — [`patches/opt-cpu-znver2-iq.patch`](patches/opt-cpu-znver2-iq.patch)
+- Eliminates Store-to-Load Forwarding (STLF) stalls (`union` YMM → stack → scalar reads) in `ggml_vec_dot_iq3_s_q8_K` and `ggml_vec_dot_iq2_xs_q8_K` (`ggml/src/ggml-cpu/arch/x86/quants.c`) using direct GPR 9-bit index extraction, `uint64_t` loads, and `×4` unrolling.
+- Builds `ggml-cpu.dll` with **GCC 13 `-O3 -march=znver2 -mtune=znver2`** and the native GGML threadpool (`-DGGML_OPENMP=OFF`, avoiding MinGW `libgomp` barrier overhead on Windows).
+- **Measured impact**: **−18% to −34%** latency on `IQ3_S`/`IQ2_XS`/`IQ2_S` micro-benchmarks (`test-backend-ops perf`), and **+2.1% to +2.8%** end-to-end A/B/B/A speedup in `llama-server` (`25.12 → 25.82 t/s`).
 
-## Reproduire le build `opt-full`
+## Reproducing the `opt-full` Build (Windows)
 
 ```powershell
-# 1. Cloner llama.cpp au commit de base et appliquer les deux patchs
+# 1. Clone llama.cpp at the base commit and apply both patches
 git clone https://github.com/ggml-org/llama.cpp.git llama-opt
 cd llama-opt
 git checkout ef708d40d279b64536dc80cbdcd039ae28bbafda
 git apply ..\patches\opt-qsa-kvrows.patch
 git apply ..\patches\opt-cpu-znver2-iq.patch
 
-# 2. Compiler llama.dll (MSVC 2022, backend dynamique compatible avec ggml-cuda.dll officiel CUDA 12.4)
+# 2. Build llama.dll (MSVC 2022, dynamic backend compatible with official CUDA 12.4 ggml-cuda.dll)
 cmake -B build-llama -G "Visual Studio 17 2022" -A x64 `
   -DGGML_BACKEND_DL=ON -DGGML_CPU=ON -DGGML_CUDA=OFF -DBUILD_SHARED_LIBS=ON
 cmake --build build-llama --config Release --target llama -j
 
-# 3. Compiler ggml-cpu.dll optimisé Zen 2 (MinGW GCC 13 UCRT, SANS OpenMP libgomp)
+# 3. Build Zen 2 optimized ggml-cpu.dll (MinGW GCC 13 UCRT, native GGML threadpool)
 cmake -B build-cpu -G "MinGW Makefiles" `
   -DCMAKE_BUILD_TYPE=Release -DGGML_BACKEND_DL=ON -DGGML_NATIVE=OFF `
   -DGGML_OPENMP=OFF -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON `
@@ -53,22 +53,22 @@ cmake -B build-cpu -G "MinGW Makefiles" `
   -DCMAKE_CXX_FLAGS="-O3 -march=znver2 -mtune=znver2"
 cmake --build build-cpu --target ggml-cpu test-backend-ops -j
 
-# 4. Vérifier l'exactitude numérique des noyaux CPU modifiés
+# 4. Verify numerical correctness of modified CPU kernels
 .\build-cpu\bin\test-backend-ops.exe test -o MUL_MAT --filter "type_a=iq3_s"
 .\build-cpu\bin\test-backend-ops.exe test -o MUL_MAT --filter "type_a=iq2_xs"
 ```
 
-Assembler ensuite dans un même dossier : la distribution CUDA 12.4 officielle de `llama.cpp` (`llama-server.exe`, `ggml.dll`, `ggml-base.dll`, `ggml-cuda.dll` + DLL CUDA), votre `llama.dll` (étape 2) et votre `ggml-cpu.dll` + DLL runtime MinGW (`libgcc_s_seh-1.dll`, `libstdc++-6.dll`, `libwinpthread-1.dll`) en supprimant les anciennes `ggml-cpu-*.dll`.
+Assemble the final runtime folder by taking the official `llama.cpp` CUDA 12.4 Windows release (`llama-server.exe`, `ggml.dll`, `ggml-base.dll`, `ggml-cuda.dll` + CUDA runtime DLLs), replacing `llama.dll` with the one from step 2, and replacing the stock `ggml-cpu-*.dll` with your `ggml-cpu.dll` + MinGW UCRT runtime DLLs (`libgcc_s_seh-1.dll`, `libstdc++-6.dll`, `libwinpthread-1.dll`).
 
-Un lanceur complet prêt à l'emploi est fourni dans [`scripts/Start-Qwen.ps1`](scripts/Start-Qwen.ps1) (adapter les chemins du modèle et du dossier runtime si nécessaire).
+A ready-to-use launcher with automatic MoE cache sizing per context length is included in [`scripts/Start-Qwen.ps1`](scripts/Start-Qwen.ps1) (adjust model and runtime paths for your machine).
 
-## Structure du dépôt
+## Repository Layout
 
-| Emplacement | Contenu |
+| Path | Description |
 |---|---|
-| [`patches/`](patches/) | Patchs isolés (`opt-qsa-kvrows.patch`, `opt-cpu-znver2-iq.patch` et expérimentations antérieures) |
-| [`scripts/`](scripts/) | Lanceur [`Start-Qwen.ps1`](scripts/Start-Qwen.ps1), bancs A/B (`banc.py`, `test_qsa_256k.py`), profilage CPU/GPU, mesure KLD |
-| [`results/`](results/) | Mesures JSON/TXT/logs de toutes les campagnes (traces binaires `.nsys-rep`/`.sqlite`/`.kld` exclues de Git) |
-| [`RESULTATS-20261207-OPT.md`](RESULTATS-20261207-OPT.md) | Synthèse finale des chantiers QSA 256K + CPU Zen 2 |
-| [`REPRISE-PROJET.md`](REPRISE-PROJET.md) | Guide historique et chronologie complète de la campagne |
-| Rapports détaillés | [`RAPPORT-QWEN4-RTX2060.md`](RAPPORT-QWEN4-RTX2060.md), [`CAMPAGNE-RTX2060.md`](CAMPAGNE-RTX2060.md), [`COMPARAISON-MODELES.md`](COMPARAISON-MODELES.md), [`PROFILAGE-CPU-GPU.md`](PROFILAGE-CPU-GPU.md), [`OPTIMISATIONS-20261206.md`](OPTIMISATIONS-20261206.md), [`RESULTATS-20261206-SOIR.md`](RESULTATS-20261206-SOIR.md) |
+| [`patches/`](patches/) | Clean isolated patches (`opt-qsa-kvrows.patch`, `opt-cpu-znver2-iq.patch`, and earlier experiments) |
+| [`scripts/`](scripts/) | Launcher [`Start-Qwen.ps1`](scripts/Start-Qwen.ps1), A/B benchmarks (`banc.py`, `test_qsa_256k.py`), CPU/GPU profilers, KLD tools |
+| [`results/`](results/) | JSON/TXT/log measurements across campaigns (large `.nsys-rep`/`.sqlite`/`.kld` binaries excluded) |
+| [`RESULTATS-20261207-OPT.md`](RESULTATS-20261207-OPT.md) | Final synthesis of QSA 256K + Zen 2 AVX2 optimizations *(French)* |
+| [`REPRISE-PROJET.md`](REPRISE-PROJET.md) | Campaign timeline and historical benchmark guide *(French)* |
+| Detailed reports *(French)* | [`RAPPORT-QWEN4-RTX2060.md`](RAPPORT-QWEN4-RTX2060.md), [`CAMPAGNE-RTX2060.md`](CAMPAGNE-RTX2060.md), [`COMPARAISON-MODELES.md`](COMPARAISON-MODELES.md), [`PROFILAGE-CPU-GPU.md`](PROFILAGE-CPU-GPU.md), [`OPTIMISATIONS-20261206.md`](OPTIMISATIONS-20261206.md), [`RESULTATS-20261206-SOIR.md`](RESULTATS-20261206-SOIR.md) |
